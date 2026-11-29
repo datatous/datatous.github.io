@@ -3,7 +3,7 @@ title: "AI에게 넘기지 않을 것들 : 다 맡길 수 있는 시대, 그래�
 date: 2026-11-25
 last_modified_at: 2026-11-27
 categories:
-  - 넘기지않을것들
+  - 연구 노트
 tags:
   - AI시대
   - 위임

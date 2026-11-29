@@ -3,7 +3,7 @@ title: 결혼 준비, AI랑 다 했다ㅋㅋ
 date: 2026-11-29 17:05:01 +0900
 published: true
 categories:
-- 프로젝트
+  - AX 실전 노트
 tags:
 - AI
 - 결혼준비
@@ -22,6 +22,10 @@ toc: false
 > - 결혼 준비를 하면서 AI한테 플래너 자리 하나를 맡겼다. 일정부터 청첩장, 모임 명단, 축가 영상까지 같이 만들었다.
 > - 신혼여행에서는 일정과 예약을 한곳에 모으고 여행 중에도 AI와 대화하며 다녔다. 돌아와서는 통장 내역을 놓고 쓴 돈을 정리했다.
 > - 거창한 설정 이야기보다, 내가 실제로 어디에 썼고 어떤 결과물이 나왔는지 하나씩 풀어보려 한다.
+
+
+<iframe src="/assets/cardnews/wedding-ai-story/" title="결혼 준비, AI랑 다 했다ㅋㅋ 카드뉴스 8장" loading="lazy" scrolling="no" style="width:100%;max-width:460px;aspect-ratio:4/5;border:0;border-radius:16px;display:block;margin:1.2em auto .3em;background:#05070f;box-shadow:0 10px 34px rgba(0,0,0,.28);"></iframe>
+<p style="text-align:center;font-size:.85em;color:#64748b;">좌우로 넘겨보세요 · 8장의 실제 결혼 준비 기록</p>
 
 ## 먼저, AI랑 이런 것들을 했다
 
@@ -169,3 +173,5 @@ toc: false
 - 거창한 설정 설명보다 실제로 써본 이야기가 보고 싶은 분
 
 \#결혼준비 #AI결혼준비 #결혼플래너 #모바일청첩장 #신혼여행 #Claude #Gemini #Higgsfield
+
+{% include series-nav.html %}

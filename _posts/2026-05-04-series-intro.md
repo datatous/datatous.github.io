@@ -2,7 +2,7 @@
 title: "나는 게을러서 자동화한다 : 2주에 하나씩, 일상을 바꾼 기록"
 date: 2026-05-04
 categories:
-  - 자동화연대기
+  - AX 실전 노트
 tags:
   - 자동화
   - AI활용
@@ -78,5 +78,7 @@ excerpt: "AX 컨설턴트인데 정작 내 반복 업무는 손으로 하고 있
 마치 요리를 배울 때 레시피를 먼저 외우는 것보다 먹고 싶은 게 먼저인 것처럼. 그 배고픔이 원동력이다. 같이 만들어가면서 답 찾아봐요. 😊
 
 <div class="mc-callout mc-callout--dark" markdown="0" style="text-align:center;font-weight:800;font-size:1.15rem;letter-spacing:-0.01em;">나는 게을러서 자동화한다. 🚀</div>
+
+#자동화 #AX실전노트 #ClaudeCode #AX컨설턴트
 
 {% include series-nav.html %}

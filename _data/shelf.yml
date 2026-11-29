@@ -357,25 +357,3 @@
   line: "반대편. AI가 사람의 주도권을 넓힌다는 낙관. 저자가 AI 투자자라는 점도 같이 봄"
   status: "꽂아 둠"
   note_url: ""
-
-- kind: field
-  title: "자동화 연대기 EP.00~02"
-  by: "Henry"
-  year: 2026
-  venue: "이 블로그"
-  url: "/posts/series-intro/"
-  checked: "원문 본문"
-  line: "출퇴근 개발, 교회 주보 자동화. 무엇을 맡겼고 무엇이 남았는지 다시 읽기"
-  status: "꽂아 둠"
-  note_url: ""
-
-- kind: field
-  title: "AI 사무실을 다이어트했다"
-  by: "Henry"
-  year: 2026
-  venue: "이 블로그"
-  url: "/posts/harness-v12-slimming/"
-  checked: "원문 본문"
-  line: "워커 14개 중 6개를 재운 기록. 맡긴 일이 쌓이면 무엇이 생기나"
-  status: "꽂아 둠"
-  note_url: ""

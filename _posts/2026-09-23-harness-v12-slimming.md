@@ -2,7 +2,7 @@
 title: "AI 사무실을 다이어트했다 : 줄였더니 오히려 잘 돌아간다 🧹"
 date: 2026-09-23
 categories:
-  - 프로젝트
+  - AX 실전 노트
 tags:
   - ClaudeCode
   - 하네스엔지니어링
@@ -204,3 +204,5 @@ flowchart TD
 - [Henry Agentic System](/wiki/entity-henry-agentic-system/): 지금 구조 한눈에
 
 #ClaudeCode #하네스엔지니어링 #멀티에이전트 #에이전틱시스템 #Mermaid #자동화 #최적화
+
+{% include series-nav.html %}
