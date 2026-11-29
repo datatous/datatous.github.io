@@ -3,7 +3,7 @@ title: "출퇴근 3시간을 개발 시간으로 : 지하철 한 칸이 내 작�
 date: 2026-05-18
 last_modified_at: 2026-06-29
 categories:
-  - 자동화연대기
+  - AX 실전 노트
 tags:
   - 자동화
   - ClaudeCode
@@ -146,3 +146,5 @@ Remote Control이 "지금 떠 있는 세션"을 폰으로 들여다보는 거라
 3시간이 사라지는 게 아니라 **3시간이 생기는** 느낌이다. 어차피 시간은 똑같이 흐른다. 그 안에서 뭘 할지는 내가 정하면 된다. 🌿
 
 #자동화 #ClaudeCode #RemoteControl #출퇴근개발 #AI코딩 #모바일개발 #Git #자동화연대기 #AX컨설턴트
+
+{% include series-nav.html %}

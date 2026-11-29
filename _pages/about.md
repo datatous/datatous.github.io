@@ -187,13 +187,13 @@ classes: wide
   <div class="tp"><div class="em">📘</div><div class="tt">가이드북 다운로드 3만+</div><div class="ds">ChatGPT 업무활용 가이드북 2.0 집필·개정 총괄, 교육영상 9건 별도 제작</div></div>
   <div class="tp"><div class="em">⏱️</div><div class="tt">연 9,392시간 절감</div><div class="ds">RPA 9건 구축·고도화 + 26억 규모 차세대 시스템 클라우드 전환, 절감 인력 4명 신규사업 전환</div></div>
   <div class="tp"><div class="em">🎓</div><div class="tt">수강생 13,019명 교육 운영</div><div class="ds">KT AX 디그리 2.0: 수료 6,124명, 전문가 심층 피드백 993건 지원</div></div>
-  <div class="tp"><div class="em">🦥</div><div class="tt">자동화 연대기 · 현장 기록</div><div class="ds">직접 만든 자동화 EP.00~02를 남겼다. 지난 기록은 지금의 질문으로 다시 읽는다.</div></div>
+  <div class="tp"><div class="em">🦥</div><div class="tt">AX 실전 노트 · 자동화 연대기</div><div class="ds">직접 만든 자동화 EP.00~02를 남겼다. 지난 기록은 지금의 질문으로 다시 읽는다.</div></div>
 </div>
 
 <!-- ============ QUESTS ============ -->
 <h3 class="sec">📜 퀘스트 로그</h3>
 <div class="quest">
-  <div class="q main"><span class="tag">MAIN</span><div><div class="qt">AI에게 넘기지 않을 것들</div><div class="qd">트렌드·논문·책·현장 기록으로 내가 끝까지 해야 할 일을 살펴본다. <a href="/posts/what-we-keep/">첫 글</a>과 <a href="/keep/">서가부터 보기</a></div></div></div>
+  <div class="q main"><span class="tag">MAIN</span><div><div class="qt">AI에게 넘기지 않을 것들</div><div class="qd">트렌드·논문·책과 <a href="/posts/?cat=ax">AX 실전 노트</a> 기록으로 내가 끝까지 해야 할 일을 살펴본다. <a href="/posts/what-we-keep/">첫 글</a>과 <a href="/keep/">연구 노트부터 보기</a></div></div></div>
   <div class="q side"><span class="tag">STUDY</span><div><div class="qt">빅데이터 석사 연구</div><div class="qd">성균관대 정보통신대학원 빅데이터학과(2025.03~). 2027년 8월 졸업을 목표로 일과 연구를 병행 중</div></div></div>
   <div class="q side"><span class="tag">CLEAR</span><div><div class="qt">하네스 다이어트 v12 · 2026.09 기록</div><div class="qd">반년간 불어난 AI 하네스를 실측으로 진단: 워커 14→9, 고정 로딩 −31%, 정합성 이상 17→0 → <a href="/posts/harness-v12-slimming/">케이스 스터디</a></div></div></div>
   <div class="q side"><span class="tag">SIDE</span><div><div class="qt">LLM Wiki · 세컨브레인</div><div class="qd">공부하고 만든 개념을 출처와 함께 정리한다. <a href="/wiki/">Wiki 보기</a></div></div></div>

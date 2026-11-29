@@ -283,3 +283,24 @@ html { word-break: keep-all; overflow-wrap: break-word; }
 /* 표 칸이 한 글자 폭까지 짜부라지지 않게 */
 .page__content th,
 .page__content td { min-width: 3.2em; }
+
+/* AX Hub archives: keep hit targets and long Korean titles readable at 320px. */
+[hidden] { display: none !important; }
+.hub-filter { display:flex; flex-wrap:wrap; gap:8px; margin:1.3rem 0 .8rem; }
+.hub-filter button { font:inherit; font-size:.86rem; min-height:44px; padding:8px 15px; border:1px solid #94a3b8; border-radius:999px; color:#334155; background:#fff; cursor:pointer; }
+.hub-filter button[aria-pressed="true"] { color:#fff; background:#1d4ed8; border-color:#1d4ed8; }
+.hub-filter button:focus-visible,.hub-search input:focus-visible { outline:3px solid #2563eb; outline-offset:3px; }
+.hub-search { display:block; color:#334155; font-size:.9rem; }
+.hub-search input { display:block; width:100%; max-width:100%; min-width:0; margin-top:6px; padding:12px 15px; min-height:48px; border:1px solid #94a3b8; border-radius:12px; font:inherit; background:#fff; color:#0f172a; }
+.hub-posts { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; margin:1.2rem 0; }
+.hub-post { min-width:0; padding:24px; border:1px solid #cbd5e1; border-radius:16px; background:#fff; color:#0f172a; }
+.hub-meta { display:flex; flex-wrap:wrap; align-items:center; gap:8px; font-size:.75rem; color:#475569; }
+.hub-badge { display:inline-block; padding:4px 9px; border-radius:7px; background:#eff6ff; color:#1d4ed8; font-weight:700; }
+.hub-post h3 { margin:16px 0 12px; font-size:1.2rem; line-height:1.55; }
+.hub-post h3 a { color:inherit; text-decoration:none; }
+.hub-post h3 a:hover { color:#1d4ed8; text-decoration:underline; }
+.hub-post p { font-size:.9rem; color:#475569; line-height:1.75; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; margin:0; }
+.hub-help,.hub-result { color:#475569; font-size:.85rem; }
+.hub-details { padding:12px 16px; border:1px solid #cbd5e1; border-radius:12px; margin:1.5rem 0; }
+.hub-details summary { cursor:pointer; font-weight:700; min-height:32px; }
+@media(max-width:640px) { .hub-posts { grid-template-columns:1fr; } .hub-post { padding:20px; } .hub-meta { font-size:.72rem; } }

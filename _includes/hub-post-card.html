@@ -1,0 +1,6 @@
+{% assign reading = post.content | strip_html | size | divided_by: 500.0 | ceil | at_least: 1 %}
+<article class="hub-post" data-category="{% if post.categories contains 'AX 실전 노트' %}ax{% else %}research{% endif %}">
+  <div class="hub-meta"><span class="hub-badge">{{ post.categories | first }}</span><time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: '%Y.%m.%d' }}</time><span>약 {{ reading }}분</span></div>
+  <h3><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></h3>
+  <p>{{ post.excerpt | strip_html | truncate: 140 }}</p>
+</article>

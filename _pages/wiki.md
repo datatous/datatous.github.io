@@ -1,5 +1,5 @@
 ---
-title: "Wiki · 세컨브레인"
+title: "지식 위키"
 permalink: /wiki/
 layout: single
 author_profile: false

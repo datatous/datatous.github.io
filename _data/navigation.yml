@@ -1,17 +1,11 @@
 main:
   - title: "글"
     url: /posts/
-  - title: "서가"
+  - title: "연구 노트"
     url: /keep/
-  - title: "현장"
-    url: /#field
-  - title: "Categories"
-    url: /categories/
-  - title: "Tags"
-    url: /tags/
-  - title: "Wiki"
+  - title: "위키"
     url: /wiki/
-  - title: "Henry"
+  - title: "소개"
     url: /about/
 
 # wiki 사이드바 내비게이션 — tools/blog_sync/wiki_to_blog.py가 자동 갱신
