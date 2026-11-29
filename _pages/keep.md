@@ -1,90 +1,62 @@
 ---
-title: "연구 노트 · Human Edge"
+title: "생각의 서가 · Human Edge"
 permalink: /keep/
-layout: single
-author_profile: false
-classes: wide
-toc: true
-toc_sticky: true
-toc_label: "연구 노트"
-header:
-  overlay_image: /assets/images/header-banner.png
-  overlay_filter: 0.35
-excerpt: "다 맡길 수 있어도, 이건 내가 한다.<br>AI에게 넘기지 말아야 할 것과 직접 해야 할 일의 근거를 모읍니다."
+layout: hub_collection
+studio_class: library-page
+excerpt: "AI에게 무엇을 맡기고, 무엇을 남길까. 이 질문 옆에 논문과 트렌드, 책을 꽂아 둡니다."
 ---
 
-<style>
-.kp-jump{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 24px}
-.kp-jump a{display:inline-block;padding:10px 16px;border:1px solid #bfdbfe;border-radius:99px;font-size:.9rem;text-decoration:none}
-.kp-kind{scroll-margin-top:24px}
-.kp-intro{font-size:1.02rem;line-height:1.8}
-.kp-keep{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:1rem 0 1.4rem}
-.kp-keep div{border:1px solid #dbeafe;background:#eff6ff;border-radius:14px;padding:16px 18px;color:#0f172a;line-height:1.6}
-.kp-keep b{display:block;color:#1d4ed8;font-size:1.02rem;margin-bottom:4px}
-.kp-ask{border-left:3px solid #2563eb;padding:4px 0 4px 16px;margin:1rem 0 1.4rem;line-height:1.9}
-.kp-kind{margin:2.2rem 0 .4rem}
-.kp-kind p{margin:.2rem 0 1rem;color:#64748b;font-size:.95rem}
-.kp-list{display:flex;flex-direction:column;gap:10px}
-.kp-item{border:1px solid #e5e7eb;border-radius:14px;padding:14px 18px;background:#fff}
-.kp-item .t{font-weight:800;color:#0f172a;line-height:1.45}
-.kp-item .t a{color:#0f172a;text-decoration:none;border-bottom:1px solid #bfdbfe}
-.kp-item .t a:hover{color:#1d4ed8}
-.kp-item .m{margin-top:2px;font-size:.86rem;color:#64748b}
-.kp-item .l{margin-top:8px;font-size:.93rem;line-height:1.65;color:#334155}
-.kp-item .b{margin-top:10px;display:flex;flex-wrap:wrap;gap:6px}
-.kp-item .b span{font-size:.76rem;font-weight:700;border-radius:99px;padding:3px 10px;background:#f1f5f9;color:#475569}
-.kp-item .b .st{background:#eff6ff;color:#1d4ed8}
-.kp-item .b a{font-size:.76rem;font-weight:700;border-radius:99px;padding:3px 10px;background:#2563eb;color:#fff;text-decoration:none}
-@media (max-width:640px){.kp-keep{grid-template-columns:1fr}}
-</style>
-
-<nav class="kp-jump" aria-label="연구 노트 바로가기" markdown="0">
-  <a href="{{ '/posts/what-we-keep/' | relative_url }}">첫 글에서 시작하기</a>
-  <a href="#shelf">모아 둔 자료 보기</a>
-</nav>
-
-## 무엇을 연구하나요
-
-<p class="kp-intro">AI가 할 수 있는 일은 계속 늘어납니다. 이 연구 노트는 그 반대쪽을 봅니다. <b>AI에게 넘기지 말아야 할 것, 사람이 끝까지 직접 해야 할 것</b>은 무엇인지. 논문·트렌드·책을 모으고 하나 읽을 때마다 남김 노트를 씁니다. 시작한 이유는 <a href="{{ '/posts/what-we-keep/' | relative_url }}">첫 글</a>에 적었습니다.</p>
-
-<div id="shelf"></div>
-
-## 모아 둔 자료
-
-<div class="hub-filter" role="group" aria-label="자료 종류" markdown="0">
-<button type="button" data-kind-filter="all" aria-pressed="true">전체</button><button type="button" data-kind-filter="paper" aria-pressed="false">논문</button><button type="button" data-kind-filter="trend" aria-pressed="false">트렌드</button><button type="button" data-kind-filter="book" aria-pressed="false">책</button>
-</div>
-<label class="hub-search" for="research-search">자료 검색<input id="research-search" type="search" placeholder="제목, 저자, 내용으로 검색" autocomplete="off"></label>
-<p id="research-count" role="status" aria-live="polite"></p>
-<p class="hub-help">직접 만든 자동화 경험은 <a href="/posts/?cat=ax">AX 실전 노트 · 자동화 연대기</a>에서 읽을 수 있어요.</p>
-
-상태는 **꽂아 둠 → 읽는 중 → 노트 발행 → 다시 봄** 순서로 바뀝니다. 읽은 범위는 항목마다 따로 적습니다.
-
 {% assign shelf = site.data.shelf %}
-{% assign kinds = "paper|논문|실험과 조사. 맡긴 뒤 사람에게 실제로 무슨 일이 생기는지;trend|트렌드|기업 보고서와 제도. 세상이 지금 무엇을 맡기려 하는지;book|책|이 질문을 오래 고민해 온 사람들의 생각" | split: ";" %}
-{% for kd in kinds %}
-{% assign kp = kd | split: "|" %}
-{% assign items = shelf | where: "kind", kp[0] %}
-<div class="kp-kind" id="{{ kp[0] }}" markdown="0">
-  <h3>{{ kp[1] }} <small>· {{ items | size }}</small></h3>
-  <p>{{ kp[2] }}</p>
-  <div class="kp-list">
-  {% for it in items %}
-    {% assign head = it.url | slice: 0 %}
-    {% if head == "/" %}{% assign href = it.url | relative_url %}{% else %}{% assign href = it.url %}{% endif %}
-    <div class="kp-item" data-kind="{{ kp[0] }}">
-      <div class="t">{% if it.url != "" %}<a href="{{ href }}">{{ it.title | escape }}</a>{% else %}{{ it.title | escape }}{% endif %}</div>
-      <div class="m">{{ it.by | escape }} · {{ it.year }} · {{ it.venue | escape }}</div>
-      <div class="l">{{ it.line | escape }}</div>
-      <div class="b"><span class="st">{{ it.status }}</span><span>읽은 범위 · {{ it.checked | escape }}</span>{% if it.note_url != "" %}<a href="{{ it.note_url | relative_url }}">노트 읽기</a>{% endif %}</div>
-    </div>
+{% assign books = shelf | where: 'kind', 'book' %}
+{% assign papers = shelf | where: 'kind', 'paper' %}
+{% assign trends = shelf | where: 'kind', 'trend' %}
+{% assign book_colors = '#294c79|#537396|#1b3453|#456281|#355f96|#6a7e95|#25405f|#526984|#3f5c80' | split: '|' %}
+{% assign book_heights = '238|210|262|226|250|216|242' | split: '|' %}
+<section class="library-entrance" aria-labelledby="library-title">
+<div class="library-hero wrap">
+  <div><p class="library-kicker">Henry's personal library</p><h1 id="library-title">생각의 서가</h1><p class="library-subtitle">연구 노트 · Human Edge</p>
+  <p class="library-lead">AI에게 무엇을 맡기고, 무엇을 남길까.<br> 이 질문 옆에 논문과 트렌드, 책을 꽂아 둡니다.</p>
+  <p class="library-fineprint">다 읽은 목록은 아닙니다. 읽은 범위와 지금 상태를 함께 적습니다.</p>
+  <div class="hero-actions"><a class="studio-button" href="#shelf">책장 둘러보기</a><a class="text-link" href="{{ '/posts/what-we-keep/' | relative_url }}">이 서가를 만든 이유</a></div></div>
+  <div><nav class="spine-shelf" aria-label="책등에서 골라 보기">
+  {% for book in books limit:7 %}
+  <a class="spine" href="#shelf-book-{{ forloop.index }}" style="--book-height:{{ book_heights[forloop.index0] }}px;--book-color:{{ book_colors[forloop.index0] }}" title="{{ book.title | escape }}"><span class="spine-title">{{ book.title | split: ' (' | first | escape }}</span><span class="spine-year">{{ book.year }}</span></a>
   {% endfor %}
-  </div>
-</div>
-{% endfor %}
-
-
-<details class="hub-details" markdown="0"><summary>Human Edge 기준과 노트 쓰는 법</summary>
+  </nav><p class="shelf-caption">논문 {{ papers | size }} · 트렌드 {{ trends | size }} · 책 {{ books | size }} / 꽂아 둔 생각 {{ shelf | size }}건</p></div>
+</div></section>
+<div class="catalogue wrap" id="shelf">
+  <div class="catalogue-tools"><div class="catalogue-tabs" role="group" aria-label="자료 종류">
+  <button type="button" data-kind-filter="all" aria-pressed="true">전체 <small>{{ shelf | size }}</small></button><button type="button" data-kind-filter="paper" aria-pressed="false">논문 <small>{{ papers | size }}</small></button><button type="button" data-kind-filter="trend" aria-pressed="false">트렌드 <small>{{ trends | size }}</small></button><button type="button" data-kind-filter="book" aria-pressed="false">책 <small>{{ books | size }}</small></button>
+  </div><label class="search-box"><span aria-hidden="true">⌕</span><input id="research-search" aria-label="서가에서 찾기" type="search" placeholder="제목, 저자, 내용으로 검색" autocomplete="off"></label></div>
+  <p class="catalogue-count" id="research-count" role="status" aria-live="polite">{{ shelf | size }}건의 자료</p>
+  {% assign kinds = 'paper|논문 서가|실험과 조사에서 확인할 것들|P;trend|트렌드 서가|일하는 방식이 바뀌는 자리|T;book|책 서가|이 질문을 오래 생각한 사람들|B' | split: ';' %}
+  {% for kd in kinds %}
+  {% assign kp = kd | split: '|' %}
+  {% assign items = shelf | where: 'kind', kp[0] %}
+  <section class="kp-kind" id="{{ kp[0] }}" aria-labelledby="heading-{{ kp[0] }}"><div class="shelf-heading"><h2 id="heading-{{ kp[0] }}">{{ kp[1] }} <small>{{ items | size }}</small></h2><p>{{ kp[2] }}</p></div>
+  <div class="kp-list{% if kp[0] == 'book' %} book-list{% endif %}">
+  {% for it in items %}
+  {% assign head = it.url | slice: 0 %}
+  {% if head == '/' %}{% assign href = it.url | relative_url %}{% else %}{% assign href = it.url %}{% endif %}
+  {% if kp[0] == 'book' %}
+  <article class="kp-item book-item" data-kind="book" id="shelf-book-{{ forloop.index }}">
+    <div class="book-cover" style="--book-color:{{ book_colors[forloop.index0] }}"><span class="catalogue-code">HENRY'S LIBRARY / {{ it.year }}</span><h3 class="t">{{ it.title | escape }}</h3><p class="m">{{ it.by | escape }}</p></div>
+    <div class="book-info"><span class="kp-status">{{ it.status }}</span><p class="l">{{ it.line | escape }}</p><div class="b"><span>읽은 범위 · {{ it.checked | escape }}</span>{% if it.note_url != '' %}<a href="{{ it.note_url | relative_url }}">노트 읽기</a>{% endif %}</div><p class="m">{{ it.venue | escape }}</p>{% if it.url != '' %}<a class="text-link" href="{{ href }}">원문 보기</a>{% endif %}</div>
+  </article>
+  {% else %}
+  <article class="kp-item" data-kind="{{ kp[0] }}">
+    <div class="catalogue-stamp"><span class="catalogue-code">{{ kp[3] }} / {{ forloop.index }} · {{ it.year }}</span><span class="kp-status">{{ it.status }}</span></div>
+    <h3 class="t">{% if it.url != '' %}<a href="{{ href }}">{{ it.title | escape }}</a>{% else %}{{ it.title | escape }}{% endif %}</h3>
+    <p class="m">{{ it.by | escape }}<br>{{ it.venue | escape }}</p><p class="l">{{ it.line | escape }}</p>
+    <div class="b"><span>읽은 범위 · {{ it.checked | escape }}</span>{% if it.note_url != '' %}<a href="{{ it.note_url | relative_url }}">노트 읽기</a>{% elsif it.url != '' %}<a href="{{ href }}">원문 보기</a>{% endif %}</div>
+  </article>
+  {% endif %}
+  {% endfor %}
+  </div></section>
+  {% endfor %}
+  <div class="reading-key"><strong>서가의 상태</strong><p>꽂아 둠 → 읽는 중 → 노트 발행 → 다시 봄</p></div>
+  <p class="catalogue-note">책등과 표지는 서가 탐색을 위해 만든 디자인입니다. 실제 출판 표지와 다릅니다.</p>
+<details id="principles" class="hub-details" markdown="0"><summary>Human Edge 기준과 노트 쓰는 법</summary>
 <h3>넘기지 않을 것 네 가지</h3>
 <p>길 찾기는 내비에 맡겨도 목적지는 내가 찍습니다. 그 비유에서 나온 기준입니다.</p>
 <div class="kp-keep">
@@ -123,5 +95,5 @@ excerpt: "다 맡길 수 있어도, 이건 내가 한다.<br>AI에게 넘기지 
 <p>첫 노트를 쓰는 중입니다.</p>
 {% endif %}
 </details>
-
+</div>
 <script src="{{ "/assets/js/hub-filters.js" | relative_url }}" defer></script>

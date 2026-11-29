@@ -1,6 +1,13 @@
 {% assign reading = post.content | strip_html | size | divided_by: 500.0 | ceil | at_least: 1 %}
 <article class="hub-post" data-category="{% if post.categories contains 'AX 실전 노트' %}ax{% else %}research{% endif %}">
-  <div class="hub-meta"><span class="hub-badge">{{ post.categories | first }}</span><time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: '%Y.%m.%d' }}</time><span>약 {{ reading }}분</span></div>
+  <a class="post-art post-art--{{ post.slug }}" href="{{ post.url | relative_url }}" tabindex="-1" aria-hidden="true">
+    {% if post.slug == 'wedding-ai-story' %}<img src="{{ '/assets/images/posts/wedding-ai-story/02-invitation.png' | relative_url }}" alt="" loading="lazy" width="1579" height="1364">
+    {% elsif post.slug == 'orchestration-role-split' %}<span class="post-art-label">AGENT WORKFLOW</span><span class="agent-diagram"><i>Henry</i><span></span><i>Codex <b>×</b> Claude</i></span>
+    {% elsif post.slug == 'what-we-keep' %}<span class="post-art-label">HUMAN EDGE</span><span class="type-cover">다 맡길 수 있어도,<br><b>이건 내가 한다.</b></span><span class="cover-small">목적 · 판단 · 배움 · 의미</span>
+    {% elsif post.slug == 'harness-v12-slimming' %}<span class="post-art-label">HARNESS NOTES</span><span class="type-cover">AI 사무실을<br><b>다이어트했다.</b></span>
+    {% else %}<img src="{{ post.header.teaser | relative_url }}" alt="" loading="lazy" width="960" height="600">{% endif %}
+  </a>
+  <div class="post-body"><div class="hub-meta"><span class="hub-badge">{{ post.categories | first }}</span><time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: '%Y.%m.%d' }}</time><span>약 {{ reading }}분</span></div>
   <h3><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></h3>
-  <p>{{ post.excerpt | strip_html | truncate: 140 }}</p>
+  <p>{{ post.excerpt | strip_html | truncate: 110 }}</p></div>
 </article>
