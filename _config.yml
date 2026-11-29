@@ -39,7 +39,7 @@ footer:
   links:
     - label: "글"
       url: "/posts/"
-    - label: "연구 노트"
+    - label: "서가"
       url: "/keep/"
     - label: "위키"
       url: "/wiki/"

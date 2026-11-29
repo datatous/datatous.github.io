@@ -1,7 +1,7 @@
 main:
   - title: "글"
     url: /posts/
-  - title: "연구 노트"
+  - title: "서가"
     url: /keep/
   - title: "위키"
     url: /wiki/
