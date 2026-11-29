@@ -15,8 +15,7 @@ tags:
 excerpt: 결혼 준비를 하면서 AI한테 플래너 자리 하나를 맡겼다. 일정부터 청첩장, 모임 명단, 축가 영상까지 같이 만들었다.
 header:
   teaser: /assets/images/posts/wedding-ai-story/04-song-story.png
-toc: true
-toc_sticky: true
+toc: false
 ---
 
 > **3줄 요약**
