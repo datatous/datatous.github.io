@@ -1,0 +1,4 @@
+---
+layout: null
+---
+{"enabled":{{ site.data.analytics.enabled | default: false | jsonify }},"websiteId":{{ site.data.analytics.website_id | default: "" | jsonify }}}

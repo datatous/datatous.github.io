@@ -1,0 +1,3 @@
+# Public identifier only. Enable after the owner connects the free Umami site.
+enabled: false
+website_id: ""
