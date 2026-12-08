@@ -5,3 +5,7 @@ _site/
 .bundle/
 vendor/
 __pycache__/
+node_modules/
+
+# Local Netlify folder
+.netlify

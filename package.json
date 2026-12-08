@@ -1,0 +1,11 @@
+{
+  "name": "axhub-private-editor",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/admin_editor_core.test.mjs"
+  },
+  "dependencies": {
+    "@netlify/blobs": "^10.5.0"
+  }
+}

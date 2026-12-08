@@ -1,56 +1,81 @@
-# 관리자 인라인 편집 모드
+# AX Hub 사이트 편집기
 
-DATATOUS 사이트의 텍스트(메인·게시글·About 등)를 **화면에서 바로 클릭해 수정**하고,
-로컬 파일에 저장하는 도구. 저장은 로컬에서만 동작하며 라이브 사이트에는 영향이 없다.
+`tools/admin.html`은 로컬 편집 화면이고, 온라인 관리 화면은 Netlify 서버 기능이 제공합니다. 온라인 초안은 Netlify Blobs에만 보관하며, **배포**를 눌렀을 때만 GitHub `master`에 커밋해요. GitHub Pages는 그 커밋을 받아 공개 사이트를 다시 만들어요.
 
-## 쓰는 법
+관리 화면 주소는 배포 후 Netlify가 만든 `https://<site-name>.netlify.app/admin`이에요. 사이트 파일은 `tools/`가 GitHub Pages에서 제외되어 있어 공개 URL로 열리지 않아요. 로그인 페이지는 서버가 비밀번호를 확인하고, API·미리보기도 같은 인증 쿠키를 검사해요.
 
-터미널 2개를 띄운다.
+## 온라인 관리 화면 연결
 
-**① 저장 서버** (원본 파일에 변경을 기록)
+1. Netlify에서 이 공개 저장소를 연결하고 배포해요. `netlify.toml`이 전용 빈 공개 폴더와 서버 기능을 지정해요.
+2. GitHub Settings → Developer settings → GitHub Apps에서 전용 앱을 만들어요. Repository permissions는 **Contents: Read and write**만 주고, 앱을 `datatous/datatous.github.io` 한 곳에 설치해요.
+3. 앱에서 private key를 한 번 내려받아 Netlify site의 Environment variables에 아래 값을 설정해요. 비밀번호·세션 키·private key는 코드나 채팅에 넣지 마세요.
+
+| 변수 | 값 |
+|---|---|
+| `AX_ADMIN_PASSWORD` | Henry가 직접 정하는 16자 이상 공유 비밀번호 |
+| `AX_SESSION_SECRET` | 48바이트 이상의 무작위 문자열(코드에서 32자 이상을 확인) |
+| `GITHUB_APP_ID` | 방금 만든 GitHub App ID |
+| `GITHUB_PRIVATE_KEY` | 내려받은 PEM private key 전체 |
+| `GITHUB_REPOSITORY` | `datatous/datatous.github.io` |
+| `GITHUB_BRANCH` | `master` |
+
+비밀 변수는 Netlify에서 **Functions scope + Production deploy context**에만 넣어요. 공개 저장소에서 만든 Deploy Preview가 운영 자격 증명을 받지 않게 하기 위해서예요. `AX_SESSION_SECRET`은 로컬 PowerShell에서 `python -c "import secrets; print(secrets.token_urlsafe(48))"`로 만들 수 있어요. Netlify에 환경 변수를 저장한 뒤 새 배포를 해야 함수에 적용돼요. GitHub App은 설치된 저장소에만 접근하고, 자격 증명은 Netlify 함수에서만 읽어요.
+
+## 온라인 사용
+
+1. `/admin`에서 비밀번호를 입력해 로그인해요.
+2. 페이지 검색에서 홈·고정 페이지·글·위키 경로를 찾아요.
+3. 미리보기에서 문장을 클릭해 수정하고 **초안 저장**을 눌러요. 공개 사이트는 그대로예요.
+4. 초안 목록을 다시 확인하고 **배포**를 눌러요. 한 번 더 확인한 뒤 한 개의 커밋으로 `master`에 반영해요.
+5. GitHub Pages 배포가 끝나면 공개 사이트에 보여요. 커밋 성공과 Pages 배포 완료는 서로 다른 상태예요.
+
+공개된 원본이 초안 저장 이후 바뀌면 배포를 막고 초안을 보존해요. 같은 문구가 원본 파일에 여러 번 있으면 화면에서 계산한 발생 위치를 사용하고, 위치를 찾지 못한 수정은 저장하지 않아요.
+
+## 로컬 편집기 시작하기
+
+사이트 저장소 폴더에서 터미널 두 개를 열어요.
+
+**1. Jekyll 미리보기**
+
+```powershell
+bundle exec jekyll serve --host 127.0.0.1 --livereload
+```
+
+**2. 관리 화면과 로컬 저장 서버**
+
 ```powershell
 python tools/admin_edit_server.py
 ```
-→ `admin_serve.bat` 더블클릭으로도 실행 가능.
 
-**② 지킬 프리뷰**
-```powershell
-bundle exec jekyll serve
-```
+또는 `tools/admin_serve.bat`을 실행해요.
 
-브라우저에서 `http://localhost:4000` 접속 → **Ctrl+Shift+E** 로 편집 모드 ON.
+브라우저에서 <http://localhost:4001>을 열고 페이지를 골라요. 미리보기에서는 문장을 클릭해 수정할 수 있어요. Enter를 누르면 수정 목록에 담기고, Esc를 누르면 편집 중인 문장만 되돌아가요. 수정 목록에서 **저장**을 누르면 원본 파일이 바뀌고, Jekyll 미리보기가 다시 고쳐져요.
 
-- 파란 점선이 뜬 텍스트를 클릭해 수정 (Enter=확정, Esc=취소)
-- 오른쪽 아래 **변경분 패널**에 수정 내용이 모임 → **저장** 클릭
-- 저장되면 원본 `.md`/`.html` 파일이 바뀜 → `git`으로 커밋
+## 로컬 저장
 
-## 동작 원리 (안전장치)
+저장 서버는 loopback 주소에서만 열리고, 홈 화면 및 페이지·글·사이트 구성 파일을 수정해요. Git 작업은 하지 않아요.
 
-- 서버는 **"바뀌기 전 문자열"이 파일에 정확히 1번 등장할 때만** 교체한다.
-  못 찾거나(0번) 모호하면(2번 이상) **건너뛰고 패널에 사유 표시** → 파일이 깨질 일 없음.
-- HTML→Markdown 변환을 하지 않으므로 `mc-*`, `{% include %}` 등 커스텀 컴포넌트가 그대로 보존된다.
-- 그래서 **인라인 서식이 섞인 문단**(`**볼드**`, `<b>...</b>`, `[링크](...)`)은
-  자동 저장에서 안전하게 제외된다. 그런 부분은 소스 파일을 직접 고칠 것.
-- repo 밖 경로(`../`)·허용 외 확장자는 서버가 거부한다.
+미리보기와 저장된 파일을 확인한 뒤 평소 배포 절차로 직접 커밋하고 푸시해요. GitHub Pages 빌드가 끝나야 방문자 화면에도 바뀐 내용이 보여요.
 
-## 편집 대상
+## 편집 범위와 원본 위치
 
 | 화면 | 원본 파일 |
-|------|-----------|
-| 메인(홈) 카피 — eyebrow/섹션 제목·리드/CTA | `_layouts/home_landing.html` |
-| 게시글 본문 (제목·문단·헤딩·리스트) | `_posts/*.md` |
-| About·Profile 등 페이지 | `_pages/*.md` |
+|---|---|
+| 페이지·글 본문과 제목 | `_pages/*.md`, `_posts/*.md`, `index.html` |
+| 공통 헤더·푸터, 카드 설명 | `_includes/*.html` |
+| 홈의 고정 소개 문구와 화면 구성 | `_layouts/*.html` |
+| 주 메뉴 제목 | `_data/navigation.yml` |
 
-> 메인의 "진행 중 프로젝트/최근 글" 카드는 게시글 데이터로 자동 생성되므로 편집 대상이 아니다.
-> 그 내용은 해당 게시글에서 고치면 메인에도 반영된다.
+미리보기에서 본문·제목·공통 영역·링크/버튼 라벨처럼 화면에 렌더된 텍스트를 눌러 고칠 수 있어요. 다른 페이지에서 가져온 글 제목·카드 설명은 해당 글 파일을 원본으로 연결해요. 같은 문구가 다른 문장 안에 포함된 경우는 별도 문구로 세지 않고, 원본의 실제 위치가 불명확한 중복만 안전을 위해 저장하지 않아요.
+
+이미지·대체 텍스트·링크 주소·스타일·레이아웃 속성, 날짜처럼 원본에서 자동 계산하는 값은 이 편집기로 바꾸지 않아요. 인라인 서식이 들어간 문구는 원본 위치가 정확히 확인될 때만 저장돼요.
 
 ## 포트 바꾸기
 
-기본 저장 서버 포트는 4001. 바꾸려면:
+저장 서버 포트는 기본 `4001`이에요.
+
 ```powershell
 python tools/admin_edit_server.py --port 4005
 ```
-브라우저 콘솔에서 한 번 지정:
-```js
-localStorage.setItem('datatous_admin_helper','http://localhost:4005')
-```
+
+관리 화면의 **미리보기 주소**도 실제 Jekyll 주소에 맞춰 바꿔요. 저장 서버의 `--host`는 외부에서 접근할 수 없도록 loopback IP만 허용해요.

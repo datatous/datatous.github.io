@@ -1,6 +1,8 @@
-<footer class="studio-footer wrap">
-  <div><a class="wordmark" href="{{ '/' | relative_url }}">data<span>tous</span></a><p>직접 만들고, 읽고, 판단한 기록을 남깁니다.</p></div>
-  <nav aria-label="하단 메뉴">{% for item in site.data.navigation.main %}<a href="{{ item.url | relative_url }}">{{ item.title }}</a>{% endfor %}</nav>
-  <span class="footer-sign">Made with AI. Decided by Henry.</span>
+<footer class="studio-footer wrap" data-src="_includes/hub-footer.html">
+  <a class="footer-name" href="{{ '/' | relative_url }}"><span data-src="_includes/hub-footer.html">AX Hub</span> <span data-src="_includes/hub-footer.html">· Henry</span></a>
+  <nav aria-label="Henry의 다른 채널">
+    <a href="https://www.instagram.com/henry.with.ai/">인스타그램</a>
+    <a href="https://blog.naver.com/oh_seeing">네이버 블로그</a>
+    <a href="https://github.com/datatous">GitHub</a>
+  </nav>
 </footer>
-<script>document.addEventListener('keydown',function(e){var m=document.querySelector('.nav-menu');if(e.key==='Escape'&&m&&m.open){m.open=false;m.querySelector('summary').focus()}});document.querySelector('.nav-menu')?.addEventListener('click',function(e){if(e.target.closest('a'))this.open=false});</script>

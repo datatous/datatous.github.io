@@ -5,7 +5,7 @@ minimal_mistakes_skin: "default"
 
 locale: "ko-KR"
 timezone: Asia/Seoul
-title: "datatous"
+title: "AX Hub"
 title_separator: "-"
 subtitle: "AX 실전 노트 · 연구 노트"
 name: "Henry"
@@ -67,8 +67,12 @@ include:
 # 발행 제외 — 개발 도구/문서 (Jekyll이 Liquid 파싱하지 않도록)
 exclude:
   - tools
+  - netlify
+  - netlify.toml
   - Gemfile
   - Gemfile.lock
+  - package.json
+  - package-lock.json
   - vendor
   - .bundle
   - node_modules
@@ -92,7 +96,7 @@ defaults:
       path: ""
       type: posts
     values:
-      layout: single
+      layout: hub_read
       author_profile: true
       read_time: true
       comments: false
@@ -105,13 +109,13 @@ defaults:
       path: ""
       type: pages
     values:
-      layout: single
+      layout: hub_read
       author_profile: true
   - scope:
       path: ""
       type: wiki
     values:
-      layout: single
+      layout: hub_read
       author_profile: false
       read_time: false
       share: false

@@ -1,0 +1,56 @@
+---
+layout: hub_base
+---
+{% assign is_wiki = false %}
+{% if page.collection == 'wiki' %}{% assign is_wiki = true %}{% endif %}
+{% assign is_post = false %}
+{% if page.collection == 'posts' %}{% assign is_post = true %}{% endif %}
+{% assign topic_link = '/posts/?cat=research' %}
+{% if page.categories contains 'AX 실전 노트' %}{% assign topic_link = '/posts/?cat=ax' %}{% endif %}
+<article class="wrap reading-record{% if page.classes contains 'wide' %} reading-record--wide{% endif %}">
+  <header class="reading-head">
+    {% if is_post or is_wiki %}
+    <div class="hub-meta">
+      {% if is_post %}<a data-src="{{ page.path }}" href="{{ topic_link | relative_url }}">{{ page.categories | first | default: '글' | escape }}</a><time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: '%Y.%m.%d' }}</time>{% if page.read_time %}{% assign minutes = content | strip_html | size | divided_by: 500.0 | ceil | at_least: 1 %}<span data-no-edit>약 {{ minutes }}분</span>{% endif %}
+      {% else %}<a data-src="_layouts/hub_read.html" href="{{ '/wiki/' | relative_url }}">지식 위키</a>{% if page.last_modified_at %}<time datetime="{{ page.last_modified_at | date: '%Y-%m-%d' }}">수정 {{ page.last_modified_at | date: '%Y.%m.%d' }}</time>{% endif %}{% endif %}
+    </div>
+    {% endif %}
+    <h1 id="page-title" class="page__title">{{ page.title | markdownify | strip_html }}</h1>
+    {% if page.subtitle %}<p class="reading-subtitle">{{ page.subtitle | escape }}</p>{% endif %}
+  </header>
+  <div class="reading-grid{% if page.toc %} reading-grid--toc{% endif %}">
+    {% if page.toc %}
+    {% capture article_toc %}{% include toc.html html=content sanitize=true h_min=2 h_max=3 %}{% endcapture %}
+    {% assign article_toc = article_toc | strip %}
+    {% if article_toc != '' %}
+    <aside class="reading-aside"><details data-reading-toc><summary data-src="_layouts/hub_read.html">이 글의 목차</summary><nav aria-label="이 글의 목차">{{ article_toc }}</nav></details></aside>
+    {% endif %}
+    {% endif %}
+    <div class="page__content reading-body" itemprop="text">
+      {% if page.work_tools %}
+        <dl class="work-note"><dt data-src="_layouts/hub_read.html">이 글에서 쓴 도구</dt><dd data-src="{{ page.path }}">{{ page.work_tools | join: ' · ' | escape }}</dd></dl>
+      {% endif %}
+      {{ content }}
+      {% if page.tags or page.share %}
+      <footer class="reading-footer">
+        {% if page.tags %}<ul class="reading-tags" aria-label="태그">{% for tag in page.tags %}<li><a href="{{ '/tags/' | relative_url }}#{{ tag | slugify }}">{{ tag | escape }}</a></li>{% endfor %}</ul>{% endif %}
+        {% if page.share %}
+        <div class="share-links" aria-label="글 공유">
+          <button type="button" data-copy="canonical" hidden>글 주소 복사</button>
+          <a data-src="_layouts/hub_read.html" href="https://twitter.com/intent/tweet?url={{ page.url | absolute_url | url_encode }}&amp;text={{ page.title | url_encode }}">X에 공유</a>
+          <a data-src="_layouts/hub_read.html" href="https://www.facebook.com/sharer/sharer.php?u={{ page.url | absolute_url | url_encode }}">Facebook에 공유</a>
+          <a data-src="_layouts/hub_read.html" href="https://www.linkedin.com/sharing/share-offsite/?url={{ page.url | absolute_url | url_encode }}">LinkedIn에 공유</a>
+          <span role="status" data-copy-status></span>
+        </div>
+        {% endif %}
+      </footer>
+      {% endif %}
+      {% if is_post and page.related %}
+        <nav class="related-notes" aria-label="함께 읽을 글"><h2 data-src="_layouts/hub_read.html">함께 읽을 글</h2><ul class="entry-list">
+        {% assign related = site.posts | where_exp: 'post', 'post.url != page.url' %}
+        {% for post in related limit:3 %}<li><a data-src="{{ post.path }}" href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></li>{% endfor %}
+        </ul></nav>
+      {% endif %}
+    </div>
+  </div>
+</article>

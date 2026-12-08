@@ -4,7 +4,7 @@ layout: archive
 
 {{ content }}
 
-<p>글과 Wiki의 태그를 함께 모았다.</p>
+<p data-src="_layouts/tags.html">글과 Wiki의 태그를 함께 모았다.</p>
 
 {% assign documents = site.posts | concat: site.wiki %}
 {% assign all_tags = "" | split: "," %}
@@ -16,19 +16,19 @@ layout: archive
 <ul class="taxonomy__index">
   {% for tag in all_tags %}
     {% assign tagged = documents | where_exp: "doc", "doc.tags contains tag" %}
-    <li><a href="#{{ tag | slugify }}"><strong>{{ tag | escape }}</strong> <span class="taxonomy__count">{{ tagged.size }}</span></a></li>
+    <li><a href="#{{ tag | slugify }}"><strong data-no-edit>{{ tag | escape }}</strong> <span class="taxonomy__count" data-no-edit>{{ tagged.size }}</span></a></li>
   {% endfor %}
 </ul>
 
 {% for tag in all_tags %}
   {% assign tagged = documents | where_exp: "doc", "doc.tags contains tag" %}
   <section id="{{ tag | slugify }}" class="taxonomy__section">
-    <h2 class="archive__subtitle">{{ tag | escape }}</h2>
-    <div class="entries-list">
+  <h2 class="archive__subtitle" data-no-edit>{{ tag | escape }}</h2>
+    <ul class="entry-list">
       {% for post in tagged %}
-        {% include archive-single.html type="list" %}
+        <li><a data-src="{{ post.path }}" href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></li>
       {% endfor %}
-    </div>
+    </ul>
     <a href="#page-title" class="back-to-top">{{ site.data.ui-text[site.locale].back_to_top | default: 'Back to top' }} &uarr;</a>
   </section>
 {% endfor %}

@@ -1,0 +1,17 @@
+---
+layout: archive
+---
+{{ content }}
+<ul class="taxonomy__index">
+{% for category in site.categories %}
+  <li><a href="#{{ category[0] | slugify }}"><span data-no-edit>{{ category[0] | escape }}</span> <small data-no-edit>{{ category[1].size }}</small></a></li>
+{% endfor %}
+</ul>
+{% for category in site.categories %}
+<section id="{{ category[0] | slugify }}" class="taxonomy__section">
+  <h2 data-no-edit>{{ category[0] | escape }}</h2>
+  <ul class="entry-list">
+    {% for post in category[1] %}<li><a data-src="{{ post.path }}" href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></li>{% endfor %}
+  </ul>
+</section>
+{% endfor %}
