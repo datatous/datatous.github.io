@@ -88,3 +88,12 @@
 #admin-panel .ap-status.err{color:#b91c1c;}
 
 @media print{#admin-bar,#admin-panel{display:none!important;}}
+
+@media (max-width: 640px){
+  #admin-bar{gap:8px;padding:8px 10px;font-size:.78rem;}
+  #admin-bar .ab-hint{display:none;}
+  #admin-bar .ab-off{padding:7px 10px;font-size:.74rem;}
+  .admin-on body{padding-top:40px!important;}
+  #admin-panel{right:8px;bottom:8px;width:calc(100vw - 16px);max-width:360px;}
+  #admin-panel .ap-body{max-height:min(34vh,240px);}
+}

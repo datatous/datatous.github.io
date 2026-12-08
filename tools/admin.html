@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>AX Hub · 사이트 관리</title>
+  <link rel="stylesheet" href="./admin-console.css">
+  <script src="./admin-console.js" defer></script>
+</head>
+<body>
+  <header class="app-header">
+    <a class="brand" href="/admin" aria-label="AX Hub 사이트 관리 홈">
+      <span class="brand-mark" aria-hidden="true">AX</span>
+      <span>AX Hub <small>사이트 관리</small></span>
+    </a>
+    <div class="header-tools">
+      <span class="connection-chip" id="save-server-status" data-state="checking" role="status">저장 서버 확인 중</span>
+      <button class="discard-button" id="discard-draft" type="button" disabled>초안 비우기</button>
+      <button class="publish-button" id="publish-draft" type="button" disabled>배포 <span id="draft-count">0</span></button>
+      <button class="logout-button" id="logout" type="button">로그아웃</button>
+      <a class="public-link" href="https://datatous.github.io/" target="_blank" rel="noopener">공개 사이트 열기 <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+
+  <div class="admin-layout">
+    <aside class="page-sidebar" aria-label="사이트 페이지">
+      <p class="sidebar-heading">페이지</p>
+      <label class="page-search-label" for="page-search">페이지 찾기</label>
+      <input id="page-search" class="page-search" type="search" placeholder="글 제목이나 주소" autocomplete="off">
+      <nav class="page-nav">
+        <button type="button" data-page="/" data-title="홈" aria-current="page"><span class="nav-mark" aria-hidden="true">H</span>홈</button>
+        <button type="button" data-page="/posts/" data-title="글 목록"><span class="nav-mark" aria-hidden="true">글</span>글 목록</button>
+        <button type="button" data-page="/keep/" data-title="생각의 서가"><span class="nav-mark" aria-hidden="true">서</span>생각의 서가</button>
+        <button type="button" data-page="/wiki/" data-title="지식 위키"><span class="nav-mark" aria-hidden="true">위</span>지식 위키</button>
+        <button type="button" data-page="/about/" data-title="소개"><span class="nav-mark" aria-hidden="true">소</span>소개</button>
+        <button type="button" data-page="/profile/" data-title="프로필"><span class="nav-mark" aria-hidden="true">프</span>프로필</button>
+        <button type="button" data-page="/search/" data-title="검색"><span class="nav-mark" aria-hidden="true">검</span>검색</button>
+      </nav>
+      <div class="sidebar-note">
+        <span class="local-icon" aria-hidden="true">●</span>
+        <p><strong>초안은 비공개예요</strong><br>배포를 눌러야 공개 사이트에 반영돼요.</p>
+      </div>
+    </aside>
+
+    <main class="editor-main">
+      <div class="page-heading">
+        <div>
+          <p class="breadcrumb">사이트 <span aria-hidden="true">/</span> <span id="current-page-label">홈</span></p>
+          <h1 id="page-title">홈</h1>
+          <p class="page-description">미리보기에서 문장을 고치고, 초안 저장 후 배포할 수 있어요.</p>
+        </div>
+        <span class="connection-chip preview-chip" id="preview-status" data-state="checking" role="status">미리보기 확인 중</span>
+      </div>
+
+      <section class="preview-card" aria-label="사이트 미리보기">
+        <div class="preview-toolbar">
+          <div class="viewport-controls" role="group" aria-label="미리보기 화면 크기">
+            <button type="button" data-viewport="desktop" aria-pressed="true">데스크톱</button>
+            <button type="button" data-viewport="mobile" aria-pressed="false">모바일</button>
+          </div>
+          <div class="preview-actions">
+            <a class="open-link" id="open-preview" aria-disabled="true" target="_blank" rel="noopener">새 탭에서 열기 <span aria-hidden="true">↗</span></a>
+            <button class="refresh-button" id="refresh-preview" type="button">다시 확인</button>
+          </div>
+        </div>
+
+        <div class="frame-wrap" id="frame-wrap" data-viewport="desktop">
+          <iframe id="site-preview" title="AX Hub 사이트 미리보기" hidden></iframe>
+          <div class="preview-placeholder" id="preview-placeholder" role="status">
+            <span class="placeholder-mark" aria-hidden="true">AX</span>
+            <h2 id="placeholder-title">미리보기 서버에 연결하는 중이에요</h2>
+            <p id="placeholder-copy">사이트 화면을 확인하고 있어요.</p>
+            <details id="setup-help">
+              <summary>미리보기가 열리지 않나요?</summary>
+              <p>원격 편집은 공개 사이트를 불러와요. 공개 사이트 연결 상태를 확인해 주세요.</p>
+              <code>bundle exec jekyll serve --host 127.0.0.1 --livereload</code>
+              <p>저장 서버는 <code>python tools/admin_edit_server.py</code>로 켜요.</p>
+              <p class="setup-url">관리 화면 주소는 <code>http://localhost:4001</code>이에요. 파일을 직접 열지 않아도 돼요.</p>
+            </details>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <aside class="inspector" aria-label="편집 안내">
+      <section class="inspector-section">
+        <p class="section-kicker">EDIT</p>
+        <h2>문구를 고치는 순서</h2>
+        <ol class="steps">
+          <li><span>문구 클릭</span><small>미리보기에서 고칠 문장을 선택해요.</small></li>
+          <li><span>Enter로 확인</span><small>수정 내용이 미리보기와 변경 목록에 보여요.</small></li>
+          <li><span>초안 저장</span><small>비공개로 보관하고, 공개 전까지 다시 확인해요.</small></li>
+          <li><span>배포</span><small>확정하면 master에 기록되고 사이트 배포가 시작돼요.</small></li>
+        </ol>
+        <p class="escape-tip"><kbd>Esc</kbd>를 누르면 편집 중인 문장만 되돌려요.</p>
+      </section>
+      <section class="inspector-section save-note">
+        <p class="section-kicker">PRIVATE DRAFT</p>
+        <h2>공개 전까지는 비공개</h2>
+        <p>초안은 Netlify의 비공개 저장소에만 있어요. 배포를 누르면 master에 커밋되고 GitHub Pages가 새 화면을 만들어요.</p>
+      </section>
+      <footer class="inspector-footer">AX Hub 관리 화면 · 공유 비밀번호로 보호</footer>
+    </aside>
+  </div>
+</body>
+</html>

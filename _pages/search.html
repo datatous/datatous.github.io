@@ -1,0 +1,22 @@
+---
+title: "검색"
+layout: hub_collection
+permalink: /search/
+excerpt: "글과 위키 본문에서 찾기"
+---
+<header class="wrap archive-head">
+  <h1 data-edit>{{ page.title }}</h1>
+  <p data-edit>{{ page.excerpt }}</p>
+</header>
+<section class="wrap search-area" aria-label="검색 결과">
+  <form class="search-form" id="hub-search-form" data-index="{{ '/search/index.json' | relative_url }}">
+    <label for="hub-search-input" data-src="_pages/search.html">검색어</label>
+    <input id="hub-search-input" type="search" name="q" required>
+    <select name="in" aria-label="검색 범위"><option value="">글과 위키</option><option value="posts">글</option><option value="wiki">위키</option></select>
+    <button><span data-src="_pages/search.html">검색</span></button>
+  </form>
+  <p id="hub-search-status" role="status" data-no-edit></p>
+  <ul class="entry-list" id="hub-search-results"></ul>
+  <noscript><p><a href="{{ '/posts/' | relative_url }}">글 목록</a>과 <a href="{{ '/wiki/' | relative_url }}">위키 목록</a>에서 찾아보세요.</p></noscript>
+</section>
+<script src="{{ '/assets/js/hub-search.js' | relative_url }}" defer></script>

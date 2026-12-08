@@ -1,7 +1,7 @@
 ---
-title: "About"
+title: "Henry 소개"
 permalink: /about/
-layout: single
+layout: hub_read
 author_profile: false
 classes: wide
 ---
@@ -68,7 +68,7 @@ classes: wide
   background:linear-gradient(90deg,var(--blue),transparent);}
 
 /* stats */
-.stat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px 26px;}
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:14px 26px;}
 .stat{padding:4px 0;}
 .stat .row{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:5px;}
 .stat .nm{font-weight:700;font-size:.95rem;color:var(--ink);}

@@ -1,0 +1,10 @@
+[build]
+  publish = "netlify/public"
+  functions = "netlify/functions"
+
+[functions]
+  included_files = [
+    "tools/admin.html",
+    "tools/admin-console.css",
+    "tools/admin-console.js"
+  ]

@@ -1,7 +1,7 @@
 ---
-title: "About · 텍스트 소개"
+title: "Henry의 일과 경력"
 permalink: /profile/
-layout: single
+layout: hub_read
 author_profile: false
 toc: true
 toc_sticky: true

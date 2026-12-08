@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {% include seo.html %}
+  <link rel="alternate" type="application/atom+xml" title="{{ site.title | escape }}" href="{{ '/feed.xml' | relative_url }}">
+  {% if page.layout == 'hub_read' %}<link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">{% endif %}
+  {% include head/custom.html %}
+  <link rel="stylesheet" href="{{ '/assets/css/hub-studio.css' | relative_url }}">
+  <script src="{{ '/assets/js/hub-reader.js' | relative_url }}" defer></script>
+</head>
+<body class="hub-shell{% if page.layout == 'home_landing' %} hub-home{% endif %}{% if page.layout == 'hub_read' %} hub-reader{% endif %}">
+  {% include hub-header.html %}
+  <main id="main" tabindex="-1">{{ content }}</main>
+  {% include hub-footer.html %}
+</body>
+</html>

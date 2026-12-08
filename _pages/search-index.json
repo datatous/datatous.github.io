@@ -1,0 +1,18 @@
+---
+layout: none
+permalink: /search/index.json
+sitemap: false
+---
+[
+{% assign documents = site.posts | concat: site.wiki %}
+{% for doc in documents %}
+  {
+    "title": {{ doc.title | strip_html | jsonify }},
+    "path": {{ doc.path | jsonify }},
+    "url": {{ doc.url | relative_url | jsonify }},
+    "collection": {{ doc.collection | jsonify }},
+    "text": {{ doc.content | strip_html | normalize_whitespace | jsonify }},
+    "tags": {{ doc.tags | join: ' ' | jsonify }}
+  }{% unless forloop.last %},{% endunless %}
+{% endfor %}
+]

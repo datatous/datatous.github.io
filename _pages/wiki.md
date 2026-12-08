@@ -1,39 +1,28 @@
 ---
 title: "지식 위키"
 permalink: /wiki/
-layout: single
-author_profile: false
-sidebar:
-  nav: "wiki"
-header:
-  overlay_image: /assets/images/header-banner.png
-  overlay_filter: 0.35
-excerpt: "공부하고, 만들고, 이해한 것들을 실시간으로 쌓는 지식 창고.<br>Henry의 에이전틱 시스템이 자동으로 관리합니다."
+layout: hub_collection
+excerpt: "공부하거나 만들다가 다시 볼 만했던 개념과 도구. 출처를 함께 적는다."
 ---
-
-내 로컬 에이전틱 시스템의 **LLM Wiki**가 이곳으로 동기화된다. 읽은 아티클, 직접 구현하며 이해한 개념, 도구 분석을 출처와 함께 정리한다. 페이지는 삭제되지 않고 계속 업데이트된다.
-
-{% assign type_names = "concept|Concepts|개념,entity|Entities|도구·시스템,topic|Topics|토픽,project|Projects|프로젝트,event|Events|이벤트" | split: "," %}
-{% for tn in type_names %}
-{% assign parts = tn | split: "|" %}
-{% assign docs = site.wiki | where: "wiki_type", parts[0] | sort: "last_modified_at" | reverse %}
-{% if docs.size > 0 %}
-
-## {{ parts[1] }} <small>· {{ parts[2] }}</small>
-
-<div class="entries-list">
-{% for doc in docs %}
-<div class="archive__item">
-  <h3 class="archive__item-title" style="margin-bottom:0.3em;"><a href="{{ doc.url | relative_url }}">{{ doc.title }}</a></h3>
-  <p class="archive__item-excerpt" style="margin:0;">{{ doc.excerpt | strip_html | truncate: 120 }}</p>
-  <p class="archive__item-excerpt" style="margin:0.4em 0 0;"><small>업데이트 {{ doc.last_modified_at | date: "%Y-%m-%d" }}{% if doc.tags %} · {{ doc.tags | join: ", " }}{% endif %}</small></p>
-</div>
+<header class="wrap archive-head">
+  <h1 data-edit>{{ page.title }}</h1>
+  <p data-edit>{{ page.excerpt }}</p>
+  <a class="text-link" href="{{ '/search/?in=wiki' | relative_url }}"><span data-src="_pages/wiki.md">위키 본문 검색</span> <span aria-hidden="true">↗</span></a>
+</header>
+{% assign groups = "concept|개념,entity|도구·시스템,topic|주제,project|프로젝트,event|이벤트" | split: "," %}
+<div class="wrap wiki-index">
+{% for group in groups %}
+  {% assign pair = group | split: "|" %}
+  {% assign docs = site.wiki | where: "wiki_type", pair[0] | sort: "last_modified_at" | reverse %}
+  {% if docs.size > 0 %}
+  <section class="wiki-group" id="{{ pair[0] }}">
+    <h2><span data-src="_pages/wiki.md">{{ pair[1] }}</span> <small data-no-edit>{{ docs.size }}</small></h2>
+    <ul class="entry-list">
+      {% for doc in docs %}
+      <li><a data-src="{{ doc.path }}" href="{{ doc.url | relative_url }}">{{ doc.title | escape }}</a>{% if doc.last_modified_at %}<time datetime="{{ doc.last_modified_at | date: '%Y-%m-%d' }}">{{ doc.last_modified_at | date: '%Y.%m.%d' }}</time>{% endif %}</li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% endif %}
 {% endfor %}
 </div>
-{% endif %}
-{% endfor %}
-
-{% assign total = site.wiki | size %}
-{% if total == 0 %}
-> 아직 동기화된 위키 페이지가 없습니다.
-{% endif %}

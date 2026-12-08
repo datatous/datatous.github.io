@@ -14,7 +14,8 @@
       history.pushState({}, '', url);
     }
   }
-  if (cards.length) {
+  if (buttons.length) {
+    buttons[0].closest('.hub-filter').hidden = false;
     filterPosts(new URLSearchParams(location.search).get('cat'));
     buttons.forEach(function (b) { b.addEventListener('click', function () { filterPosts(b.dataset.cat, true); }); });
     addEventListener('popstate', function () { filterPosts(new URLSearchParams(location.search).get('cat')); });
@@ -36,6 +37,7 @@
     kinds.forEach(function (button) { button.setAttribute('aria-pressed', String(button.dataset.kindFilter === kind)); });
   }
   if (search) {
+    search.closest('.catalogue-tools').hidden = false;
     kinds.forEach(function (b) { b.addEventListener('click', function () { kind = b.dataset.kindFilter; filterResearch(); }); });
     search.addEventListener('input', filterResearch);
     filterResearch();
