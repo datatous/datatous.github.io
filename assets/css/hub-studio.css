@@ -218,7 +218,7 @@ html { font-size: 100%; word-break: keep-all; overflow-wrap: anywhere; }
   .hub-shell .wordmark { font-size: 1.08rem; gap: 5px; }
   .wordmark-symbol { width: 13px; height: 13px; }
   .wordmark-symbol::after { width: 4px; height: 4px; right: 1px; bottom: 1px; }
-  .nav-links { gap: 10px; font-size: .86rem; }
+  .nav-links { flex-wrap: wrap; justify-content: flex-end; gap: 4px 10px; font-size: .86rem; }
   .nav-links .nav-search { padding-inline-start: 8px; }
   .home-intro, .feature, .home-index, .kp-item { grid-template-columns: 1fr; }
   .feature h2 { margin-top: 13px; }
@@ -238,6 +238,15 @@ html { font-size: 100%; word-break: keep-all; overflow-wrap: anywhere; }
   .nav-links { gap: 8px; }
   .entry-list li { flex-wrap: wrap; }
 }
+.etc-actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0; }
+.etc-btn { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 16px; border: 1px solid var(--line); border-radius: 4px; font-weight: 700; text-decoration: none; color: var(--ink); background: #fff; }
+.etc-btn--primary { background: var(--accent); border-color: var(--accent); color: #fff !important; }
+.etc-pdf-frame { width: 100%; height: 560px; border: 1px solid var(--line); border-radius: 4px; background: #fff; margin: 12px 0 18px; }
+.etc-slide-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 14px; }
+.etc-slide-card { margin: 0; border: 1px solid var(--line); border-radius: 4px; overflow: hidden; background: #fff; }
+.etc-slide-card img { display: block; width: 100%; height: auto; }
+.etc-slide-card figcaption { padding: 8px 10px; font-size: .82rem; color: var(--muted); border-top: 1px solid var(--line); }
+@media (max-width: 640px) { .etc-pdf-frame { display: none; } .etc-slide-grid { grid-template-columns: 1fr; } }
 @media (prefers-reduced-motion: reduce) {
   .hub-shell *, .hub-shell *::before, .hub-shell *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }

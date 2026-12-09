@@ -114,6 +114,7 @@ Mermaid에도 한계는 있다. `architecture-beta`의 아이콘 팩은 GitHub·
 처음엔 "누가 누구 밑에 있나" 식의 조직도로 그렸다. 그런데 이 하네스의 워커들은 서로 말을 주고받지 않는다. 앞 워커가 `output/`에 떨군 파일을 뒷 워커가 `input/`에서 집어 갈 뿐이다. 그래서 **선이 이어져 있으면 일이 흐르고, 끊겨 있으면 안 흐르는 배선도**로 그리는 게 맞았다. 톤 게이트처럼 모든 산출이 한 점으로 모이는 구조도 배선도에서만 보인다.
 
 ## Connections
+- → [카드뉴스 디자인 시스템: 3-Track과 디자인 잠금](/wiki/concept-cardnews-design-system-three-tracks/) : 같은 점검 게이트에 디자인 지문을 거는 사례
 - → [하네스 다이어트: 실측으로 워커를 내리는 법](/wiki/concept-harness-diet-measurement-driven-pruning/) : 짝이 되는 원칙. 저기가 "무엇을 내릴까"라면 여기는 "줄인 구조를 어떻게 안 낡게 지킬까"
 - → [Henry Agentic System](/wiki/entity-henry-agentic-system/) : 이 생성·검사 장치가 돌고 있는 하네스
 - → [Harness Engineering](/wiki/concept-harness-engineering/) : Feedforward·Deterministic 방어의 구체 사례, 그림 생성 자체가 가드레일이다
