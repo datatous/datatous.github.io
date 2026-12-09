@@ -2,7 +2,7 @@
 title: "Henry Agentic System"
 wiki_type: entity
 tags: [agentic-system, harness, claude-code, workers, orchestration, expert-pool, henry]
-last_modified_at: 2026-11-28
+last_modified_at: 2026-12-07
 excerpt: "> 한 줄로: 내가 Claude Code · Orca 위에 직접 만든 개인 자동화 하네스다. 폴더 하나가 작업자(워커) 한 명이고, 단일 작업은 현재 세션에서 바로 끝내고, 여러 에이전트를 섞거나 병렬로 돌릴 때만 Orca 내장 오케스트레이션 스킬을 부른다. 2026-11-28 기준 워커 폴더 11(휴면 6 별도) · 에이전트 10(+ 벤더링 3) · 스킬"
 ---
 
@@ -82,6 +82,10 @@ Claude Code 자동 메모리(`~/.claude/projects/<프로젝트>/memory/`)와 리
 - **공개본은 읽기 좋게 가공한다**. `위키링크`는 실제 링크로 바꾸고, 출처 태그는 페이지 끝 "근거 자료" 한 줄로 모은다. Mermaid 블록은 사이트에서 그림으로 렌더된다.
 - **발행은 한 체크아웃에서만**: 변환기는 원본에 없는 공개 페이지를 지우므로 정본 체크아웃 한 곳에서만 발행한다.
 
+### 디슬롭 검증 · 리서치 레이더 연동 (2026-12-07)
+- **벤더링 스킬 원본 보존 + 외부 스캐너 결합**: `ref/humanize-korean.md` 규정에 따라 `.claude/skills/humanize-korean/` 원본은 수정하지 않고, 발표 자료·안내 HTML 윤문 시 `--genre report` 대신 `--genre blog`로 `diagnostician -> monolith -> finalizer` 3단계를 모두 돌린다. 여기에 외부 결정적 스캐너(`pebblous/measure.py`, `avoid-ai-design/detect.mjs`)와 `C-13` 제목 검사, `hallmark`·`impeccable` 규칙을 작업 파이프라인에 결합했다(발표 파이프라인 `Adopt`, 하네스 정식 벤더 승격 여부는 `Assess`).
+- **외부 조사 레지스트리 확장**: 문체·디자인 디슬롭에 관한 공개 GitHub 저장소 9건을 `ref/research/sources.json`에 추가하고 `research_radar.py record`/`refresh`/`check`를 통과시켰다(누적 `103 sources, 99 observations`).
+
 ### 걸어온 길
 
 | 시점 | 구조 |
@@ -99,6 +103,9 @@ Claude Code 자동 메모리(`~/.claude/projects/<프로젝트>/memory/`)와 리
 ## Connections
 - → [하네스 다이어트: 실측으로 워커를 내리는 법](/wiki/concept-harness-diet-measurement-driven-pruning/) : 14개까지 늘었던 워커를 줄이고 유지하는 방법
 - → [그림도 검사 대상으로: 실측에서 생성하는 배선도](/wiki/concept-generated-diagrams-as-consistency-checks/) : `harness_map.py --check`와 자동 생성 배선도
+- → [카드뉴스 디자인 시스템: 3-Track과 디자인 잠금](/wiki/concept-cardnews-design-system-three-tracks/) : 공용 카드뉴스 도구의 3-Track 디자인과 코드 잠금
+- → [한국어 AI 문체 디슬롭: 진단 맹점과 다단계 윤문 파이프라인](/wiki/concept-korean-ai-text-deslop/) : `humanize-korean` 3단계 실행과 외부 텍스트 스캐너 결합 기준
+- → [발표 자료·HTML의 AI 디자인 슬롭 제거 기준](/wiki/concept-anti-ai-design-presentation-html/) : `avoid-ai-design`·`hallmark`·`impeccable` 기반 HTML·슬라이드 품질 게이트
 - → [Harness Engineering](/wiki/concept-harness-engineering/) : 이 시스템이 따르는 상위 관점
 - → [12 Agentic Harness Patterns](/wiki/concept-12-harness-patterns/) : 패턴 목록
 - → [Claude Code Architecture](/wiki/concept-claude-code-architecture/) : 기반 아키텍처
@@ -111,4 +118,4 @@ Claude Code 자동 메모리(`~/.claude/projects/<프로젝트>/memory/`)와 리
 - 워커 간 `output/ → input/` 전달은 메인 세션이 직접 이어 준다.
 - 토큰 사용량은 세션 단위로만 보며 워커별 비용 대시보드는 없다.
 
-<p class="wiki-sources"><b>근거 자료</b> <code>023-harness-v12-orchestration-slimming-2026-09-23.md</code> · <code>034-harness-v13-orca-orchestration-update-2026-11-28.md</code> · <code>026-harness-v12-technical-details-2026-09-23.md</code> · <code>024-harness-generated-diagram-check-gate-2026-09-23.md</code> · <code>007-harness-claude-md-snapshot.md</code> · <code>025-wiki-publish-pipeline-fixes-2026-09-23.md</code></p>
+<p class="wiki-sources"><b>근거 자료</b> <code>023-harness-v12-orchestration-slimming-2026-09-23.md</code> · <code>034-harness-v13-orca-orchestration-update-2026-11-28.md</code> · <code>026-harness-v12-technical-details-2026-09-23.md</code> · <code>024-harness-generated-diagram-check-gate-2026-09-23.md</code> · <code>007-harness-claude-md-snapshot.md</code> · <code>025-wiki-publish-pipeline-fixes-2026-09-23.md</code> · <code>039-vwm-presentation-v12-deslop-log-2026-12-07.md</code> · <code>040-ai-deslop-mechanisms-research-2026-12-07.md</code></p>

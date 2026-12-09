@@ -43,6 +43,8 @@ footer:
       url: "/keep/"
     - label: "위키"
       url: "/wiki/"
+    - label: "기타 콘텐츠"
+      url: "/etc/"
     - label: "소개"
       url: "/about/"
 

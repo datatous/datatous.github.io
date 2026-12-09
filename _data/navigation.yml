@@ -5,6 +5,8 @@ main:
     url: /keep/
   - title: "위키"
     url: /wiki/
+  - title: "기타 콘텐츠"
+    url: /etc/
   - title: "소개"
     url: /about/
 
@@ -25,10 +27,14 @@ wiki:
         url: /wiki/concept-generated-diagrams-as-consistency-checks/
       - title: "로컬 음성 에이전트 파이프라인 구성 패턴 (Windows)"
         url: /wiki/concept-local-voice-agent-pipeline/
+      - title: "발표 자료·HTML의 AI 디자인 슬롭 제거 기준"
+        url: /wiki/concept-anti-ai-design-presentation-html/
       - title: "텍스트 처리 함정: PowerShell BOM과 정규식 \\s"
         url: /wiki/concept-powershell-regex-text-pitfalls/
       - title: "하네스 다이어트: 실측으로 워커를 내리는 법"
         url: /wiki/concept-harness-diet-measurement-driven-pruning/
+      - title: "한국어 AI 문체 디슬롭: 진단 맹점과 다단계 윤문 파이프라인"
+        url: /wiki/concept-korean-ai-text-deslop/
       - title: "Copilot Chat 응답 모드와 작업 모델의 2계층 구조"
         url: /wiki/concept-copilot-response-mode-vs-task-model/
       - title: "Henry의 AI 보조 업무 접근 방식"
@@ -43,12 +49,16 @@ wiki:
         url: /wiki/concept-mail-attachment-automation-constraint/
       - title: "문서 리포가 부푸는 진짜 원인: 백업의 백업"
         url: /wiki/concept-repo-doc-sprawl-diagnosis/
+      - title: "사이트 편집기와 미리보기·비공개 배포"
+        url: /wiki/concept-local-site-editor-preview/
       - title: "순번 파일명 자산 폴더의 재동기화: 지각 해시 대조"
         url: /wiki/concept-asset-resync-perceptual-hash/
       - title: "에이전트가 CLI 세션을 띄울 때의 함정"
         url: /wiki/concept-spawning-cli-sessions/
       - title: "예매 사이트 매크로 탐지와 자동화 중단 판단"
         url: /wiki/concept-booking-site-macro-detection/
+      - title: "카드뉴스 디자인 시스템: 3-Track과 디자인 잠금"
+        url: /wiki/concept-cardnews-design-system-three-tracks/
       - title: "편집 가능한 아티팩트와 SSOT 대기함 패턴"
         url: /wiki/concept-editable-artifact-staging/
       - title: "네이버 메일 IMAP 연동 — 인증 강제와 인코딩 함정"
@@ -65,6 +75,10 @@ wiki:
         url: /wiki/entity-skills-sh/
   - title: "Topics"
     children:
+      - title: "영상 World Model 효율화 체계: 3대 분류, 2가지 병목, 4가지 해법 (arXiv 2603.28489)"
+        url: /wiki/topic-video-world-model-efficiency-taxonomy/
+      - title: "영상 생성 모델 월드모델 서베이(arXiv 2603.28489): 읽을 때 틀리기 쉬운 사실"
+        url: /wiki/topic-video-world-model-survey-reading-pitfalls/
       - title: "Claude 4.x 신기능 & 하네스 적용"
         url: /wiki/topic-claude-4x-features/
       - title: "공개 직무·역량 데이터와 AI 노출도 연구 지형"
