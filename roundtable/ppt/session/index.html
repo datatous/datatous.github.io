@@ -1,0 +1,764 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<title>생각외주증후군 공유 세션</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="트렌드에서 정의, 실시간 체크리스트, 오늘부터 쓰는 3가지 약속까지 이어지는 공유 세션용 안내 페이지.">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet">
+<style>
+:root {
+  --bg: #f4f6fa;
+  --surface: #ffffff;
+  --surface-soft: #f7f9fc;
+  --ink: #162235;
+  --muted: #58677b;
+  --line: #dce3ee;
+  --accent: #22589e;
+  --accent-soft: #e8f0fb;
+  --ok: #1b7b4c;
+  --ok-soft: #e2f3ea;
+  --warn: #a75e00;
+  --warn-soft: #fdf1dc;
+  --risk: #b53a3a;
+  --risk-soft: #fbe9e9;
+  --radius: 16px;
+  --shadow: 0 6px 24px rgba(22, 34, 53, 0.05);
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #10161f;
+    --surface: #18212f;
+    --surface-soft: #1f2b3d;
+    --ink: #e8eef6;
+    --muted: #a1b1c5;
+    --line: #2d3b4e;
+    --accent: #7db4f0;
+    --accent-soft: #1b314b;
+    --ok: #5dd294;
+    --ok-soft: #153324;
+    --warn: #f1b356;
+    --warn-soft: #362814;
+    --risk: #f27e7e;
+    --risk-soft: #391c1f;
+    --shadow: 0 8px 26px rgba(0, 0, 0, 0.32);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #10161f;
+  --surface: #18212f;
+  --surface-soft: #1f2b3d;
+  --ink: #e8eef6;
+  --muted: #a1b1c5;
+  --line: #2d3b4e;
+  --accent: #7db4f0;
+  --accent-soft: #1b314b;
+  --ok: #5dd294;
+  --ok-soft: #153324;
+  --warn: #f1b356;
+  --warn-soft: #362814;
+  --risk: #f27e7e;
+  --risk-soft: #391c1f;
+  --shadow: 0 8px 26px rgba(0, 0, 0, 0.32);
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 16.5px/1.8 "Pretendard Variable", "Pretendard", system-ui, -apple-system, sans-serif;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+button, input, a { -webkit-tap-highlight-color: transparent; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+.sticky-nav {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: color-mix(in srgb, var(--surface) 92%, transparent);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+}
+.sticky-inner {
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 8px max(16px, env(safe-area-inset-left, 0px));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.step-pills {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding: 2px 0;
+}
+.step-pills::-webkit-scrollbar { display: none; }
+.step-pills a {
+  flex: 0 0 auto;
+  text-decoration: none;
+  color: var(--muted);
+  font-size: .8rem;
+  font-weight: 600;
+  padding: 6px 11px;
+  border-radius: 99px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  white-space: nowrap;
+}
+.step-pills a:hover, .step-pills a.active {
+  color: var(--accent);
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+.theme-btn {
+  flex: 0 0 auto;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  border-radius: 99px;
+  padding: 6px 12px;
+  min-height: 36px;
+  font: inherit;
+  font-size: .78rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+main {
+  max-width: 760px;
+  margin: 0 auto;
+  padding-block: 24px 80px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+
+/* Hero / Session Opening */
+.hero {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 26px 22px;
+  box-shadow: var(--shadow);
+}
+.eyebrow {
+  margin: 0 0 8px;
+  font-size: .84rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+h1 {
+  font-size: clamp(1.45rem, 4vw, 1.92rem);
+  line-height: 1.35;
+  letter-spacing: -0.025em;
+  margin: 0 0 12px;
+}
+.hero-desc {
+  margin: 0 0 18px;
+  color: var(--muted);
+  font-size: .96rem;
+}
+.session-map {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+@media (max-width: 520px) {
+  .session-map { grid-template-columns: 1fr; }
+}
+.session-map a {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 11px 13px;
+  border-radius: 12px;
+  background: var(--surface-soft);
+  border: 1px solid var(--line);
+  text-decoration: none;
+  color: inherit;
+  font-size: .88rem;
+}
+.session-map a:hover { border-color: var(--accent); }
+.session-map b {
+  color: var(--accent);
+  font-size: .82rem;
+  flex-shrink: 0;
+}
+
+/* Session Blocks */
+.session-sec {
+  margin-top: 48px;
+  scroll-margin-top: 72px;
+}
+.sec-badge {
+  display: inline-block;
+  font-size: .78rem;
+  font-weight: 700;
+  color: var(--accent);
+  background: var(--accent-soft);
+  padding: 3px 10px;
+  border-radius: 99px;
+  margin-bottom: 8px;
+}
+h2 {
+  font-size: 1.35rem;
+  line-height: 1.38;
+  letter-spacing: -0.02em;
+  margin: 0 0 14px;
+}
+h3 { font-size: 1.03rem; margin: 0 0 8px; }
+p { margin: 0 0 13px; }
+p:last-child { margin-bottom: 0; }
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 19px 20px;
+  box-shadow: var(--shadow);
+}
+.cards { display: grid; gap: 12px; }
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+@media (max-width: 600px) {
+  .grid-2, .grid-3 { grid-template-columns: 1fr; }
+}
+
+.stat-card {
+  background: var(--accent-soft);
+  border-radius: 13px;
+  padding: 14px 15px;
+}
+.stat-card b {
+  display: block;
+  font-size: 1.48rem;
+  line-height: 1.2;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+  margin-bottom: 5px;
+}
+.stat-card span {
+  font-size: .86rem;
+  line-height: 1.5;
+}
+
+.analogy {
+  border-left: 4px solid var(--accent);
+  background: var(--accent-soft);
+  padding: 14px 16px;
+  border-radius: 0 12px 12px 0;
+  margin: 14px 0;
+}
+
+.src {
+  display: inline-block;
+  font-size: .78rem;
+  font-weight: 600;
+  color: var(--accent);
+  text-decoration: none;
+  border: 1px solid var(--line);
+  background: var(--surface-soft);
+  border-radius: 99px;
+  padding: 2px 9px;
+  margin-top: 6px;
+}
+
+/* Loop Diagram */
+.diagram-box {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 17px 18px;
+  margin-top: 14px;
+  box-shadow: var(--shadow);
+}
+.diagram-box svg { width: 100%; height: auto; display: block; margin-top: 8px; }
+.loop-mobile {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 10px;
+}
+@media (max-width: 520px) {
+  .loop-mobile { grid-template-columns: 1fr; }
+}
+.loop-pill {
+  border-radius: 11px;
+  padding: 12px 13px;
+  font-size: .88rem;
+  line-height: 1.55;
+}
+.loop-risk { background: var(--risk-soft); }
+.loop-ok { background: var(--ok-soft); }
+.loop-pill strong { display: block; margin-bottom: 4px; }
+
+/* Interactive 8-Item Live Checklist */
+.diag-bar {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 16px 18px;
+  margin-bottom: 12px;
+  box-shadow: var(--shadow);
+}
+.diag-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+.diag-actions {
+  display: flex;
+  gap: 6px;
+}
+.btn-sm {
+  border: 1px solid var(--line);
+  background: var(--surface-soft);
+  color: var(--ink);
+  border-radius: 8px;
+  padding: 6px 11px;
+  min-height: 38px;
+  font: inherit;
+  font-size: .8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.btn-sm:hover { border-color: var(--accent); }
+.st {
+  display: inline-block;
+  font-size: .82rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 7px;
+}
+.st.ok { background: var(--ok-soft); color: var(--ok); }
+.st.warn { background: var(--warn-soft); color: var(--warn); }
+.st.risk { background: var(--risk-soft); color: var(--risk); }
+.diag-msg { margin: 8px 0 0; font-size: .95rem; }
+
+.check-list { display: grid; gap: 8px; }
+.check-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 13px 15px;
+  min-height: 52px;
+  cursor: pointer;
+  font-size: .95rem;
+  transition: border-color .15s ease, background .15s ease;
+}
+.check-item input {
+  width: 21px;
+  height: 21px;
+  margin-top: 3px;
+  accent-color: var(--accent);
+  flex-shrink: 0;
+}
+.check-item.checked {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+.legend-list { display: grid; gap: 8px; margin-top: 12px; }
+.legend-row {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 10px 13px;
+  font-size: .88rem;
+}
+.talk-prompt {
+  margin-top: 12px;
+  background: var(--warn-soft);
+  border-radius: 12px;
+  padding: 14px 16px;
+  font-size: .93rem;
+}
+
+/* Before/After & Promises */
+.compare {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+@media (max-width: 520px) {
+  .compare { grid-template-columns: 1fr; }
+}
+.cmp-bad { background: var(--risk-soft); border-radius: 11px; padding: 13px 14px; font-size: .91rem; }
+.cmp-good { background: var(--ok-soft); border-radius: 11px; padding: 13px 14px; font-size: .91rem; }
+.cmp-tag { display: inline-block; font-size: .75rem; font-weight: 700; margin-bottom: 4px; }
+.cmp-bad .cmp-tag { color: var(--risk); }
+.cmp-good .cmp-tag { color: var(--ok); }
+
+.promise-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--accent);
+  border-radius: var(--radius);
+  padding: 16px 18px;
+  box-shadow: var(--shadow);
+}
+.closing-box {
+  margin-top: 18px;
+  background: var(--accent-soft);
+  border: 1px solid color-mix(in srgb, var(--accent) 40%, transparent);
+  border-radius: var(--radius);
+  padding: 22px 20px;
+}
+.closing-box h3 { font-size: 1.12rem; color: var(--accent); margin-bottom: 8px; }
+.next-note {
+  margin-top: 12px;
+  font-size: .9rem;
+  color: var(--muted);
+}
+</style>
+</head>
+<body>
+<nav class="sticky-nav" aria-label="세션 흐름 이동">
+  <div class="sticky-inner">
+    <div class="step-pills">
+      <a href="#s1">1. 요즘 트렌드</a>
+      <a href="#s2">2. 정확한 뜻</a>
+      <a href="#s3">3. 나도 그럴까?</a>
+      <a href="#s4">4. 해법과 결론</a>
+    </div>
+    <button type="button" class="theme-btn" id="theme-toggle" aria-pressed="false">어두운 화면</button>
+  </div>
+</nav>
+
+<main>
+  <!-- Opening -->
+  <header class="hero">
+    <p class="eyebrow">2026-12-04 · 공유 세션용 안내서 (트렌드 → 정의 → 자가진단 → 3가지 약속)</p>
+    <h1>요즘 다들 AI한테 물어보는데, 혹시 '생각외주증후군' 들어보셨나요?</h1>
+    <p class="hero-desc">AI를 끊자는 얘기가 아니에요. 요즘 왜 이런 말이 유행하는지 가볍게 훑어보고, 내 습관을 체크해 본 뒤, 순서만 살짝 바꿔서 내 뇌를 지키는 방법까지 같이 정리해 봐요.</p>
+    <ol class="session-map">
+      <li><a href="#s1"><b>01</b><span>요즘 트렌드: AI한테 다 묻는 시대</span></a></li>
+      <li><a href="#s2"><b>02</b><span>정확한 뜻: 생각외주증후군이 뭘까?</span></a></li>
+      <li><a href="#s3"><b>03</b><span>혹시 나도 그럴까?: 8문항 체크리스트</span></a></li>
+      <li><a href="#s4"><b>04</b><span>해법과 결론: 오늘부터 3가지 약속</span></a></li>
+    </ol>
+  </header>
+
+  <!-- 세션 1: 트렌드 -->
+  <section class="session-sec" id="s1">
+    <span class="sec-badge">세션 1</span>
+    <h2>요즘 이런 트렌드가 있대요</h2>
+    <div class="cards">
+      <article class="card">
+        <h3>"오늘 점심 뭐 먹지?"부터 연애 화해법까지 AI한테 묻는 시대</h3>
+        <p>혹시 최근 유튜브에서 개그우먼 강유미 씨가 찍은 「AI 생각 외주 증후군」 영상 보셨나요? 2026년 11월 27일 한국언론진흥재단과 함께 만든 풍자 다큐멘터리인데요. 여기 나오는 직장인은 점심 메뉴 고르기, 주식 종목 찾기, 회사 보고서, 심지어 연인과 싸운 뒤 어떻게 화해할지까지 전부 AI에게 물어봐요.</p>
+        <p>영상 속 주인공은 AI 비서 기능은 정말 기가 막히게 잘 써요. 그런데 AI가 알려 준 그럴듯한 거짓 정보도 출처 확인 없이 그대로 믿고 움직이다가 결국 큰 코를 다쳐요.</p>
+        <p>웃기려고 만든 영상인데 댓글을 보면 다들 조금씩 찔려 해요. "어제 회의 전에 나도 똑같이 했는데?" 싶어서요. 해외에서도 비슷한 말이 유행하고 있어요.</p>
+        <a class="src" href="https://www.kpf.or.kr" target="_blank" rel="noopener noreferrer">한국언론진흥재단 공익 캠페인</a>
+      </article>
+
+      <div class="grid-2">
+        <article class="card">
+          <h3>Brain Rot (뇌 썩음)</h3>
+          <p>옥스퍼드 사전이 2024년 올해의 단어로 뽑았어요. 자극적이고 쉬운 디지털 정보만 받아먹다가 머리가 멍해지는 느낌을 말해요.</p>
+        </article>
+        <article class="card">
+          <h3>생각의 중간 관리자</h3>
+          <p>마이크로소프트 연구진이 우리 직장인을 두고 한 말이에요. 내가 직접 고민해서 아이디어를 내기보다 AI가 뱉은 초안을 훑어보고 "오케이, 통과"만 누르는 중간 관리자처럼 변하고 있대요.</p>
+          <a class="src" href="https://www.microsoft.com/en-us/research/publication/the-impact-of-generative-ai-on-critical-thinking-self-reported-reductions-in-cognitive-effort-and-confidence-effects-from-a-survey-of-knowledge-workers/" target="_blank" rel="noopener noreferrer">마이크로소프트(MS) 연구 (CHI 2025 학회)</a>
+        </article>
+      </div>
+
+      <article class="card">
+        <h3>웃고 넘기려다 실제로 재어 보니 나온 숫자들</h3>
+        <div class="grid-3">
+          <div class="stat-card">
+            <b>83.3%</b>
+            <span>매사추세츠 공과대학(MIT) 실험에서 AI로 에세이를 쓴 사람들 중 방금 자기가 낸 글의 문장을 제대로 기억 못 한 비율이에요.</span>
+          </div>
+          <div class="stat-card">
+            <b>-17%</b>
+            <span>AI한테 바로 답을 받으며 공부한 학생들에게 AI를 뺏고 본시험을 치게 했더니 AI 없이 공부한 친구들보다 점수가 17% 낮게 나왔어요.</span>
+          </div>
+          <div class="stat-card">
+            <b>43%</b>
+            <span>AI를 제일 잘 쓰는 상위 직장인들 가운데 감을 안 잃으려고 일부러 AI 없이 일하는 시간을 따로 두는 비율이에요.</span>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- 세션 2: 정의와 메커니즘 -->
+  <section class="session-sec" id="s2">
+    <span class="sec-badge">세션 2</span>
+    <h2>정확히 이게 무슨 뜻일까요?</h2>
+    <div class="cards">
+      <article class="card">
+        <p>'생각외주증후군'은 병원에 있는 정식 병명은 아니에요. 인지심리학과 뇌과학에서 연구하던 세 가지 현상이 AI 시대에 한꺼번에 터진 걸 가리키는 쉬운 별명이에요.</p>
+        <div class="analogy">
+          <strong>쉽게 비유하면:</strong> 헬스장에 가서 개인 트레이닝(PT)을 끊어 놓고 트레이너가 대신 바벨을 들어주는 걸 옆에서 박수 치며 구경하고 오는 것과 같아요. 그날 운동 일지는 완벽하게 채워지지만 정작 내 근육은 하나도 안 늘잖아요.
+        </div>
+      </article>
+
+      <h3>딱 세 단어만 알아두면 돼요</h3>
+      <div class="grid-3">
+        <article class="card">
+          <h3>생각 외주화<br><small style="color:var(--muted);font-weight:500;">Cognitive Offloading</small></h3>
+          <p>전화번호를 폰에 저장하거나 계산기를 두드리는 것처럼 머릿속 일을 외부 도구에 넘기는 거예요. 메모는 괜찮아요. 무엇을 왜 할지 정하고 맞는지 틀린지 따지는 일까지 통째로 넘기는 순간 문제가 돼요.</p>
+        </article>
+        <article class="card">
+          <h3>생각의 빚<br><small style="color:var(--muted);font-weight:500;">Cognitive Debt</small></h3>
+          <p>당장 1분 만에 보고서를 뽑아내며 시간은 벌었지만 나중에 내 머리로 직접 생각하려 할 때 뇌가 멍해지고 기억이 비어 있는 '이자'를 치르는 상태예요.</p>
+        </article>
+        <article class="card">
+          <h3>점검 파업<br><small style="color:var(--muted);font-weight:500;">Metacognitive Laziness</small></h3>
+          <p>AI가 말을 워낙 조리 있게 잘하다 보니 "이 정도면 맞겠지" 하고 내 머리로 한 번 더 의심하고 점검하는 스위치를 아예 꺼 버리는 거예요.</p>
+        </article>
+      </div>
+
+      <h3>왜 우리 뇌는 자꾸 AI한테 생각을 넘길까요?</h3>
+      <div class="cards">
+        <article class="card">
+          <p><strong>1. 뇌는 원래 에너지를 아끼고 싶어 해요:</strong> 직접 고민하는 건 에너지가 많이 드는데 AI 창을 여는 건 클릭 한 번이면 끝나거든요. 비용이 거의 0원이라 뇌가 저절로 절전 모드로 들어가요.</p>
+          <p><strong>2. 말발(유창성)에 깜빡 속아요:</strong> AI 문장은 문법도 깔끔하고 정리도 잘 돼 있어요. 연구에 따르면 설명이 술술 읽히기만 해도 우리 뇌는 내용의 허점을 따지기 전에 일단 믿고 넘어가 버려요.</p>
+          <p><strong>3. 고민의 마찰이 사라져요:</strong> 예전엔 막히면 책도 뒤지고 끙끙 앓는 시간이 있었죠. 사실 그 답답한 시간이 뇌에 기억을 새기는 시간인데 AI가 그 과정을 건너뛰게 해서 내 머리에 남는 게 없어져요.</p>
+        </article>
+      </div>
+
+      <div class="diagram-box">
+        <h3>한눈에 보는 두 가지 루프</h3>
+        <svg viewBox="0 0 680 225" role="img" aria-label="뇌가 멈추는 외주 루프와 뇌가 크는 발판 루프 비교 그림">
+          <rect x="6" y="6" width="324" height="213" rx="12" fill="var(--risk-soft)"/>
+          <text x="22" y="32" font-size="14" font-weight="700" fill="var(--risk)">뇌가 멈추는 외주 루프</text>
+          <rect x="22" y="45" width="292" height="32" rx="8" fill="var(--surface)"/>
+          <text x="168" y="66" text-anchor="middle" font-size="12.5" fill="var(--ink)">1. 막막한 일 → 일단 "알아서 해줘"</text>
+          <rect x="22" y="89" width="292" height="32" rx="8" fill="var(--surface)"/>
+          <text x="168" y="110" text-anchor="middle" font-size="12.5" fill="var(--ink)">2. 깔끔한 답 보고 이해했다고 착각</text>
+          <rect x="22" y="133" width="292" height="32" rx="8" fill="var(--surface)"/>
+          <text x="168" y="154" text-anchor="middle" font-size="12.5" fill="var(--ink)">3. 누가 물어보면 내 말로 설명 못 함</text>
+          <text x="168" y="196" text-anchor="middle" font-size="12" font-weight="700" fill="var(--risk)">↺ 다음에도 AI 없으면 손이 안 움직임</text>
+
+          <rect x="350" y="6" width="324" height="213" rx="12" fill="var(--ok-soft)"/>
+          <text x="366" y="32" font-size="14" font-weight="700" fill="var(--ok)">뇌가 크는 발판 루프</text>
+          <rect x="366" y="45" width="292" height="32" rx="8" fill="var(--surface)"/>
+          <text x="512" y="66" text-anchor="middle" font-size="12.5" fill="var(--ink)">1. 막막한 일 → 내 생각 3줄 먼저 적기</text>
+          <rect x="366" y="89" width="292" height="32" rx="8" fill="var(--surface)"/>
+          <text x="512" y="110" text-anchor="middle" font-size="12.5" fill="var(--ink)">2. AI한테 "내 생각에 빈틈 없어?" 묻기</text>
+          <rect x="366" y="133" width="292" height="32" rx="8" fill="var(--surface)"/>
+          <text x="512" y="154" text-anchor="middle" font-size="12.5" fill="var(--ink)">3. 어긋나는 부분만 직접 원문 확인</text>
+          <text x="512" y="196" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ok)">↺ 일은 빠르고 내 판단 근육도 단단해짐</text>
+        </svg>
+        <div class="loop-mobile">
+          <div class="loop-pill loop-risk">
+            <strong>뇌가 멈추는 외주 루프</strong>
+            막막한 일 → 일단 AI한테 "알아서 해줘" → 깔끔한 답을 보고 내가 이해했다고 착각 → 누가 물어보면 설명 못 함 → 다음에도 AI 없으면 손이 안 움직임
+          </div>
+          <div class="loop-pill loop-ok">
+            <strong>뇌가 크는 발판 루프</strong>
+            막막한 일 → 내 생각 3줄 먼저 적기 → AI한테 "내 생각에 빈틈 없어?" 묻기 → 어긋나는 부분만 직접 확인 → 일은 빠르고 내 판단 근육도 단단해짐
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 세션 3: 체크리스트 진단 -->
+  <section class="session-sec" id="s3">
+    <span class="sec-badge">세션 3</span>
+    <h2>혹시 나도 그럴까? 실시간 체크리스트</h2>
+    <p style="color:var(--muted);">가볍게 웃으면서 지금 내 습관을 체크해 보세요. 솔직하게 몇 개나 해당되시나요?</p>
+
+    <div class="diag-bar" aria-live="polite">
+      <div class="diag-top">
+        <span class="st ok" id="diag-badge">0개 · 스마트한 파일럿</span>
+        <div class="diag-actions">
+          <button type="button" class="btn-sm" id="diag-copy">결과 복사</button>
+          <button type="button" class="btn-sm" id="diag-reset">초기화</button>
+        </div>
+      </div>
+      <p class="diag-msg" id="diag-msg">AI를 정말 똑똑한 부조종사로 쓰고 계세요. 지금 주도권을 잘 지키고 있어요!</p>
+    </div>
+
+    <div class="check-list" id="diag-list">
+      <label class="check-item"><input type="checkbox"><span>1. 팀장님이나 거래처에 보낼 짧은 메일 3줄도 직접 쓰기 전에 AI 창부터 연다.</span></label>
+      <label class="check-item"><input type="checkbox"><span>2. 내가 뭘 원하는지 정리하기 귀찮아서 그냥 "알아서 느낌 있게 써줘"라고 시킨다.</span></label>
+      <label class="check-item"><input type="checkbox"><span>3. AI가 요약해 준 긴 글이나 자료를 원문 한 번 안 열어 보고 그대로 믿고 공유한다.</span></label>
+      <label class="check-item"><input type="checkbox"><span>4. 어제 AI랑 같이 끝낸 기획안이나 코드인데 오늘 누가 "왜 이렇게 했어요?" 물으면 잠깐 멈칫한다.</span></label>
+      <label class="check-item"><input type="checkbox"><span>5. 점심 메뉴나 주말 약속 장소, 선물 고르기 같은 사소한 결정도 AI 추천 없인 왠지 허전하다.</span></label>
+      <label class="check-item"><input type="checkbox"><span>6. 내 생각에 확신이 안 설 때 반대 의견을 찾기보다 AI에게 "내 말이 맞지?" 하고 위로를 받는다.</span></label>
+      <label class="check-item"><input type="checkbox"><span>7. 인터넷이 느리거나 AI 서비스가 점검 중이면 당장 일을 시작하기가 막막하고 손이 멈춘다.</span></label>
+      <label class="check-item"><input type="checkbox"><span>8. 숏폼이나 AI 요약만 보다가 오랜만에 두꺼운 책이나 긴 문서를 읽으려면 집중이 금방 끊긴다.</span></label>
+    </div>
+
+    <div class="legend-list">
+      <div class="legend-row"><span class="st ok">0~2개 (스마트한 파일럿)</span> AI를 정말 똑똑한 부조종사로 쓰고 계세요. 지금 주도권을 잘 지키고 있어요!</div>
+      <div class="legend-row"><span class="st warn">3~5개 (살짝 외주 주의보)</span> 편리함에 뇌가 조금씩 게을러지고 있어요. 오늘부터 묻기 전 3줄 메모만 추가해도 금방 회복돼요.</div>
+      <div class="legend-row"><span class="st risk">6~8개 (생각 빚 누적 중)</span> 일은 빨리 끝나는데 내 실력과 기억이 점점 얇아지고 있을 수 있어요. 아래 3가지 가벼운 약속부터 시작해 봐요.</div>
+    </div>
+
+    <div class="talk-prompt">
+      <strong>잠깐 대화해 볼까요?</strong> 방금 체크하면서 "이건 진짜 내 얘기네" 하고 가장 찔렸던 문항 하나만 옆 사람과(또는 채팅창에) 가볍게 나눠 보세요.
+    </div>
+  </section>
+
+  <!-- 세션 4: 해법과 결론 -->
+  <section class="session-sec" id="s4">
+    <span class="sec-badge">세션 4</span>
+    <h2>그럼 AI를 끊어야 할까요? 아니요, 순서만 바꾸세요!</h2>
+    <div class="cards">
+      <article class="card">
+        <p>연구들을 종합해 보면 기술을 쓴다고 무조건 뇌가 나빠지는 건 아니에요. 41만 명 넘게 모은 대규모 분석에서도 일반 디지털 기기 사용 자체는 오히려 인지 건강에 해롭지 않았어요. 차이는 AI를 쓰느냐 마느냐보다 <strong>누가 먼저 생각하고 누가 뒷정리를 하느냐</strong>에서 갈려요.</p>
+        <a class="src" href="https://doi.org/10.1038/s41562-025-02159-9" target="_blank" rel="noopener noreferrer">Benge &amp; Scullin (2025, 41만 명 메타분석)</a>
+      </article>
+
+      <h3>질문 하나만 바꿔도 뇌가 다시 깨어나요</h3>
+      <article class="card">
+        <h3>기획서 쓸 때</h3>
+        <div class="compare">
+          <div class="cmp-bad"><span class="cmp-tag">뇌가 노는 질문</span><p>"우리 팀 신사업 아이디어 5개랑 기획서 초안 써줘."</p></div>
+          <div class="cmp-good"><span class="cmp-tag">뇌가 일하는 질문</span><p>"내가 생각한 아이디어 3줄이야. 이게 실패할 이유 3가지만 냉정하게 짚어 줘."</p></div>
+        </div>
+      </article>
+
+      <article class="card">
+        <h3>어려운 공부·업무 막힐 때</h3>
+        <div class="compare">
+          <div class="cmp-bad"><span class="cmp-tag">뇌가 노는 질문</span><p>"이거 왜 안 되는지 고쳐서 완성본 바로 줘."</p></div>
+          <div class="cmp-good"><span class="cmp-tag">뇌가 일하는 질문</span><p>"정답은 주지 말고, 내가 놓친 핵심 포인트 한 줄만 힌트로 줘."</p></div>
+        </div>
+      </article>
+
+      <article class="card">
+        <h3>자료 조사할 때</h3>
+        <div class="compare">
+          <div class="cmp-bad"><span class="cmp-tag">뇌가 노는 질문</span><p>"이 기사 요약해 줘. 회의 때 바로 말하게."</p></div>
+          <div class="cmp-good"><span class="cmp-tag">뇌가 일하는 질문</span><p>"가장 중요한 숫자 2개랑 그 숫자가 나온 원문 문장 그대로 뽑아 줘."</p></div>
+        </div>
+      </article>
+
+      <h3>오늘부터 바로 쓰는 가벼운 약속 3가지</h3>
+      <article class="promise-card">
+        <h3>1. 약속 하나, 묻기 전 내 생각 3줄 먼저 적기</h3>
+        <p>AI 창을 열기 전 메모장에 "내가 원하는 목적, 내 예상 답, 빼고 싶은 것" 딱 3줄만 먼저 적어 보세요. 내 기준이 먼저 서야 AI가 준 답의 빈틈이 보여요.</p>
+      </article>
+      <article class="promise-card">
+        <h3>2. 약속 둘, 정답기 대신 깐깐한 스파링 파트너로 부르기</h3>
+        <p>AI가 내 말을 칭찬하며 맞춰 줄 때 끝내지 말고 "반대편 입장에서 이 생각을 공격해 봐"라고 한 마디만 더 붙여 보세요.</p>
+      </article>
+      <article class="promise-card">
+        <h3>3. 약속 셋, 일주일에 한 번은 AI 끄고 직접 끝까지 해 보기</h3>
+        <p>일주일에 한 번, 중요한 글이나 핵심 기획 뼈대 하나만큼은 AI 없이 내 머리로만 끝까지 밀어 보세요. 근육은 써야 안 빠져요.</p>
+      </article>
+    </div>
+
+    <div class="closing-box">
+      <h3>오늘 세션의 결론</h3>
+      <p>생각외주증후군은 AI가 너무 똑똑해서 생긴 병이 아니라 <strong>우리가 먼저 생각하는 순서를 건너뛸 때 생기는 습관</strong>이에요. 내일부터 AI에게 말을 걸기 전에 딱 3분만 내 머리를 먼저 깨워 주세요. AI를 내 생각의 주인으로 앉히지만 않으면 내 생각을 더 멀리 보내 주는 가장 좋은 발판이 될 거예요.</p>
+      <p class="next-note">다음에는 스스로 정리해 본 <strong>'생각외주방지 규칙'</strong>을 적용한 사례를 함께 나눠 보는 건 어떨까요?</p>
+    </div>
+  </section>
+</main>
+
+<script>
+(function () {
+  var root = document.documentElement;
+  var themeBtn = document.getElementById("theme-toggle");
+  function isDark() {
+    if (root.getAttribute("data-theme") === "dark") return true;
+    if (root.getAttribute("data-theme") === "light") return false;
+    return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+  }
+  function syncTheme() {
+    var dark = isDark();
+    themeBtn.textContent = dark ? "밝은 화면" : "어두운 화면";
+    themeBtn.setAttribute("aria-pressed", dark ? "true" : "false");
+  }
+  themeBtn.addEventListener("click", function () {
+    root.setAttribute("data-theme", isDark() ? "light" : "dark");
+    syncTheme();
+  });
+  syncTheme();
+
+  var list = document.getElementById("diag-list");
+  var badge = document.getElementById("diag-badge");
+  var msg = document.getElementById("diag-msg");
+  var resetBtn = document.getElementById("diag-reset");
+  var copyBtn = document.getElementById("diag-copy");
+  var checks = list.querySelectorAll('input[type="checkbox"]');
+  var currentLabel = "0개 · 스마트한 파일럿";
+
+  function updateDiag() {
+    var count = 0;
+    checks.forEach(function (cb) {
+      var label = cb.closest(".check-item");
+      if (cb.checked) {
+        count += 1;
+        label.classList.add("checked");
+      } else {
+        label.classList.remove("checked");
+      }
+    });
+    badge.className = "st";
+    if (count <= 2) {
+      badge.classList.add("ok");
+      currentLabel = count + "개 · 스마트한 파일럿";
+      msg.textContent = "AI를 정말 똑똑한 부조종사로 쓰고 계세요. 지금 주도권을 잘 지키고 있어요!";
+    } else if (count <= 5) {
+      badge.classList.add("warn");
+      currentLabel = count + "개 · 살짝 외주 주의보";
+      msg.textContent = "편리함에 뇌가 조금씩 게을러지고 있어요. 오늘부터 묻기 전 3줄 메모만 추가해도 금방 회복돼요.";
+    } else {
+      badge.classList.add("risk");
+      currentLabel = count + "개 · 생각 빚 누적 중";
+      msg.textContent = "일은 빨리 끝나는데 내 실력과 기억이 점점 얇아지고 있을 수 있어요. 아래 3가지 가벼운 약속부터 시작해 봐요.";
+    }
+    badge.textContent = currentLabel;
+  }
+
+  checks.forEach(function (cb) { cb.addEventListener("change", updateDiag); });
+  resetBtn.addEventListener("click", function () {
+    checks.forEach(function (cb) { cb.checked = false; });
+    updateDiag();
+  });
+  copyBtn.addEventListener("click", function () {
+    var summary = "[생각외주증후군 자가진단] " + currentLabel + " / " + msg.textContent;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(summary).then(function () {
+        copyBtn.textContent = "복사됨!";
+        setTimeout(function () { copyBtn.textContent = "결과 복사"; }, 1600);
+      }).catch(function () {
+        copyBtn.textContent = "복사 불가";
+        setTimeout(function () { copyBtn.textContent = "결과 복사"; }, 1600);
+      });
+    } else {
+      copyBtn.textContent = currentLabel;
+      setTimeout(function () { copyBtn.textContent = "결과 복사"; }, 2000);
+    }
+  });
+  updateDiag();
+})();
+</script>
+</body>
+</html>

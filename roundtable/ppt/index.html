@@ -47,25 +47,28 @@ figure{margin:0 0 14px}
 figure img{width:100%;height:auto;display:block;border-radius:10px;border:1px solid var(--line);background:#fff}
 figure figcaption{font-size:13.5px;color:var(--slate);margin-top:6px}
 .down{text-align:center;font-family:"Nanum Pen Script",cursive;color:var(--red);font-size:28px;line-height:1;margin:4px 0 0}
-.tips{display:grid;gap:10px}
-.tip{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
-.tip > b{display:block;font-size:15.5px;margin-bottom:8px}
-.tip p{margin:0;font-size:14.5px;color:#2B3A4E}
-.nolist{display:flex;flex-wrap:wrap;gap:6px}
-.nolist span{font-size:13.5px;color:var(--faint);text-decoration:line-through;text-decoration-color:var(--red);text-decoration-thickness:2px;background:#F7F8FA;border:1px solid var(--line);border-radius:8px;padding:3px 9px}
-.vs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 8px}
-.vs div{background:#F7F8FA;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:13.5px;color:var(--slate)}
-.vs strong{display:block;font:800 15px Sora,"Pretendard Variable",sans-serif;color:var(--ink)}
-.prompts{background:var(--ink);color:#E9EEF6;border-radius:12px;padding:14px 16px 12px}
-.prompts > b{color:#fff;font-size:15.5px}
-.prompts ol{margin:8px 0 0;padding-left:20px;font:400 13.5px/1.7 "JetBrains Mono","Pretendard Variable",monospace}
-.prompts li{margin-bottom:6px}
-.prompts li::marker{color:#8FA9F0}
-.copy{margin-top:4px;appearance:none;border:1px solid #3A4B66;background:#1A2A42;color:#fff;font:600 14px "Pretendard Variable",sans-serif;padding:8px 14px;border-radius:9px;cursor:pointer}
-.copy:hover{background:#25395A}
-.status{margin-left:10px;font-size:13px;color:#A9C0F5}
+.deckbtn{display:grid;grid-template-columns:1fr auto;align-items:center;gap:12px;margin:6px 0 0;padding:14px 14px 14px 18px;border-radius:14px;background:var(--blue);color:#fff;text-decoration:none;box-shadow:inset 0 -3px 0 #1C3E99,0 14px 26px -14px rgba(42,85,201,.75);transition:transform .12s ease,box-shadow .12s ease}
+.deckbtn b{display:block;font-size:17px;line-height:1.35}
+.deckbtn small{display:block;font-size:13px;color:#D6E0FA;font-weight:500;margin-top:2px}
+.go{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;font-weight:800;font-size:17px}
+.deckbtn .go{background:#fff;color:var(--blue)}
+.deckbtn:hover{transform:translateY(-2px)}
+.deckbtn:active{transform:translateY(1px);box-shadow:inset 0 -1px 0 #1C3E99,0 4px 10px -6px rgba(42,85,201,.75)}
+.more{margin-top:20px}
+.more > p{margin:0 0 8px;font-size:14px;font-weight:700;color:var(--slate)}
+.morelinks{display:grid;gap:8px}
+.morelinks a{display:grid;grid-template-columns:1fr auto;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 12px 12px 16px;color:var(--ink);text-decoration:none;box-shadow:inset 0 -3px 0 var(--line);transition:transform .12s ease}
+.morelinks a b{display:block;font-size:15.5px;line-height:1.4}
+.morelinks a small{display:block;font-size:13px;color:var(--slate)}
+.morelinks .go{background:var(--blue-soft);color:var(--blue)}
+.morelinks a:hover{border-color:var(--blue);transform:translateY(-1px)}
+.tips{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.tips li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.tips .n{font:800 12px Sora,sans-serif;letter-spacing:.08em;color:var(--blue)}
+.tips b{display:block;font-size:18px;line-height:1.4;letter-spacing:-.02em;margin:2px 0 6px}
+.tips p{margin:0;font-size:15px;color:#2B3A4E}
 footer{margin-top:36px;padding-top:16px;border-top:1px solid var(--line);font-size:14px;color:var(--slate);display:grid;gap:6px}
-@media (min-width:640px){.slide{padding:40px 40px 32px}.tips{grid-template-columns:1fr 1fr}.tips .wide{grid-column:1/-1}}
+@media (min-width:640px){.slide{padding:40px 40px 32px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -112,42 +115,27 @@ footer{margin-top:36px;padding-top:16px;border-top:1px solid var(--line);font-si
   <figure><img src="img/deck-02.jpg" alt="대상 법인 선정 장표" loading="lazy" width="1200"><figcaption>대상 법인 선정. 데이터로 근거부터</figcaption></figure>
   <figure><img src="img/deck-07.jpg" alt="시나리오 1 할 일 요약 장표" loading="lazy" width="1200"><figcaption>시나리오 장표. As-Is → To-Be, 사람이 판단하는 곳은 따로 표시</figcaption></figure>
   <figure><img src="img/deck-13.jpg" alt="유럽 법인의 하루 종합 장표" loading="lazy" width="1200"><figcaption>마무리. 여섯 명의 하루를 한 장에</figcaption></figure>
-
-  <p class="kicker">More tips</p>
-  <h2>그 밖의 팁</h2>
-  <div class="tips">
-    <div class="tip"><b>이건 빼라고 규칙에 적어 뒀다</b>
-      <div class="nolist"><span>도형으로 그린 그림</span><span>표어식 문구</span><span>본문 속 질문</span><span>"~합니다" 제목</span><span>큰 번호와 화살표</span><span>빽빽한 설명</span></div>
+  <a class="deckbtn" href="deck/"><span><b>최종 HTML 13장 그대로 보기</b><small>실제로 만든 최종 파일 그대로. 폰에서도 넘겨 볼 수 있다</small></span><span class="go" aria-hidden="true">↗</span></a>
+  <div class="more">
+    <p>다른 완성본도 열어 보기</p>
+    <div class="morelinks">
+      <a href="session/"><span><b>생각외주증후군 공유 세션 안내서</b><small>세션 자료를 HTML 한 장으로 끝낸 것</small></span><span class="go" aria-hidden="true">↗</span></a>
+      <a href="https://datatous.github.io/etc/vwm-efficiency-research/"><span><b>영상 효율화 분야 연구 발표</b><small>대학원 수업 발표. PPT 17장과 발표 대본</small></span><span class="go" aria-hidden="true">↗</span></a>
     </div>
-    <div class="tip"><b>어떤 AI가 PPT를 잘할까?</b>
-      <div class="vs"><div><strong>Claude</strong>6분 29초, 실제 차트</div><div><strong>Antigravity</strong>2분 49초, 도형 막대</div></div>
-      <p>같은 4장을 시켜 보니 승부는 무승부. 좋은 장표의 기준은 결국 내가 정한다.</p>
-    </div>
-    <div class="tip wide"><div class="prompts"><b>그대로 따라 쓰는 지시문</b>
-      <ol id="prompt-list">
-        <li>요즘 발표 디자인 트렌드와 AI 티 나는 디자인 사례를 조사해서 따라 할 것과 피할 것을 정리해줘.</li>
-        <li>이 장표 디자인 시안 3개를 HTML로 만들어줘. 글자는 화면에서 바로 고칠 수 있게.</li>
-        <li>2안으로 확정. 이 디자인 그대로 편집 가능한 PPT로 바꿔줘.</li>
-        <li>이 파일 열어서 5번 장만 고쳐줘. 다른 장은 건드리지 마.</li>
-        <li>팀장 입장, 고객 입장에서 리뷰해줘. 출처 없는 숫자는 따로 표시해줘.</li>
-      </ol>
-      <button class="copy" type="button" id="copy-btn">지시문 복사</button><span class="status" id="copy-status" role="status"></span>
-    </div></div>
-    <div class="tip wide"><b>내 작업 환경</b><p>Orca 한 화면에서 Claude, Codex, Antigravity를 오간다. 세 AI가 같이 읽는 규칙 파일(하네스)에 말투, 회사 양식, 반려 목록을 쌓아 두고 폰으로 집 PC에 붙어 출퇴근길에도 작업한다.</p></div>
   </div>
 
+  <p class="kicker">Tips</p>
+  <h2>팁 네 가지</h2>
+  <ol class="tips">
+    <li><span class="n">TIP 1</span><b>결국 내가 정한다</b><p>같은 4장을 Claude와 Antigravity에 시켜 보니 무승부였다. 어떤 AI를 쓰든 좋은 장표의 기준은 내가 정한다.</p></li>
+    <li><span class="n">TIP 2</span><b>최신 디자인 조사를 먼저 하게 강제했다</b><p>그냥 맡기면 AI는 익숙한 옛 디자인을 꺼내니까 그리기 전에 서브에이전트가 요즘 트렌드와 AI 티 나는 패턴부터 조사해 오게 규칙으로 묶었다.</p></li>
+    <li><span class="n">TIP 3</span><b>템플릿은 구조화해 두고, 열어서 고치게 강제했다</b><p>회사 양식과 자주 쓰는 장표 부품을 파일로 정리해 뒀다. "참고해서 만들어줘"는 새로 지어서 내가 고친 걸 지우니 "이 파일 열어서 여기만 고쳐줘"로만 일하게 했다.</p></li>
+    <li><span class="n">TIP 4</span><b>한 번 지적한 건 규칙으로 남긴다</b><p>"도형으로 그림 그리지 마" 같은 지적은 한 번 하면 규칙 파일에 적힌다. Orca에서 Claude, Codex, Antigravity가 같은 규칙을 읽으니 폰으로 원격 작업해도 기준이 같다.</p></li>
+  </ol>
   <footer>
     <span>더 많은 기록: <a href="https://datatous.github.io/">AX Hub</a></span>
     <span>8번 테이블: <a href="../app/">나 혼자 쓰려고 만든 것들</a></span>
   </footer>
 </main>
-<script>
-document.getElementById('copy-btn').addEventListener('click',async()=>{
-  const text=[...document.querySelectorAll('#prompt-list li')].map(li=>li.textContent.trim()).join('\n');
-  const s=document.getElementById('copy-status');
-  try{await navigator.clipboard.writeText(text);s.textContent='복사했어요';}
-  catch(e){s.textContent='길게 눌러 직접 복사해 주세요';}
-});
-</script>
 </body>
 </html>
