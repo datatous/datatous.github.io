@@ -95,6 +95,14 @@ html { font-size: 100%; word-break: keep-all; overflow-wrap: anywhere; }
 .home-intro h1 span { color: var(--signal); }
 .home-intro .home-subtitle { margin: 12px 0 0; color: var(--home-secondary); font-size: clamp(1rem, 2vw, 1.4rem); font-weight: 650; }
 .home-intro .home-description { margin: 0 0 3px; color: var(--home-secondary); max-width: 41ch; font-size: clamp(1rem, 1.45vw, 1.17rem); }
+.home-event { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin-bottom: 16px; }
+.home-event-label { margin: 0; display: flex; align-items: baseline; gap: 9px; color: var(--home-secondary); font-size: .85rem; font-weight: 700; }
+.home-event-label span:first-child { font: 700 .74rem/1.4 var(--index-type); letter-spacing: .09em; color: var(--signal); }
+.home-event-links { display: flex; flex-wrap: wrap; gap: 10px; }
+.home-event a { display: inline-grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 10px; min-height: 44px; padding: 8px 15px; border: 1px solid var(--home-border); border-radius: 8px; background: var(--home-surface); color: var(--home-text); text-decoration: none; }
+.home-event a small { color: var(--signal); font-size: .76rem; font-weight: 700; }
+.home-event a strong { font-weight: 750; }
+.home-event a:hover { border-color: var(--signal); color: var(--signal); }
 .feature { display: grid; grid-template-columns: 1fr 1.25fr; min-height: 335px; background: var(--home-surface); color: var(--home-text); border: 1px solid var(--home-border); border-radius: 8px; overflow: clip; }
 .feature-copy { padding: clamp(24px, 4vw, 57px); display: flex; flex-direction: column; align-items: flex-start; justify-content: center; }
 .hub-meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: 7px 13px; color: var(--muted); margin: 0; font-size: .85rem; }
@@ -221,6 +229,7 @@ html { font-size: 100%; word-break: keep-all; overflow-wrap: anywhere; }
   .nav-links { flex-wrap: wrap; justify-content: flex-end; gap: 4px 10px; font-size: .86rem; }
   .nav-links .nav-search { padding-inline-start: 8px; }
   .home-intro, .feature, .home-index, .kp-item { grid-template-columns: 1fr; }
+  .home-event-links, .home-event a { width: 100%; }
   .feature h2 { margin-top: 13px; }
   .feature-link { margin-top: 12px; }
   .feature-art img { height: auto; }

@@ -11,6 +11,14 @@ layout: hub_base
     </div>
     <p class="home-description" data-edit>{{ page.description | escape }}</p>
   </section>
+  {% comment %} Event-only links for SKKU ROUNDTABLE 2026 (2026-12-12). Remove this nav when the event is over. {% endcomment %}
+  <nav class="wrap home-event" aria-label="라운드테이블 2026 테이블 자료">
+    <p class="home-event-label"><span data-src="_layouts/home_landing.html">ROUNDTABLE 2026</span><span data-src="_layouts/home_landing.html">테이블 자료</span></p>
+    <div class="home-event-links">
+      <a href="{{ '/roundtable/ppt/' | relative_url }}"><small data-src="_layouts/home_landing.html">3번 테이블</small><strong data-src="_layouts/home_landing.html">PPT는 HTML로 시작한다</strong><span aria-hidden="true">↗</span></a>
+      <a href="{{ '/roundtable/app/' | relative_url }}"><small data-src="_layouts/home_landing.html">8번 테이블</small><strong data-src="_layouts/home_landing.html">나 혼자 쓰려고 만든 것들</strong><span aria-hidden="true">↗</span></a>
+    </div>
+  </nav>
   {% if featured %}
   {% assign hero_art = featured.header.teaser %}
   {% assign room_board = false %}
