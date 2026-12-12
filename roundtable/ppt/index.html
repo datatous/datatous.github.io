@@ -5,80 +5,67 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
 <title>PPT는 HTML로 시작한다 | 오현근 | ROUNDTABLE 2026</title>
-<meta name="description" content="AI로 PPT를 만들 때 내가 쓰는 순서와 실제 사례. 성균관대 정보통신대학원 데이터사이언스 동아리 ROUNDTABLE 2026, 3번 테이블.">
+<meta name="description" content="AI로 PPT를 만드는 내 순서와 실제로 만든 덱. 성균관대 정보통신대학원 데이터사이언스 동아리 ROUNDTABLE 2026, 3번 테이블.">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Nanum+Pen+Script&family=Sora:wght@500;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Nanum+Pen+Script&family=Sora:wght@600;800&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
 <style>
-:root{--paper:#F4F6F9;--card:#FFFFFF;--ink:#0E1A2B;--slate:#56657A;--faint:#8A97A8;--line:#DCE2EA;--blue:#2A55C9;--blue-soft:#E7EDFB;--red:#CF3F2A;--red-soft:#FBE9E5}
+:root{--paper:#F4F6F9;--card:#FFFFFF;--ink:#0E1A2B;--slate:#56657A;--faint:#8A97A8;--line:#DCE2EA;--blue:#2A55C9;--blue-soft:#E7EDFB;--red:#CF3F2A}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:"Pretendard Variable",Pretendard,system-ui,sans-serif;font-size:16px;line-height:1.7;word-break:keep-all;overflow-wrap:anywhere}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Pretendard Variable",Pretendard,system-ui,sans-serif;font-size:16px;line-height:1.65;word-break:keep-all;overflow-wrap:anywhere}
 a{color:var(--blue)}
 a:focus-visible,button:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:6px}
 .wrap{max-width:760px;margin:0 auto;padding:22px 20px 64px}
 .topbar{display:flex;flex-wrap:wrap;gap:6px 14px;font:600 12px/1.4 Sora,"Pretendard Variable",sans-serif;letter-spacing:.06em;color:var(--slate);text-transform:uppercase}
 .topbar b{color:var(--ink)}
-/* signature: a slide with a reviewer's redline */
-.slide{margin:18px 0 22px;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 18px 40px -24px rgba(14,26,43,.35);padding:28px 24px 24px;position:relative}
-.slide .num{position:absolute;right:16px;bottom:12px;font:600 11px Sora,sans-serif;color:var(--faint)}
+.slide{margin:18px 0 18px;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 18px 40px -24px rgba(14,26,43,.35);padding:28px 24px 22px}
 .slide h1{margin:0;font-weight:800;font-size:clamp(34px,9vw,58px);line-height:1.18;letter-spacing:-.03em}
 .strike{position:relative;color:var(--faint);white-space:nowrap}
 .strike::after{content:"";position:absolute;left:-4%;right:-4%;top:52%;height:4px;background:var(--red);transform:rotate(-4deg);border-radius:4px}
-.fix{margin-left:.12em;font-family:"Nanum Pen Script",cursive;font-weight:400;color:var(--red);font-size:1.18em;letter-spacing:0;white-space:nowrap}
-.slide .note{margin:14px 0 0;font-family:"Nanum Pen Script",cursive;font-size:22px;line-height:1.3;color:var(--red)}
-.lede{font-size:18px;line-height:1.75;margin:0 0 10px}
+.fix{margin-left:.12em;font-family:"Nanum Pen Script",cursive;font-weight:400;color:var(--red);font-size:1.18em;white-space:nowrap}
+.lede{font-size:18px;margin:0 0 6px;font-weight:600}
 .who{font-size:14px;color:var(--slate);margin:0}
-h2{font-size:22px;letter-spacing:-.02em;margin:48px 0 6px;line-height:1.35}
-.kicker{font:700 12px Sora,sans-serif;letter-spacing:.08em;color:var(--blue);text-transform:uppercase;margin:48px 0 0}
-.kicker + h2{margin-top:6px}
-.sub{color:var(--slate);margin:0 0 18px;font-size:15px}
-/* process */
-.steps{list-style:none;margin:0;padding:0;counter-reset:s}
-.steps li{position:relative;padding:0 0 22px 52px}
-.steps li::before{counter-increment:s;content:counter(s);position:absolute;left:0;top:0;width:34px;height:34px;border-radius:50%;background:var(--card);border:1.5px solid var(--ink);display:grid;place-items:center;font:700 14px Sora,sans-serif}
-.steps li::after{content:"";position:absolute;left:17px;top:38px;bottom:2px;width:1.5px;background:var(--line)}
-.steps li:last-child::after{display:none}
+.kicker{font:700 12px Sora,sans-serif;letter-spacing:.08em;color:var(--blue);text-transform:uppercase;margin:44px 0 0}
+h2{font-size:22px;letter-spacing:-.02em;margin:4px 0 14px;line-height:1.35}
+.steps{list-style:none;margin:0;padding:0;counter-reset:s;display:grid;gap:8px}
+.steps li{display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.steps li::before{counter-increment:s;content:counter(s);width:34px;height:34px;border-radius:50%;border:1.5px solid var(--ink);display:grid;place-items:center;font:700 14px Sora,sans-serif}
 .steps li.first::before{background:var(--blue);border-color:var(--blue);color:#fff}
-.steps h3{margin:4px 0 4px;font-size:17px;line-height:1.4}
-.steps p{margin:0;color:#2B3A4E;font-size:15px}
-.say{display:inline-block;background:var(--blue-soft);color:#1D3E9C;border-radius:6px;padding:1px 7px;font-weight:600}
-/* cases */
-.cases{display:grid;gap:14px}
-.case{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 20px 18px}
-.case .big{font:800 clamp(30px,8vw,40px)/1.05 Sora,"Pretendard Variable",sans-serif;letter-spacing:-.03em;color:var(--ink)}
-.case .big small{font-size:.5em;font-weight:700;color:var(--slate);letter-spacing:0;margin-left:4px}
-.case .tag{display:block;margin:8px 0 6px;font-size:13px;font-weight:700;color:var(--blue)}
-.case p{margin:0;font-size:15px;color:#2B3A4E}
-.case q{quotes:"“" "”";font-weight:600;color:var(--ink)}
-.case a{font-size:14px;font-weight:600}
-/* reject list */
-.reject{list-style:none;margin:0;padding:0;background:var(--card);border:1px solid var(--line);border-radius:14px}
-.reject li{padding:14px 18px;border-top:1px solid var(--line);display:grid;gap:2px}
-.reject li:first-child{border-top:0}
-.reject .no{color:var(--faint);text-decoration:line-through;text-decoration-color:var(--red);text-decoration-thickness:2px;font-size:15px}
-.reject .yes{font-weight:600;font-size:15px}
-.reject .yes::before{content:"→ ";color:var(--red)}
-/* compare */
-table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;font-size:15px}
-th,td{padding:11px 12px;text-align:left;border-top:1px solid var(--line);vertical-align:top}
-thead th{border-top:0;background:#EEF2F7;font-size:13px;color:var(--slate)}
-td:first-child{color:var(--slate);font-size:14px;white-space:nowrap}
-.after{margin:12px 0 0;font-size:15px}
-/* prompts */
-.prompts{background:var(--ink);color:#E9EEF6;border-radius:14px;padding:18px 18px 14px}
-.prompts ol{margin:0;padding-left:20px;font:400 14px/1.75 "JetBrains Mono","Pretendard Variable",monospace}
-.prompts li{margin-bottom:8px}
+.steps b{display:block;font-size:16px;line-height:1.4}
+.steps span{display:block;font-size:14px;color:var(--slate);line-height:1.5}
+.steps b span.say{display:inline}
+.say{color:#1D3E9C;background:var(--blue-soft);border-radius:5px;padding:0 6px;font-weight:700}
+.deckhead{background:var(--ink);color:#fff;border-radius:14px;padding:18px 18px 16px;margin-bottom:6px}
+.deckhead .t{font-size:19px;font-weight:800;letter-spacing:-.02em;line-height:1.4}
+.deckhead .m{font-size:13.5px;color:#B9C6DA;margin-top:4px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chips span{font-size:12.5px;font-weight:600;border-radius:999px;padding:3px 10px;background:#22385A;color:#fff}
+.stage{font:700 12px Sora,sans-serif;letter-spacing:.06em;color:var(--red);margin:20px 0 2px;text-transform:uppercase}
+.stagetitle{margin:0 0 10px;font-size:16px;font-weight:700}
+figure{margin:0 0 14px}
+figure img{width:100%;height:auto;display:block;border-radius:10px;border:1px solid var(--line);background:#fff}
+figure figcaption{font-size:13.5px;color:var(--slate);margin-top:6px}
+.down{text-align:center;font-family:"Nanum Pen Script",cursive;color:var(--red);font-size:28px;line-height:1;margin:4px 0 0}
+.tips{display:grid;gap:10px}
+.tip{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.tip > b{display:block;font-size:15.5px;margin-bottom:8px}
+.tip p{margin:0;font-size:14.5px;color:#2B3A4E}
+.nolist{display:flex;flex-wrap:wrap;gap:6px}
+.nolist span{font-size:13.5px;color:var(--faint);text-decoration:line-through;text-decoration-color:var(--red);text-decoration-thickness:2px;background:#F7F8FA;border:1px solid var(--line);border-radius:8px;padding:3px 9px}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 8px}
+.vs div{background:#F7F8FA;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:13.5px;color:var(--slate)}
+.vs strong{display:block;font:800 15px Sora,"Pretendard Variable",sans-serif;color:var(--ink)}
+.prompts{background:var(--ink);color:#E9EEF6;border-radius:12px;padding:14px 16px 12px}
+.prompts > b{color:#fff;font-size:15.5px}
+.prompts ol{margin:8px 0 0;padding-left:20px;font:400 13.5px/1.7 "JetBrains Mono","Pretendard Variable",monospace}
+.prompts li{margin-bottom:6px}
 .prompts li::marker{color:#8FA9F0}
-.copy{margin-top:6px;appearance:none;border:1px solid #3A4B66;background:#1A2A42;color:#fff;font:600 14px "Pretendard Variable",sans-serif;padding:9px 14px;border-radius:9px;cursor:pointer}
+.copy{margin-top:4px;appearance:none;border:1px solid #3A4B66;background:#1A2A42;color:#fff;font:600 14px "Pretendard Variable",sans-serif;padding:8px 14px;border-radius:9px;cursor:pointer}
 .copy:hover{background:#25395A}
 .status{margin-left:10px;font-size:13px;color:#A9C0F5}
-/* tip */
-.tip{margin-top:48px;border:1.5px dashed #B9C4D3;border-radius:14px;padding:18px 18px 16px;background:transparent}
-.tip strong{display:block;font-size:15px;margin-bottom:4px}
-.tip p{margin:0;font-size:15px;color:#2B3A4E}
-footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);font-size:14px;color:var(--slate);display:grid;gap:6px}
-@media (min-width:640px){.cases{grid-template-columns:1fr 1fr}.slide{padding:40px 40px 34px}}
+footer{margin-top:36px;padding-top:16px;border-top:1px solid var(--line);font-size:14px;color:var(--slate);display:grid;gap:6px}
+@media (min-width:640px){.slide{padding:40px 40px 32px}.tips{grid-template-columns:1fr 1fr}.tips .wide{grid-column:1/-1}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -88,99 +75,70 @@ footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);font-si
 
   <section class="slide" aria-label="표지">
     <h1>PPT는<br><span class="strike">PPT로</span> <span class="fix">HTML로</span><br>시작한다</h1>
-    <p class="note">고쳐 쓰는 게 일의 절반이었다</p>
-    <span class="num">1 / 1</span>
   </section>
-
-  <p class="lede">AI에게 PPT를 맡기면서 순서를 바꿨다. 최신 디자인을 먼저 조사시키고, HTML로 시안을 여러 개 뽑아 고른 다음에야 PPT로 옮긴다. 마지막 손질은 PowerPoint 안에서 한다.</p>
-  <p class="who">오현근, AX 컨설턴트. 기업의 Copilot 도입과 변화관리를 돕고 성균관대에서 빅데이터를 공부한다.</p>
+  <p class="lede">조사하고, HTML로 그려 보고, 고른 다음에 PPT로.</p>
+  <p class="who">오현근, AX 컨설턴트. 기업 Copilot 도입과 변화관리를 돕는다.</p>
 
   <p class="kicker">How I make it</p>
   <h2>내가 PPT를 만드는 순서</h2>
-  <p class="sub">처음엔 AI에게 PPT 파일부터 만들게 했다. 도형은 어색했고 글자 하나 고치면 레이아웃이 밀렸다. 지금은 이 순서로 간다.</p>
   <ol class="steps">
-    <li class="first"><h3>만들기 전에 최신 디자인부터 조사한다</h3><p>발표 디자인은 계속 바뀐다. 그래서 조사만 맡는 서브에이전트가 요즘 디자인 사례와 'AI가 만든 티' 나는 패턴을 먼저 모아 온다. 논문 발표를 준비할 때는 디자인 사례 8건과 GitHub 저장소 7개를 읽혀서 제작 규칙으로 만들어 뒀다.</p></li>
-    <li><h3>HTML로 시안을 여러 개 뽑는다</h3><p>PPT 한 벌 만들 시간이면 HTML 시안은 서너 개가 나온다. "좀 더 깔끔하게"를 말로 설명하는 것보다 나란히 놓고 고르는 게 빠르다. 방향이 애매한 장표는 그 장만 여러 안으로 뽑는다.</p></li>
-    <li><h3><span class="say">수정 가능한 형식으로</span> 한마디를 붙인다</h3><p>그러면 브라우저에서 글자를 바로 눌러 고칠 수 있다. 실제 문구를 넣어 보면 디자인이 버티는지 무너지는지가 보여서, 디자인을 확정할 때 특히 쓸모 있다.</p></li>
-    <li><h3>확정한 다음에 PPT로 옮긴다</h3><p>화면을 그림으로 붙이는 게 아니라 글자와 도형이 살아 있는 PPT로 옮긴다. 옮긴 뒤엔 모든 장을 이미지로 뽑아 넘친 글자, 혼자 떨어진 한 단어, 겹친 개체를 찾는다.</p></li>
-    <li><h3>PPT에서는 Copilot으로, 그리고 <span class="say">열어서 고쳐줘</span></h3><p>마무리는 PowerPoint 안의 Copilot으로 표나 글상자를 하나씩 손본다. 다른 AI에게 맡길 때도 "이 파일 참고해서 만들어줘"가 아니라 "이 파일 열어서 5번 장만 고쳐줘"라고 한다. 새로 만들면 내가 손으로 고친 부분이 사라진다.</p></li>
-    <li><h3>읽는 사람을 정해서 리뷰시킨다</h3><p>"팀장 입장, 고객 입장에서 봐줘", "발표자 설명 없이 PPT만 읽고 이해되는지 봐줘"처럼 관점을 준다. 숫자는 원문과 다시 맞춘다.</p></li>
+    <li class="first"><div><b>최신 디자인부터 조사</b><span>디자인은 계속 바뀐다. 서브에이전트가 요즘 트렌드와 AI 티 나는 패턴을 먼저 모아 온다</span></div></li>
+    <li><div><b>HTML로 시안 여러 개</b><span>PPT 한 벌 만들 시간에 서너 안. 나란히 놓고 고른다</span></div></li>
+    <li><div><b><span class="say">수정 가능한 형식으로</span></b><span>브라우저에서 글자를 바로 고치며 디자인 확정</span></div></li>
+    <li><div><b>확정 후 PPT로 변환</b><span>글자와 도형이 살아 있는 PPT. 모든 장을 이미지로 뽑아 넘침 확인</span></div></li>
+    <li><div><b>Copilot으로 개체 손질, <span class="say">열어서 고쳐줘</span></b><span>"참고해서 만들어줘"는 새로 짓는다. 내가 고친 게 사라진다</span></div></li>
+    <li><div><b>관점을 정해서 리뷰</b><span>팀장 입장, 고객 입장, 발표자 없이 PPT만 읽는 사람 입장</span></div></li>
   </ol>
 
-  <p class="kicker">Real cases</p>
-  <h2>실제로 이렇게 됐다</h2>
-  <p class="sub">고객사 이름과 화면은 공개할 수 없어서 과정과 숫자만 적었다.</p>
-  <div class="cases">
-    <article class="case">
-      <div class="big">4안 → 1</div>
-      <span class="tag">고객 변화관리 수행계획서</span>
-      <p>활동 아홉 개를 한 장에 담는 장표를 흐름도, 연결선형, 번호 강조형, 카드형으로 뽑았다. <q>숫자가 너무 눈에 띄잖아</q>, <q>화살표 그냥 빼줘</q>라는 반응 끝에 활동 이름이 먼저 보이는 카드형으로 정했다. 확정본은 내가 PowerPoint에서 직접 고친 판이다.</p>
-    </article>
-    <article class="case">
-      <div class="big">메모 13개</div>
-      <span class="tag">고객 착수보고서 v3 → v6</span>
-      <p>장마다 메모를 남기는 페이지를 따로 만들었다. 메모 13개를 적고 "메모 반영해줘" 한마디에 다음 판이 나왔다. <q>AI 톤</q>이라는 지적이 나오자 회사가 예전에 낸 보고서들을 분석시켜 회사 양식을 뽑아냈다.</p>
-    </article>
-    <article class="case">
-      <div class="big">15건</div>
-      <span class="tag">고객 시나리오 정의서, 30장</span>
-      <p>발표 구성 세 가지로 서른 장을 만들고 팀장과 고객 입장에서 리뷰를 시켰다. 지적 15건 중 제일 고마웠던 건 아직 검증하지 않은 "10분 단축" 숫자 세 곳을 잡아 낸 것이다.</p>
-    </article>
-    <article class="case">
-      <div class="big">v1 → v15</div>
-      <span class="tag">대학원 수업 논문 발표</span>
-      <p>원문 22쪽을 다시 읽어 요약과 다른 곳 14건을 고쳤고 만든 AI가 아닌 다른 AI에게 검증을 맡겨 사실 오류 15건을 더 잡았다. "~합니다"로 끝나던 딱딱한 제목은 15개 중 12개에서 0개가 됐다.</p>
-      <p style="margin-top:8px"><a href="https://datatous.github.io/etc/vwm-efficiency-research/">완성본 PDF 보기</a></p>
-    </article>
+  <p class="kicker">Real deck</p>
+  <h2>최근에 이렇게 만들었다</h2>
+  <div class="deckhead">
+    <div class="t">삼성전자 M365 Copilot P1<br>대표 시나리오 정의서</div>
+    <div class="m">유럽 법인 대상 사용성 검증을 설명하는 고객용 덱, 13장</div>
+    <div class="chips"><span>6개 법인</span><span>6개 시나리오</span><span>As-Is → To-Be</span><span>팀장, 고객 관점 리뷰</span></div>
   </div>
 
-  <p class="kicker">Rejected</p>
-  <h2>내가 돌려보낸 것들</h2>
-  <p class="sub">반려한 이유를 규칙 파일에 적어 뒀다. 이제는 AI가 먼저 피한다.</p>
-  <ul class="reject">
-    <li><span class="no">도형으로 그린 로봇, 사람, 말풍선</span><span class="yes">아이콘과 실제 이미지만 쓴다</span></li>
-    <li><span class="no">"누구나 편하게" 같은 표어식 문구</span><span class="yes">명사형으로 끝나는 개조식</span></li>
-    <li><span class="no">본문에 섞인 질문형 문장</span><span class="yes">내용을 딱 떨어지게 적는다</span></li>
-    <li><span class="no">장마다 빽빽한 설명</span><span class="yes">핵심만 남기고 상세는 상세본으로</span></li>
-    <li><span class="no">"~합니다"로 끝나는 제목</span><span class="yes">짧은 명사형 제목</span></li>
-    <li><span class="no">크게 박힌 번호와 화살표</span><span class="yes">주인공은 활동 이름</span></li>
-    <li><span class="no">왼쪽 컬러 바, 알약 모양 배지</span><span class="yes">색은 포인트 한 가지만</span></li>
-  </ul>
+  <p class="stage">Step 1</p>
+  <p class="stagetitle">HTML로 시나리오 장표 시안 6개</p>
+  <figure>
+    <img src="img/options-6.jpg" alt="시나리오 장표 HTML 시안 6개" loading="lazy" width="1212" height="1038">
+    <figcaption>좌우 매핑, 세로 비교, 흐름 중심, 단계 압축, 하루 타임라인, 영상형 전환</figcaption>
+  </figure>
+  <div class="down">골라서 고쳐 쓰고 ↓</div>
 
-  <p class="kicker">Side test</p>
-  <h2>어떤 AI가 PPT를 더 잘 만들까?</h2>
-  <p class="sub">같은 4장짜리 PPT를 두 AI에게 똑같이 시켜 봤다.</p>
-  <table>
-    <thead><tr><th></th><th>Claude</th><th>Antigravity</th></tr></thead>
-    <tbody>
-      <tr><td>걸린 시간</td><td>6분 29초</td><td>2분 49초</td></tr>
-      <tr><td>차트</td><td>실제 차트 2개</td><td>도형으로 그린 막대</td></tr>
-      <tr><td>사실 보존</td><td>18 / 18</td><td>18 / 18</td></tr>
-    </tbody>
-  </table>
-  <p class="after">이름을 가리고 서로 심사하게 했더니 승부가 나지 않았다. 어떤 AI를 쓰든 좋은 장표가 무엇인지는 결국 내가 정해 줘야 했다.</p>
+  <p class="stage">Step 2</p>
+  <p class="stagetitle">최종 13장 중 4장</p>
+  <figure><img src="img/deck-01.jpg" alt="표지 장표" loading="lazy" width="1200"><figcaption>표지. 여섯 법인 담당자의 하루로 시작</figcaption></figure>
+  <figure><img src="img/deck-02.jpg" alt="대상 법인 선정 장표" loading="lazy" width="1200"><figcaption>대상 법인 선정. 데이터로 근거부터</figcaption></figure>
+  <figure><img src="img/deck-07.jpg" alt="시나리오 1 할 일 요약 장표" loading="lazy" width="1200"><figcaption>시나리오 장표. As-Is → To-Be, 사람이 판단하는 곳은 따로 표시</figcaption></figure>
+  <figure><img src="img/deck-13.jpg" alt="유럽 법인의 하루 종합 장표" loading="lazy" width="1200"><figcaption>마무리. 여섯 명의 하루를 한 장에</figcaption></figure>
 
-  <p class="kicker">Try it</p>
-  <h2>그대로 따라 써 볼 지시문</h2>
-  <div class="prompts">
-    <ol id="prompt-list">
-      <li>요즘 발표 디자인 트렌드와 AI가 만든 티가 나는 디자인 사례를 조사해서, 따라 할 것과 피할 것을 정리해줘.</li>
-      <li>이 장표 디자인 시안 3개를 HTML로 만들어줘. 글자는 화면에서 바로 고칠 수 있게.</li>
-      <li>2안으로 확정. 이 디자인 그대로 편집 가능한 PPT로 바꿔줘.</li>
-      <li>이 파일 열어서 5번 장만 고쳐줘. 다른 장은 건드리지 마.</li>
-      <li>팀장 입장, 고객 입장에서 리뷰해줘. 출처 없는 숫자는 따로 표시해줘.</li>
-    </ol>
-    <button class="copy" type="button" id="copy-btn">지시문 복사</button><span class="status" id="copy-status" role="status"></span>
+  <p class="kicker">More tips</p>
+  <h2>그 밖의 팁</h2>
+  <div class="tips">
+    <div class="tip"><b>이건 빼라고 규칙에 적어 뒀다</b>
+      <div class="nolist"><span>도형으로 그린 그림</span><span>표어식 문구</span><span>본문 속 질문</span><span>"~합니다" 제목</span><span>큰 번호와 화살표</span><span>빽빽한 설명</span></div>
+    </div>
+    <div class="tip"><b>어떤 AI가 PPT를 잘할까?</b>
+      <div class="vs"><div><strong>Claude</strong>6분 29초, 실제 차트</div><div><strong>Antigravity</strong>2분 49초, 도형 막대</div></div>
+      <p>같은 4장을 시켜 보니 승부는 무승부. 좋은 장표의 기준은 결국 내가 정한다.</p>
+    </div>
+    <div class="tip wide"><div class="prompts"><b>그대로 따라 쓰는 지시문</b>
+      <ol id="prompt-list">
+        <li>요즘 발표 디자인 트렌드와 AI 티 나는 디자인 사례를 조사해서 따라 할 것과 피할 것을 정리해줘.</li>
+        <li>이 장표 디자인 시안 3개를 HTML로 만들어줘. 글자는 화면에서 바로 고칠 수 있게.</li>
+        <li>2안으로 확정. 이 디자인 그대로 편집 가능한 PPT로 바꿔줘.</li>
+        <li>이 파일 열어서 5번 장만 고쳐줘. 다른 장은 건드리지 마.</li>
+        <li>팀장 입장, 고객 입장에서 리뷰해줘. 출처 없는 숫자는 따로 표시해줘.</li>
+      </ol>
+      <button class="copy" type="button" id="copy-btn">지시문 복사</button><span class="status" id="copy-status" role="status"></span>
+    </div></div>
+    <div class="tip wide"><b>내 작업 환경</b><p>Orca 한 화면에서 Claude, Codex, Antigravity를 오간다. 세 AI가 같이 읽는 규칙 파일(하네스)에 말투, 회사 양식, 반려 목록을 쌓아 두고 폰으로 집 PC에 붙어 출퇴근길에도 작업한다.</p></div>
   </div>
-
-  <aside class="tip">
-    <strong>덤: 내 작업 환경</strong>
-    <p>Orca라는 앱 한 화면에서 Claude, Codex, Antigravity를 오가며 일한다. 세 AI가 같이 읽는 규칙 파일(하네스)에 내 말투, 회사 양식, 반려 목록, 작업 기록을 쌓아 두고 폰으로 집 PC에 붙어서 출퇴근길에도 이어서 작업한다.</p>
-  </aside>
 
   <footer>
-    <span>더 많은 기록은 <a href="https://datatous.github.io/">AX Hub</a>에 쌓고 있다.</span>
-    <span>8번 테이블 이야기: <a href="../app/">내가 쓰려고 만든 것들</a></span>
+    <span>더 많은 기록: <a href="https://datatous.github.io/">AX Hub</a></span>
+    <span>8번 테이블: <a href="../app/">나 혼자 쓰려고 만든 것들</a></span>
   </footer>
 </main>
 <script>
