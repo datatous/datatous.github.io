@@ -37,6 +37,8 @@ wiki:
         url: /wiki/concept-korean-ai-text-deslop/
       - title: "Copilot Chat 응답 모드와 작업 모델의 2계층 구조"
         url: /wiki/concept-copilot-response-mode-vs-task-model/
+      - title: "HTML 장표 CSS 함정: 애니메이션이 막는 카드 뒤집기와 클래스 이름 충돌"
+        url: /wiki/concept-html-deck-css-pitfalls/
       - title: "Henry의 AI 보조 업무 접근 방식"
         url: /wiki/concept-ai-assisted-work-approach/
       - title: "SharePoint 항목 수준 권한의 일괄 제어와 확장 한계"
@@ -63,6 +65,8 @@ wiki:
         url: /wiki/concept-cardnews-design-system-three-tracks/
       - title: "편집 가능한 아티팩트와 SSOT 대기함 패턴"
         url: /wiki/concept-editable-artifact-staging/
+      - title: "폰에서 장표 피드백 받기: 구역 번호를 미리 찍은 렌더 PNG"
+        url: /wiki/concept-mobile-numbered-zone-render-feedback/
       - title: "네이버 메일 IMAP 연동: 인증 강제와 인코딩 함정"
         url: /wiki/concept-naver-mail-imap-integration/
       - title: "연구 주제 선정 게이트 방법론"

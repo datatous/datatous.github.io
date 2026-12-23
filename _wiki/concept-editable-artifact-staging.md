@@ -2,7 +2,7 @@
 title: "편집 가능한 아티팩트와 SSOT 대기함 패턴"
 wiki_type: concept
 tags: [artifact, live-doc, ssot, staging, yaml, dependency-graph, claude-code]
-last_modified_at: 2026-08-21
+last_modified_at: 2026-12-21
 excerpt: "로컬 파일이 상태의 단일 원본인데 그 상태를 웹/폰에서 고치고 싶을 때의 구조. 발행 페이지는 로컬 파일에 쓸 수 없으므로, 페이지를 두 번째 원본이 아니라 대기함으로 만들고 로컬 스크립트가 되돌려 쓴다."
 ---
 
@@ -32,6 +32,16 @@ excerpt: "로컬 파일이 상태의 단일 원본인데 그 상태를 웹/폰�
 
 **대가**: 반영이 한 박자 늦다. **얻는 것**: 원본이 하나로 유지된다.
 
+### 단일 HTML 파일을 수정본으로 내려받기
+
+파일 한 개로 검토할 때는 제목과 본문처럼 문구를 고칠 곳만 `contenteditable="plaintext-only"`로 연다. 사용자가 수정한 내용을 내려받으면 같은 HTML에서 편집을 이어갈 수 있다. 예를 들어 표의 안내 문구를 고친 뒤 파일을 다시 열면 수정된 문구와 표 구조가 함께 나온다.
+
+1. 편집 전 HTML을 복제하고, 필드 키와 수정 문구를 JSON으로 넣는다. JSON을 `<script type="application/json">`에 넣기 전에 `<`를 `\u003c`로 이스케이프한다.
+2. 복제본을 `Blob`과 다운로드 링크로 내보낸다. 수정본을 열면 초기 화면이 그려진 다음, 저장한 필드 키를 찾아 `textContent`에 문구를 넣는다. 내려받은 파일 안에서 키와 필드 위치가 일치해야 한다.
+3. 내려받은 파일에 한글과 줄바꿈이 남는지, 문서 안 링크가 열리는지 확인한다. 같은 파일을 다시 편집하고 저장해 두 번째 수정도 남는지 확인한다.
+
+다른 도구가 수정본의 HTML을 읽어 문서를 만드는 경우에는 편집 문구를 HTML 본문에 남긴다. 반복 제목은 같은 필드 키로 함께 갱신하고 저장된 문구는 파일을 다시 열 때 초기 렌더링에서 덮어쓰지 않도록 한다.
+
 ### 구조화 파일 수술적 편집
 주석에 그 파일의 운용 규칙이 적혀 있는 경우(설정·레지스터류) 라운드트립 덤프는 쓸 수 없다.
 항목 블록의 시작/끝을 찾아 해당 필드 줄만 교체한다.
@@ -48,8 +58,14 @@ excerpt: "로컬 파일이 상태의 단일 원본인데 그 상태를 웹/폰�
 - 외부 요인으로 막힌 것은 **빈 배열로 명시**: 키를 빼면 "적는 걸 잊은 것"과 구분되지 않는다
 - 검증기에서 "문장은 있는데 id 없음" / "없는 id 참조"를 잡아야 간선이 조용히 사라지지 않는다
 
+### 단일 HTML 덮어쓰기 배포 시 `BUILD_VER` 가드와 내장 수정 이력
+공유 폴더(OneDrive/SharePoint 동기화)에 같은 파일명으로 단일 HTML을 계속 덮어쓸 때는 두 가지 장치를 함께 넣는다.
+- **옛 `localStorage` 덮어쓰기 방지**: HTML에 `BUILD_INFO.buildId`를 심어 두고, 이전 방문 때 저장한 `BUILD_VER_KEY`와 다르면 기존 임시 `overrides`를 별도 백업 키로 옮긴 뒤 활성 상태를 비워 **새 파일 내용을 즉시 우선 표시**한다. 메모·링크·캡처 같은 사용자 수집 자료는 분리된 키에 두어 날리지 않는다.
+- **내장 `수정 이력` 모달**: 빌더가 직전 스냅샷과 현재 정본 데이터를 diff해 버전·시각·요약·이전/변경 문구를 `CHANGELOG` 배열로 주입한다. 열람자가 파일 상단 배지 하나로 최신본 여부와 바뀐 항목을 바로 확인한다.
+- 외부 공동 편집·호스팅·리뷰 도구 비교는 `ref/html-collaboration-guide.md` 참고.
+
 ## Related
 - concept-harness-engineering: 하네스 설계 원칙
 - entity-henry-agentic-system: 이 패턴이 적용된 시스템
 
-<p class="wiki-sources"><b>근거 자료</b> <code>015-editable-artifact-staging-2026-08-21.md</code></p>
+<p class="wiki-sources"><b>근거 자료</b> <code>015-editable-artifact-staging-2026-08-21.md</code> · <code>061-single-file-html-edit-export-2026-12-17.md</code> · <code>062-html-shared-fields-and-saved-markup-2026-12-17.md</code></p>

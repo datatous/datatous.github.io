@@ -2,7 +2,7 @@
 title: "하네스 다이어트: 실측으로 워커를 내리는 법"
 wiki_type: concept
 tags: [harness, orchestration, pruning, measurement, agentic-system, maintenance, claude-code]
-last_modified_at: 2026-09-23
+last_modified_at: 2026-12-23
 excerpt: "> 한 줄로: 안 쓰는 워커는 감으로 못 지운다. 재 보고, 지우지 말고 재우고(archive), 리포 밖까지 따라가서 끈다. 에이전틱 하네스는 늘리기는 쉬운데 줄이기가 어렵다. 내 Claude Code 하네스는 반년 만에 워커 14개·에이전트 14개·스킬 11개로 불었다. 2026-09-23 v12 정리에서 이걸 워커 9 · 에이전트 8 · 스킬 7로 줄"
 ---
 
@@ -124,6 +124,12 @@ revfactory/harness가 Claude Code 팀 구조를 여섯 가지로 이름 붙였�
 
 정리를 시작하고 보니 작업 브랜치(`datatous/Opti`)가 `main`보다 **40커밋** 뒤처져 있었다. 두 쪽이 같은 하네스를 따로 정리하고 있었던 거다. 한쪽은 `tools/project_*.py`를 내렸고, 다른 쪽은 hookless 전환과 미러 동기화를 만들었다. 어느 쪽 기준으로 재도 틀린 숫자가 나온다. 그래서 **main부터 병합**(충돌 3건: `settings.local.json`, `.codex/hooks.json`, `ARCHITECTURE.md`)하고 나서 쟀다. 그 뒤로 정리는 main 한 곳에서만 한다.
 
+같은 일이 석 달 뒤에 모양만 바꿔 또 있었다. 이번에는 브랜치가 아니라 **동기화 폴더에 남은 옛 사본**에서 점검을 시작했다. 옛 규칙을 기준으로 고쳤다면 이미 끝난 개편을 되돌릴 뻔했다. 그래서 점검의 첫 단계는 재는 일이 아니라 **원격과 비교해 정본에서 열었는지 확인하는 일**이다.
+
+### 10. 점검이 실패를 삼키면 "이상 없음"으로 보인다
+
+점검 스크립트의 git 호출이 시간 제한에 걸리면 빈 값을 돌려줬다. 화면에는 고장이 아니라 "모든 워커가 조용함"으로 나왔다. 조사 기록 집계도 형식이 틀린 줄 때문에 12일 동안 멈춰 있었는데 아무 점검도 알려 주지 않았다. **실패는 빈 값이 아니라 이슈로 올린다.** 그리고 일부러 고장을 내서 점검이 잡는지 본다.
+
 ## Connections
 - → [Henry Agentic System](/wiki/entity-henry-agentic-system/) : 이 방법론을 실제로 적용한 하네스의 현재 구조
 - → [그림도 검사 대상으로: 실측에서 생성하는 배선도](/wiki/concept-generated-diagrams-as-consistency-checks/) : 짝이 되는 원칙. 여기가 "무엇을 내릴까"라면 저기는 "줄인 구조를 어떻게 안 낡게 지킬까"
@@ -135,4 +141,4 @@ revfactory/harness가 Claude Code 팀 구조를 여섯 가지로 이름 붙였�
 - 세 기준 중 하나만 걸리는 워커를 어떻게 할지는 아직 명시 기준이 없다. 지금은 내가 하나씩 판단한다.
 - 리포 밖 층(클라우드 루틴 등)과 파이썬 import 참조는 `--check`가 못 본다. 자동 점검으로 넓힐지 고민 중이다.
 
-<p class="wiki-sources"><b>근거 자료</b> <code>026-harness-v12-technical-details-2026-09-23.md</code> · <code>023-harness-v12-orchestration-slimming-2026-09-23.md</code> · <code>025-wiki-publish-pipeline-fixes-2026-09-23.md</code></p>
+<p class="wiki-sources"><b>근거 자료</b> <code>026-harness-v12-technical-details-2026-09-23.md</code> · <code>023-harness-v12-orchestration-slimming-2026-09-23.md</code> · <code>025-wiki-publish-pipeline-fixes-2026-09-23.md</code> · <code>067-stale-synced-copy-and-loading-measurements-2026-12-23.md</code></p>

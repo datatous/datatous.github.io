@@ -1,8 +1,8 @@
 ---
 title: "xlsx를 코드로 고칠 때의 함정: 재직렬화와 동시 편집"
 wiki_type: concept
-tags: [xlsx, ooxml, python, xml, namespace, gotcha, automation]
-last_modified_at: 2026-09-15
+tags: [xlsx, pptx, ooxml, python, xml, namespace, gotcha, automation]
+last_modified_at: 2026-12-16
 excerpt: "통합문서를 스크립트로 일괄 수정할 때 밟기 쉬운 함정이 둘 있다. ① sheet XML을 통째로 재직렬화하면 네임스페이스 접두사가 재작명되어 mc:Ignorable이 깨지고 스프레드시트 앱이 파일을 거부한다. ② 앱이 파일을 열고 있으면 스크립트가 쓴 내용이 나중에 조용히 덮어써진다. 둘 다 검증을 통과한 뒤에 문제가 드러나 원인을 찾기 어렵다."
 ---
 
@@ -73,9 +73,17 @@ new = ('<c r="%s" s="%s" t="inlineStr">'
 - **최종 소비자가 거부할 수 있는 규격 항목을 따로 검사 목록에 넣는다**
 - **파일을 단독 점유하는 GUI 앱과 동시에 쓰지 않는다**. 마지막에 저장하는 쪽이 이긴다
 
+## PPTX: 그룹화 뒤에는 좌표와 겹침 순서를 따로 확인한다
+
+도형 A와 C 사이에 외부 도형 B가 놓여 있다고 하자. A와 C를 한 그룹으로 묶으면 B를 둘 사이에 그대로 둘 수 없으므로, 실제로 겹치는 영역의 모습이 바뀔 수 있다. **좌표가 같아도 화면은 같지 않을 수 있다.**
+
+- 기존 child XML과 IDs, relationships, theme, assets를 보존한다. 새 그룹에 회전이나 반전을 더하지 않고 `off=chOff`, `ext=chExt`로 맞추면 child 좌표를 유지하는 identity transform이 된다. 대응하는 ext 값은 0이 아니어야 한다.
+- 그룹을 앞이나 뒤에 삽입하기 전에 외부 개체와의 z-order 및 겹침을 확인한다. 필요하면 삽입 위치나 그룹 범위를 조정한다.
+- 같은 PowerPoint 환경에서 COM `Slide.Export`로 원본과 수정본을 같은 크기의 PNG로 내보내고, 디코딩한 RGB pixel을 비교한다. 세션 검증에서는 이 방법으로 차이를 발견하고 그룹 배치를 수정해 이미지 일치를 확인했다. 검증 범위는 해당 환경의 정적 렌더이며 animation이나 다른 렌더러까지 보장하지 않는다.
+
 ## Related
 - concept-powershell-regex-text-pitfalls: 텍스트 처리에서 도구가 조용히
   바꿔놓는 것을 놓쳐 생기는 같은 계열의 함정
 - concept-hwp-com-document-generation: 문서 포맷 자동화의 제약과 우회
 
-<p class="wiki-sources"><b>근거 자료</b> <code>021-xlsx-programmatic-edit-traps-2026-09-15.md</code></p>
+<p class="wiki-sources"><b>근거 자료</b> <code>021-xlsx-programmatic-edit-traps-2026-09-15.md</code> · <code>057-pptx-grouping-render-validation-2026-12-16.md</code></p>
