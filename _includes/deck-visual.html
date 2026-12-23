@@ -1,0 +1,29 @@
+{% comment %} One visual per card. Kinds: photo, video, chart, quote / inside the wall panel: rows, big, flow, chat, idle, shot, phone {% endcomment %}
+{% assign v = include.v %}
+<div class="visual visual--{{ v.kind }}{% if v.state %} state-{{ v.state }}{% endif %}{% if v.whole %} visual--whole{% endif %}">
+{% case v.kind %}
+{% when 'photo' %}<img src="{{ v.src | relative_url }}" alt="{{ v.alt | escape }}" style="object-position:{{ v.pos | default: '50% 50%' }}"{% unless include.first %} loading="lazy"{% endunless %}>
+{% when 'video' %}<video src="{{ v.src | relative_url }}" poster="{{ v.poster | relative_url }}" style="object-position:{{ v.pos | default: '50% 50%' }}" muted loop playsinline preload="none" aria-label="{{ v.alt | escape }}"></video>
+{% when 'phone' %}<div class="phone"><img src="{{ v.src | relative_url }}" alt="{{ v.alt | escape }}" style="object-position:{{ v.pos | default: '50% 0' }}" loading="lazy"></div>
+{% when 'quote' %}<blockquote><p>{{ v.text }}</p><cite>{{ v.source }}</cite></blockquote>
+{% when 'chart' %}<div class="chart" role="img" aria-label="{{ v.alt | escape }}">
+    <p class="chart-title">{{ v.title }}</p>
+    <div class="bars">{% for b in v.bars %}<div class="col{% if b.value < 0 %} down{% elsif b.value == 0 %} zero{% endif %}" style="--v:{{ b.value | abs }}"><i></i><strong>{{ b.label }}</strong><span>{{ b.name }}</span></div>{% endfor %}</div>
+    <p class="chart-note">{{ v.note }}</p>
+  </div>
+{% else %}<div class="device"><div class="screen">
+  {% if v.kind == 'shot' %}<img src="{{ v.src | relative_url }}" alt="{{ v.alt | escape }}" style="object-position:{{ v.pos | default: '50% 0' }}"{% unless include.first %} loading="lazy"{% endunless %}>
+  {% else %}
+    {% if v.label %}<p class="head"><b>{{ v.label }}</b>{% if v.status %}<span>{{ v.status }}</span>{% endif %}</p>{% endif %}
+    {% case v.kind %}
+    {% when 'rows' %}<ul>{% for r in v.rows %}<li><b>{{ r.t }}</b><span class="{{ r.as | default: 'chip' }}">{{ r.s }}</span></li>{% endfor %}</ul>
+    {% when 'big' %}<p class="big"><b>{{ v.big }}</b> {{ v.unit }}</p><ul class="mini">{% for r in v.rows %}<li>{{ r }}</li>{% endfor %}</ul>
+    {% when 'flow' %}<ul class="flow">{% for r in v.rows %}<li><span>{{ r.if }}</span><em aria-hidden="true">→</em><b>{{ r.to }}</b></li>{% endfor %}</ul>
+    {% when 'chat' %}<div class="chat">{% for r in v.rows %}<p>{{ r }}</p>{% endfor %}</div>
+    {% when 'idle' %}<p class="idle">{{ v.text }}</p>
+    {% endcase %}
+    {% if v.foot %}<p class="foot">{{ v.foot }}</p>{% endif %}
+  {% endif %}
+  </div></div>
+{% endcase %}
+</div>

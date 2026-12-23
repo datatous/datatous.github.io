@@ -1,0 +1,112 @@
+# 카드뉴스 원고. 여기서 글자만 고치면 사이트 카드, 인스타 PNG, 공유 이미지가 같이 바뀐다.
+# 색·크기·배치는 assets/cardnews/deck.css 한 곳에 있다. <em>강조</em>는 카드마다 한 군데만 쓴다.
+title: "나는 게을러서 자동화한다"
+category: "AX 실전 노트 | 자동화 연대기"
+track: "field"
+post: "/posts/series-intro/"
+cards:
+  - type: cover
+    title: |
+      나는 <em>게을러서</em>
+      자동화한다
+    visual:
+      kind: "rows"
+      state: "free"
+      label: "매번 돌아오는 일"
+      status: "맡기는 중"
+      rows:
+        - {t: "교회 주보 올리기", s: "AI에게", as: "chip-fill"}
+        - {t: "결혼 준비 챙기기", s: "AI에게", as: "chip-fill"}
+        - {t: "카드뉴스 만들기", s: "AI에게", as: "chip-fill"}
+
+  - title: |
+      매일 AI 얘기를 하는데
+      내 손은 <em>바빴다</em>
+    body: |
+      나는 기업에 AI 전환을 컨설팅한다. 그런데 정작 내 반복 업무는 손으로 하고 있었다.
+    point: "앞뒤가 안 맞았다. 좀 찔렸다."
+    visual:
+      kind: "rows"
+      state: "busy"
+      label: "AX 컨설턴트의 하루"
+      rows:
+        - {t: "고객 업무", s: "AI로 바꾸세요", as: "chip"}
+        - {t: "내 반복 업무", s: "여전히 손으로", as: "chip-fill"}
+
+  - title: |
+      하루 3시간이
+      <em>사라지고</em> 있었다
+    body: |
+      수원에서 잠실까지 편도 1시간 30분. 어느 날 계산해 보고 알았다.
+    point: "이 시간, 그냥 보내기엔 너무 아깝다."
+    visual:
+      kind: "big"
+      state: "busy"
+      label: "한 달에 지하철에서"
+      status: "출근일 20일"
+      big: "60"
+      unit: "시간"
+      rows:
+        - "하루 왕복 3시간"
+
+  - title: |
+      지하철을
+      <em>개발실</em>로 만들었다
+    body: |
+      폰에 Claude Code와 Git 레포를 연결했다. 이제 지하철에서도 코드를 짜고 커밋한다.
+    point: "이게 이 모든 것의 출발이었다."
+    visual:
+      kind: "photo"
+      src: "/assets/images/cards/commute-dev-setup/scene-window.webp"
+      alt: "달리는 지하철 창밖으로 보이는 밤 풍경"
+      pos: "50% 40%"
+
+  - title: |
+      만들고 싶은 게
+      <em>먼저다</em>
+    body: |
+      “RAG 공부해야지”보다 이 순서로 배운 게 제일 오래 남는다.
+    point: "귀찮음이 학습 동기가 된다."
+    visual:
+      kind: "chat"
+      label: "배우는 순서"
+      rows:
+        - "논문 도우미 만들고 싶은데, 어떻게 하지?"
+      foot: "아, 이게 RAG구나"
+
+  - title: |
+      처음 세운 <em>여덟 편</em>
+    note: "밑줄 친 세 편은 글로 나왔다."
+    list:
+      - {t: "출퇴근 3시간을 개발 시간으로", href: "/posts/commute-dev-setup/"}
+      - {t: "AI가 매주 교회 주보를 올려준다", href: "/posts/church-bulletin-automation/"}
+      - {t: "블로그를 AI가 대신 써준다"}
+      - {t: "결혼 준비를 함께 뛰는 AI", href: "/posts/wedding-ai-story/"}
+      - {t: "카드뉴스 자동 제작"}
+      - {t: "나의 논문 도우미"}
+      - {t: "AI에게 스토리를 맡겼더니"}
+      - {t: "회고"}
+
+  - title: |
+      직접 써보고
+      <em>이해한 것만</em> 쓴다
+    body: |
+      코딩 실력보다 이 생각 하나가 더 중요하다. 나도 거기서 시작했다.
+    point: "같이 만들어 가면서 답을 찾아보자."
+    visual:
+      kind: "idle"
+      state: "free"
+      text: "“이거 자동화되면 좋겠다”"
+
+  - type: end
+    title: |
+      처음 만든 건
+      <em>지하철 작업실</em>이었다
+    body: |
+      출퇴근 3시간을 개발 시간으로 바꾼 이야기로 이어진다.
+    link: {label: "다음 편 읽기", href: "/posts/commute-dev-setup/"}
+    visual:
+      kind: "photo"
+      src: "/assets/images/cards/commute-dev-setup/scene-window.webp"
+      alt: ""
+      pos: "50% 40%"

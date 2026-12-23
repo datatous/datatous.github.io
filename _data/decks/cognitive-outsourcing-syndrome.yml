@@ -1,0 +1,99 @@
+# 카드뉴스 원고. 여기서 글자만 고치면 사이트 카드, 인스타 PNG, 공유 이미지가 같이 바뀐다.
+# 색·크기·배치는 assets/cardnews/deck.css 한 곳에 있다. <em>강조</em>는 카드마다 한 군데만 쓴다.
+title: "나도 AI에게 생각까지 맡기고 있을까?"
+category: "연구 노트 | Human Edge"
+track: "research"
+post: "/posts/cognitive-outsourcing-syndrome/"
+cards:
+  - type: cover
+    title: |
+      나도 AI에게 <em>생각까지</em>
+      맡기고 있을까?
+    visual:
+      kind: "photo"
+      src: "/assets/images/cards/cognitive-outsourcing-syndrome/scene-laptop.webp"
+      alt: "펼친 공책을 앞에 두고 노트북에 손을 올린 사람"
+      pos: "50% 30%"
+
+  - title: |
+      메일 세 줄도
+      <em>AI 창부터</em> 켰어요
+    body: |
+      뭘 말할지 정하기도 전에 “알아서 써줘”부터 누를 때가 많아요. 초안은 5초 만에 나오지만요.
+    point: "내가 하려던 말은 빠지기 쉬워요."
+    visual:
+      kind: "video"
+      src: "/assets/images/cards/cognitive-outsourcing-syndrome/scene-typing.mp4"
+      poster: "/assets/images/cards/cognitive-outsourcing-syndrome/scene-typing.webp"
+      alt: "노트북으로 손을 뻗는 장면"
+      pos: "50% 55%"
+
+  - title: |
+      생각외주증후군은
+      <em>지어낸</em> 병 이름이에요
+    body: |
+      실제 병명은 아니지만 웃고 넘기기엔 찔려요. 이렇게 AI에 기대면 내 실력엔 무슨 일이 생길까요?
+    point: "실제 실험 연구를 찾아봤어요."
+    visual:
+      kind: "quote"
+      text: "생각까지 AI에 맡기는 습관을 병에 빗댄 풍자"
+      source: "강유미 유튜브 〈생각외주증후군〉"
+
+  - title: |
+      연습은 잘했는데
+      <em>시험은</em> 어땠을까?
+    body: |
+      일반 챗봇 반은 연습이 48% 높았지만 AI를 뺀 시험은 17% 낮았어요. 학생들은 덜 배웠다고 느끼지 못했고요.
+    point: "힌트만 준 AI 반은 책·노트 반과 비슷했어요."
+    visual:
+      kind: "chart"
+      title: "책·노트만 쓴 반을 0으로 놓고 비교하면"
+      note: "튀르키예 고등학생 약 1,000명 · Bastani 외, PNAS 2025"
+      alt: "책과 노트만 쓴 반을 0으로 놓으면, 일반 챗봇 반은 연습에서 48% 높고 AI 없이 본 시험에서 17% 낮았다. 힌트형 AI 반의 시험은 비슷했다."
+      bars:
+        - {value: 48, label: "+48%", name: "챗봇과 연습"}
+        - {value: -17, label: "−17%", name: "챗봇 반 시험"}
+        - {value: 0, label: "비슷", name: "힌트형 AI 반 시험"}
+
+  - title: |
+      나는 어떨까?
+      돌아볼 <em>질문 세 개</em>
+    note: "진단검사가 아니라 요즘 내 습관을 짚어보는 질문이에요."
+    list:
+      - {t: "AI 요약만 읽고 바로 공유하나요?", s: "원문이나 출처는 확인하지 않은 채"}
+      - {t: "“왜 이렇게 했어요?”에 멈칫하나요?", s: "내 말로 이유를 설명하기 어려울 때"}
+      - {t: "AI가 안 되면 일도 멈추나요?", s: "첫 두 줄도 혼자 쓰기 막막할 때"}
+
+  - title: |
+      AI를 덜 쓰자는
+      얘기가 <em>아니에요</em>
+    body: |
+      저도 매일 AI와 함께 일해요. 바꿀 건 순서 하나예요.
+    point: "묻기 전에 내 생각 한 줄을 먼저 적어요."
+    visual:
+      kind: "photo"
+      src: "/assets/images/cards/what-we-keep/scene-notebook.webp"
+      alt: "공책에 직접 쓰는 손"
+      pos: "50% 60%"
+
+  - title: |
+      오늘부터 바꿔볼
+      <em>딱 세 가지</em>
+    list:
+      - {t: "묻기 전 한 줄 먼저 적기", s: "“여행 짜줘” 대신 “부모님이 덜 걷는 여행”"}
+      - {t: "배우는 일엔 힌트만 묻기", s: "완성 답 대신 내가 놓친 조건 하나만"}
+      - {t: "화면 닫고 내 말로 설명하기", s: "결론과 이유를 두 줄로 못 쓰면 다시 확인"}
+
+  - type: end
+    title: |
+      오늘은 원하는 것
+      <em>한 줄부터</em> 적어봐요
+    body: |
+      질문 8개와 연구 원문은 글에 있어요.
+    link: {label: "질문 8개 보기", href: "/posts/cognitive-outsourcing-syndrome/#그럼-나는-어떨까-"}
+    visual:
+      kind: "video"
+      src: "/assets/images/cards/cognitive-outsourcing-syndrome/scene-close.mp4"
+      poster: "/assets/images/cards/cognitive-outsourcing-syndrome/scene-close.webp"
+      alt: "노트북을 닫고 공책에 쓰는 장면"
+      pos: "80% 0%"

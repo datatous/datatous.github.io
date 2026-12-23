@@ -1,0 +1,119 @@
+# 카드뉴스 원고. 여기서 글자만 고치면 사이트 카드, 인스타 PNG, 공유 이미지가 같이 바뀐다.
+# 색·크기·배치는 assets/cardnews/deck.css 한 곳에 있다. <em>강조</em>는 카드마다 한 군데만 쓴다.
+title: "AI가 매주 교회 주보를 올려준다"
+category: "AX 실전 노트 | 자동화 연대기"
+track: "field"
+post: "/posts/church-bulletin-automation/"
+cards:
+  - type: cover
+    title: |
+      AI가 <em>매주</em>
+      교회 주보를 올려준다
+    visual:
+      kind: "rows"
+      state: "free"
+      label: "오늘의 말씀 게시판"
+      status: "자동 게시"
+      rows:
+        - {t: "혼인 잔치로의 초청", s: "05.17", as: "chip-fill"}
+        - {t: "본받지 말라", s: "05.24", as: "chip-fill"}
+        - {t: "준비하고 있으라", s: "05.31", as: "chip-fill"}
+
+  - title: |
+      매주 5분짜리 일이
+      1년이면 <em>52번</em>
+    body: |
+      주보 사진 두 장을 받아 제목과 성경 구절을 적고 카페에 올린다.
+    point: "별거 아닌데 일요일마다 머릿속 한구석을 차지했다."
+    visual:
+      kind: "big"
+      state: "busy"
+      label: "주보 카페에 올리기"
+      status: "일요일마다"
+      big: "52"
+      unit: "번"
+      rows:
+        - "5분씩 모으면 4시간이 넘는다"
+
+  - title: |
+      역할을
+      <em>둘로</em> 나눴다
+    body: |
+      글자 뽑기는 평소 쓰는 제미나이에 맡겼다.
+    point: "클로드는 확인하고 올리는 일에만 집중한다."
+    visual:
+      kind: "flow"
+      label: "누가 뭘 하나"
+      rows:
+        - {if: "제미나이 Zem", to: "사진에서 글자 뽑기"}
+        - {if: "클로드", to: "확인하고 카페에 올리기"}
+
+  - title: |
+      사진 던지면
+      <em>텍스트로</em>
+    body: |
+      원하는 형식을 지침으로 한 번 적어 뒀다. 해시태그 10개까지 그대로 나온다.
+    note: "실제 추출 결과를 옮겨 적었다."
+    visual:
+      kind: "rows"
+      label: "Zem이 뽑은 결과"
+      rows:
+        - {t: "설교 제목", s: "혼인 잔치로의 초청", as: "plain"}
+        - {t: "날짜", s: "2026.05.17", as: "plain"}
+        - {t: "성경 본문", s: "마태복음 22:1-14", as: "plain"}
+
+  - title: |
+      올리기 전에
+      <em>한 번 확인</em>한다
+    body: |
+      주보 앞뒷면과 맞는지 클로드가 먼저 대조하고 미리보기를 보여준다.
+    point: "내가 승인해야 카페에 올라간다."
+    visual:
+      kind: "rows"
+      label: "게시 미리보기"
+      status: "검증 완료"
+      rows:
+        - {t: "날짜", s: "일치"}
+        - {t: "설교 제목", s: "일치"}
+        - {t: "성경 구절", s: "일치"}
+      foot: "실제 게시를 진행할까요?"
+
+  - title: |
+      5분 뒤
+      <em>이미 올라가</em> 있다
+    body: |
+      주보 앞뒷면 사진과 제목, 구절, 해시태그까지 그대로 들어갔다.
+    point: "내 손은 딱 세 번 간다."
+    visual:
+      kind: "shot"
+      state: "free"
+      src: "/assets/images/cards/church-bulletin-automation/scene-post.webp"
+      alt: "네이버 카페 게시글에 올라간 5월 17일 주보 앞뒷면 사진"
+
+  - title: |
+      3주 밀려도
+      <em>한 번에</em>
+    body: |
+      여러 주 사진을 한꺼번에 넣으면 날짜순으로 정리해 차례로 올린다.
+    point: "확인도 한 번이면 끝난다."
+    visual:
+      kind: "rows"
+      state: "free"
+      label: "밀린 주보"
+      status: "3건 순서대로"
+      rows:
+        - {t: "5월 24일", s: "본받지 말라", as: "plain"}
+        - {t: "5월 31일", s: "준비하고 있으라", as: "plain"}
+        - {t: "6월 7일", s: "마지막 때를 살아가는 성도", as: "plain"}
+
+  - type: end
+    title: |
+      작은 자동화가
+      <em>가장 효과가 크다</em>
+    body: |
+      5분짜리라 안 했던 일이 가장 많이 반복된다. 그거 하나 없애니 일요일 오후가 가벼워졌다.
+    link: {label: "결혼 준비에 쓴 이야기", href: "/posts/wedding-ai-story/"}
+    visual:
+      kind: "photo"
+      src: "/assets/images/posts/church-bulletin-automation/banner-sunset.webp"
+      alt: ""

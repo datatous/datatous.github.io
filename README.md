@@ -1,6 +1,6 @@
 # datatous.github.io
 
-Henry의 자동화 연대기 프로젝트. 2주에 하나씩, 직접 만들고 이해한 업무 자동화를 기록하는 블로그.
+Henry의 AX Hub. 직접 만들고 써 본 AI·자동화 기록과, AI에게 어디까지 맡길지 고민한 글을 모은다.
 
 [Jekyll](https://jekyllrb.com/) + [Minimal Mistakes](https://mmistakes.github.io/minimal-mistakes/) (remote_theme) 기반.
 
@@ -14,16 +14,36 @@ Henry의 자동화 연대기 프로젝트. 2주에 하나씩, 직접 만들고 �
 title: "제목"
 date: YYYY-MM-DD
 categories:
-  - 자동화연대기
+  - AX 실전 노트   # 또는 연구 노트
 tags:
   - 태그1
   - 태그2
+work_tools: [Claude Code]   # 선택. 본문에 실제로 나온 도구만
 header:
   teaser: /assets/images/posts/xxx.png
 excerpt: "한 줄 요약"
 ---
 ```
 
+이미지는 웹용 사본을 만들어 본문에 넣는다. 원본 PNG·JPG는 그대로 둔다.
+
+1. `tools/optimize_images.py`의 `CROPS`에 새 글 slug 한 줄을 더한다. 글 목록 썸네일과 공유 이미지가 여기서 나온다.
+2. `python tools/optimize_images.py`를 돌리고 본문 이미지 주소는 `.webp`로 쓴다.
+3. 빌드한 뒤 `python tools/site_check.py _site`로 끊긴 링크와 400KB 넘는 이미지를 확인한다.
+
+### 카드뉴스
+
+카드는 이미지가 아니라 HTML이다. 원고 하나로 글 속 카드, 공유 이미지, 목록 썸네일, 인스타 PNG가 모두 나온다.
+
+- 글자: `_data/decks/<slug>.yml` · 디자인: `assets/cardnews/deck.css` · 틀: `_layouts/deck.html`
+- 색은 홈과 같은 톤이다. 바탕은 남색, 제목은 흰색과 물빛 파랑 두 색이고 파란 글자는 제목에만 쓴다. 장식을 덧그리지 않는다.
+- 화면 캡처는 폰 폭(350px)에서 글자가 읽히게 필요한 부분만 잘라 넣는다.
+- 새 카드: YAML을 만들고 `assets/cardnews/<slug>/index.html`에 `layout: deck`, `deck: <slug>`, `sitemap: false`만 적는다.
+- 글에는 `<iframe class="cardnews-frame" src="/assets/cardnews/<slug>/" title="..." loading="lazy" scrolling="no"></iframe>`을 넣는다.
+- 사이트를 띄운 뒤 `python tools/cards_export.py`를 돌리면 공유 이미지와 썸네일이 나온다. 인스타용은 `<slug> --png <폴더>`를 붙인다. 카드가 있는 글은 `CROPS`에 적지 않는다.
+
+홈의 "이런 고민이라면" 목록은 `_data/entry_points.yml`에서 고친다.
+
 ## 배포
 
-GitHub Pages가 `main` 브랜치를 자동 빌드/배포한다. 저장소 이름이 `<username>.github.io`이므로 별도 설정 없이 `https://datatous.github.io`에서 바로 서비스된다.
+GitHub Pages가 `master` 브랜치를 자동 빌드/배포한다. 저장소 이름이 `<username>.github.io`이므로 별도 설정 없이 `https://datatous.github.io`에서 바로 서비스된다.

@@ -1,0 +1,70 @@
+# 카드뉴스 원고. 여기서 글자만 고치면 사이트 카드, 인스타 PNG, 공유 이미지가 같이 바뀐다.
+# 색·크기·배치는 assets/cardnews/deck.css 한 곳에 있다. <em>강조</em>는 카드마다 한 군데만 쓴다.
+title: "AI에게 넘기지 않을 것들"
+category: "연구 노트 | Human Edge"
+track: "research"
+post: "/posts/what-we-keep/"
+cards:
+  - type: cover
+    title: |
+      <em>이것도</em>
+      자동화되나요?
+    visual:
+      kind: "video"
+      src: "/assets/images/cards/what-we-keep/scene-train.mp4"
+      poster: "/assets/images/cards/what-we-keep/scene-train.webp"
+      alt: "달리는 전철 창가에서 폰을 든 손"
+      pos: "60% 100%"
+
+  - title: |
+      개발도, 주보도,
+      <em>블로그도</em>
+    body: |
+      한동안 내 질문은 “이것도 자동화되나요?”뿐이었다. 일단 맡겨 봤다.
+    point: "편해졌고, 해 볼 수 있는 일도 늘었다."
+    visual:
+      kind: "photo"
+      src: "/assets/images/cards/what-we-keep/scene-commute.webp"
+      alt: "비 오는 도시가 보이는 창가에서 폰을 든 손"
+      pos: "50% 78%"
+
+  - title: |
+      그런데, 무엇을 할지는
+      <em>누가 정하지?</em>
+    body: |
+      일을 맡긴 뒤에도 내가 정해야 할 것은 남아 있었다.
+    visual:
+      kind: "photo"
+      src: "/assets/images/cards/what-we-keep/scene-choice.webp"
+      alt: "책상 위 빈 종이 여러 장 중 하나를 집는 손"
+      pos: "50% 35%"
+
+  - title: |
+      잘하는 일은,
+      <em>계속 맡길</em> 생각이다
+    body: |
+      대신 내가 직접 해야 할 일을 더 보고 싶어졌다.
+
+  - title: |
+      이건 내가
+      <em>잘하고 싶어졌다</em>
+    body: |
+      내 판단이 필요한 순간, 내가 직접 배워야 하는 시간.
+    visual:
+      kind: "video"
+      src: "/assets/images/cards/what-we-keep/scene-writing.mp4"
+      poster: "/assets/images/cards/what-we-keep/scene-writing.webp"
+      alt: "펼친 공책에 펜으로 직접 쓰는 손"
+      pos: "50% 55%"
+
+  - type: end
+    title: |
+      다 맡길 수 있어도,
+      <em>이건 내가 한다</em>
+    body: |
+      당신은 어떤 일을 직접 하기로 했나요?
+    link: {label: "생각의 서가 보기", href: "/keep/"}
+    visual:
+      kind: "photo"
+      src: "/assets/images/cards/what-we-keep/scene-notebook.webp"
+      alt: ""

@@ -1,0 +1,112 @@
+# 카드뉴스 원고. 여기서 글자만 고치면 사이트 카드, 인스타 PNG, 공유 이미지가 같이 바뀐다.
+# 색·크기·배치는 assets/cardnews/deck.css 한 곳에 있다. <em>강조</em>는 카드마다 한 군데만 쓴다.
+title: "결혼 준비, AI랑 다 했다ㅋㅋ"
+category: "AX 실전 노트 | 결혼 준비"
+track: "field"
+post: "/posts/wedding-ai-story/"
+cards:
+  - type: cover
+    title: |
+      결혼 준비,
+      AI랑 <em>다 했다</em>ㅋㅋ
+    visual:
+      kind: "photo"
+      src: "/assets/images/cards/wedding-ai-story/scene-song-1.webp"
+      alt: "본식에서 튼 축가 영상 장면. 손글씨로 ‘언젠가 그대에게 준 눈부신 꽃다발’과 꽃다발 그림"
+      pos: "50% 14%"
+      whole: true
+
+  - title: |
+      내 AI 플래너부터
+      <em>모바일 청첩장</em>까지
+    body: |
+      준비 시트를 주고 다음 할 일을 정리했다. 청첩장은 원하는 화면을 보여주며 고쳤다.
+    point: "참석 응답은 Google Sheets에 차곡차곡 쌓였다."
+    visual:
+      kind: "shot"
+      src: "/assets/images/cards/wedding-ai-story/scene-invitation.webp"
+      alt: "직접 만든 모바일 청첩장에서 참석 여부와 신랑측, 신부측을 고르는 화면"
+      pos: "50% 20%"
+
+  - title: |
+      청모 누구랑 할지,
+      카톡 넣고 <em>추천받았다</em>
+    body: |
+      후보를 받아보고 최종 명단은 내가 골랐다.
+    point: "모임 관리 화면을 만들어 약속까지 챙겼다."
+    note: "화면 속 명단은 예시로 바꿨다."
+    visual:
+      kind: "shot"
+      src: "/assets/images/cards/wedding-ai-story/scene-gatherings.webp"
+      alt: "청첩장 모임 후보를 꼭, 고민으로 나눠 정리한 화면. 지인 이름은 예시로 바꿨다"
+      pos: "0 0"
+
+  - title: |
+      내 프로포즈 소품이
+      본식 <em>축가 영상</em>에
+    body: |
+      Claude에 Higgsfield MCP를 연결해 그림을 만들고 가사와 반주에 엮었다.
+    point: "이 영상 틀고 축가를 불렀다."
+    visual:
+      kind: "photo"
+      src: "/assets/images/cards/wedding-ai-story/scene-song-2.webp"
+      alt: "축가 영상 장면. 손글씨로 ‘그 수많은 사람들 중에 오직 그대만을 사랑해’와 목걸이 상자 그림"
+      whole: true
+
+  - title: |
+      식 전엔 체크리스트,
+      끝나면 <em>축의금 정리</em>
+    body: |
+      축의금 장부는 Drive에 올리고 Claude에게 맡겼다.
+    point: "부모님 몫과 내 몫을 빠르고 정확하게 나눴다."
+    visual:
+      kind: "rows"
+      state: "free"
+      label: "가방에 챙길 것"
+      status: "실제 목록"
+      rows:
+        - {t: "축의 가방 2개 · 도장", s: "챙김"}
+        - {t: "포토테이블 액자", s: "챙김"}
+        - {t: "원고 출력본", s: "챙김"}
+        - {t: "닭 인형 2개", s: "챙김"}
+
+  - title: |
+      여행 준비도 현지도
+      AI랑 <em>같이 다녔다</em>
+    body: |
+      일정과 예약 메일을 한 페이지에 모았다.
+    point: "현지에선 Gemini로 번역, 동선, 맛집을 물었다."
+    note: "도시와 예약번호, 날짜는 가렸다."
+    visual:
+      kind: "shot"
+      src: "/assets/images/cards/wedding-ai-story/scene-travel.webp"
+      alt: "신혼여행 항공편 예약을 정리한 화면. 항공사와 편명, 도시는 가렸다"
+      pos: "0 0"
+
+  - title: |
+      그래서 결혼이랑 여행,
+      <em>얼마나 썼을까?</em>
+    body: |
+      통장 내역과 예약 영수증을 같이 놓고 정리했다. 계좌이동은 뺐다.
+    point: "모르는 거래는 ‘확인필요’로 남겼다."
+    visual:
+      kind: "rows"
+      label: "통장 내역 + 예약 영수증"
+      rows:
+        - {t: "결혼 비용", s: "정리됨", as: "chip-fill"}
+        - {t: "여행 비용", s: "정리됨", as: "chip-fill"}
+        - {t: "모르는 거래", s: "확인필요", as: "chip-dash"}
+
+  - type: end
+    title: |
+      결혼 준비에 AI,
+      <em>뭐부터 맡겨볼까?</em>
+    body: |
+      지금 가장 신경 쓰이는 일 하나부터.
+    link: {label: "다른 실전 노트 보기", href: "/posts/?cat=ax"}
+    visual:
+      kind: "photo"
+      src: "/assets/images/cards/wedding-ai-story/scene-song-1.webp"
+      alt: ""
+      pos: "50% 14%"
+      whole: true

@@ -1,0 +1,40 @@
+{% assign deck = site.data.decks[page.deck] %}{% assign total = deck.cards | size %}<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>{{ deck.title | escape }} · 카드뉴스</title>
+<link rel="canonical" href="{{ deck.post | absolute_url }}">
+<link rel="stylesheet" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&display=swap">
+<link rel="stylesheet" href="{{ '/assets/cardnews/deck.css' | relative_url }}">
+<script defer src="{{ '/assets/js/ax-daily-views.js' | relative_url }}"></script>
+<script defer src="{{ '/assets/cardnews/deck.js' | relative_url }}"></script>
+</head>
+<body>
+<main class="deck-wrap track-{{ deck.track }}" aria-label="{{ deck.title | escape }} 카드뉴스 {{ total }}장">
+  <div class="deck" id="deck" tabindex="0" aria-label="좌우로 넘기거나 화살표 키로 이동">
+  {% for card in deck.cards %}{% assign v = card.visual %}{% assign type = card.type | default: 'body' %}{% assign title = card.title | strip | newline_to_br %}
+    <section class="card card--{{ type }}{% if v %} has-{{ v.kind }}{% else %} no-visual{% endif %}" role="group" aria-label="{{ forloop.index }} / {{ total }}">
+      {% if v %}{% include deck-visual.html v=v first=forloop.first %}{% endif %}
+      <p class="brand" aria-hidden="true">@henry.with.ai</p>
+      <div class="copy">
+        {% if type == 'cover' %}<p class="pill">{{ deck.category | escape }}</p>{% elsif type == 'body' %}<span class="num" aria-hidden="true">{{ forloop.index0 }}</span>{% endif %}
+        {% if type == 'cover' %}<h1>{{ title }}</h1>{% else %}<h2>{{ title }}</h2>{% endif %}
+        {% if card.list %}<ol class="list">{% for item in card.list %}<li>{% if item.href %}<a href="{{ item.href | relative_url }}" target="_top">{{ item.t }}</a>{% else %}<b>{{ item.t }}</b>{% endif %}{% if item.s %}<span>{{ item.s }}</span>{% endif %}</li>{% endfor %}</ol>{% endif %}
+        {% if card.body or card.point %}<div class="text">{% if card.body %}<p>{{ card.body | strip | newline_to_br }}</p>{% endif %}{% if card.point %}<p class="point">{{ card.point }}</p>{% endif %}</div>{% endif %}
+        {% if card.note %}<p class="note">{{ card.note }}</p>{% endif %}
+        {% if card.link %}<a class="cta" href="{{ card.link.href | relative_url }}" target="_top">{{ card.link.label }}</a><p class="url" aria-hidden="true">datatous.github.io{{ card.link.href | split: '#' | first | default: deck.post }}</p>{% endif %}
+      </div>
+    </section>
+  {% endfor %}
+  </div>
+  <div class="bar">
+    <p id="counter" role="status">1 / {{ total }}</p>
+    <div class="track" aria-hidden="true"><i id="progress"></i></div>
+    <button id="prev" type="button" aria-label="이전 카드" disabled>‹</button><button id="next" type="button" aria-label="다음 카드">›</button>
+  </div>
+</main>
+</body>
+</html>
