@@ -11,6 +11,7 @@ tags:
   - Codex
   - 하네스엔지니어링
   - 자동화
+work_tools: [Orca, Claude Code, Codex, Antigravity]
 header:
   teaser: /assets/images/header-banner.png
   overlay_image: /assets/images/header-banner.png
@@ -18,12 +19,12 @@ header:
 excerpt: "일 하나마다 새 AI 창을 띄웠더니 비용과 열린 탭만 늘어났다. 혼자 끝낼 일은 지금 창에서 바로 처리하고 진짜 분업이 필요할 때만 도구의 오케스트레이션에 맡기기로 바꾼 기록."
 ---
 
-<div class="mc-cover" markdown="0"><span class="mc-cover-kicker">Case Study · Henry's Agentic System</span><div class="mc-cover-title">회의실은 꼭 필요할 때만 잡기로 했다</div><div class="mc-cover-subtitle">매번 새 AI 창을 띄우다가 꼬여 버린 작업 흐름을 역할 분리로 풀어낸 기록</div></div>
-
 > **3줄 요약**
 > - AI 여러 개를 쓰면서 일마다 새 창을 띄워 시켰더니 간단한 수정에도 시작 비용이 두 배로 들고 화면에 끝난 탭만 쌓였다.
 > - <mark>혼자 끝낼 일은 지금 창에서 바로 처리하고 여러 AI를 동시에 돌리거나 서로 검수시킬 때만 도구가 알아서 임시 창을 띄웠다 닫게 바꿨다.</mark>
 > - 프로젝트별로 나눈 폴더 방은 일 분배용이 아니라 내가 며칠씩 오가며 대화할 자리 구분용으로만 남겼다.
+
+{% include hub-feature-art.html %}
 
 > "어, 이거 그냥 도구가 알아서 해 주는 건데 내가 규칙으로 또 막고 있었네?"
 
@@ -56,6 +57,15 @@ flowchart TD
 진짜 분업이 필요할 때만 말로 지시한다. "이건 두 갈래로 동시에 정리해서 결과만 모아 줘"라거나 "Codex한테 리뷰 맡기고 결과 가져와"처럼 여러 AI를 동시에 돌리거나 다른 AI의 눈이 필요할 때다. 그러면 도구의 내장 기능이 알아서 임시 창을 띄워 일을 시키고 메인 창에 요약만 보고한 뒤 그 임시 창은 스스로 닫는다. 덕분에 화면이 지저분해지지 않는다.
 
 논문이나 포트폴리오처럼 며칠씩 이어 가는 큰 프로젝트는 왼쪽 목록의 전용 방에 모아 둔다. 이 방은 저장소를 통째로 복사하는 무거운 방식이 아니라 폴더 위치만 가볍게 나눈 자리라 방에 들어가는 순간 그 프로젝트 규칙이 바로 잡힌다. 메인 창에서 "논문 방에 새 창 열어서 넘어가자"고 하면 바로 그 방으로 화면을 옮겨 줄 수도 있고 어제 하던 대화를 이어 갈 땐 왼쪽 목록에서 그 방을 직접 누르는 편이 가장 빠르다.
+
+<section class="copy-rules" markdown="0">
+  <h2 id="work-rules-title">지금 쓰는 규칙 세 줄</h2>
+  <pre id="work-rules">짧은 수정이나 자료 찾기는 지금 창에서 끝낸다.
+동시에 여러 일을 하거나 다른 AI에게 검수받을 때만 임시 창을 연다.
+며칠씩 이어갈 프로젝트는 전용 방에서 계속한다.</pre>
+  <div class="rule-actions"><button type="button" data-copy="work-rules" hidden>규칙 세 줄 복사</button><span role="status" data-copy-status></span></div>
+</section>
+
 
 | 기준 | 바꾸기 전 (이중 규칙) | 바꾼 후 (역할 분리) |
 |---|---|---|
