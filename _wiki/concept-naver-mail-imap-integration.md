@@ -1,5 +1,5 @@
 ---
-title: "네이버 메일 IMAP 연동 — 인증 강제와 인코딩 함정"
+title: "네이버 메일 IMAP 연동: 인증 강제와 인코딩 함정"
 wiki_type: concept
 tags: [imap, email-automation, python, authentication, encoding, gotcha]
 last_modified_at: 2026-09-23

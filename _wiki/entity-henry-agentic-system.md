@@ -118,7 +118,7 @@ Claude Code 자동 메모리(`~/.claude/projects/<프로젝트>/memory/`)와 리
 - → [Claude Code Architecture](/wiki/concept-claude-code-architecture/) : 기반 아키텍처
 - → [메일 첨부파일 자동화의 MCP 제약과 우회 경로](/wiki/concept-mail-attachment-automation-constraint/) : 개인 데이터 파이프라인을 붙일 때의 제약
 - → [로컬 음성 에이전트 파이프라인 구성 패턴 (Windows)](/wiki/concept-local-voice-agent-pipeline/) : 음성 입출력 확장의 상세(2026-11-21 이후 비활성화)
-- → [네이버 메일 IMAP 연동 — 인증 강제와 인코딩 함정](/wiki/concept-naver-mail-imap-integration/) : 읽기 전용 메일 조회 도구와 구현 함정
+- → [네이버 메일 IMAP 연동: 인증 강제와 인코딩 함정](/wiki/concept-naver-mail-imap-integration/) : 읽기 전용 메일 조회 도구와 구현 함정
 
 ## Open Questions
 - 세션 고정 로딩이 21,181자로 예산(20,000자)을 +1,181자 넘긴 상태라 `CLAUDE.md`와 `.claude/rules/feedback.md`의 경량화 여지가 남아 있다.
