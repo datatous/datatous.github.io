@@ -211,6 +211,15 @@ class Handler(BaseHTTPRequestHandler):
         except ValueError:
             return False
 
+    def _drain_body(self):
+        # Closing with unread bytes makes Windows drop the connection before the reply arrives.
+        try:
+            length = int(self.headers.get("Content-Length", "0"))
+        except ValueError:
+            return
+        if 0 < length <= MAX_BODY_BYTES:
+            self.rfile.read(length)
+
     def _forbidden(self):
         self._json(403, {"ok": False, "error": "로컬 미리보기에서만 사용할 수 있어요."})
 
@@ -283,9 +292,11 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_POST(self):
         if not self._local_host_request() or not is_local_origin(self.headers.get("Origin", "")):
+            self._drain_body()
             self._forbidden()
             return
         if self.path.rstrip("/") != "/save":
+            self._drain_body()
             self.send_response(404)
             self.end_headers()
             return
