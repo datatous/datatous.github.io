@@ -20,7 +20,7 @@ classes: wide
 .view-toggle__btn{font-weight:700;color:#fff!important;background:#3f6d91;border-radius:99px;
   padding:7px 16px;font-size:.86rem;text-decoration:none!important;transition:background .15s;}
 .view-toggle__btn:hover{background:#345a78;}
-.rpg{--ink:#141e2b;--blue:#3f6d91;--sky:#9bb8d0;--soft:#eef3f6;--line:#e5e7eb;--muted:#64748b;
+.rpg{--ink:#141e2b;--blue:#3f6d91;--sky:#9bb8d0;--soft:#eef3f6;--line:#e5e7eb;--muted:#4f5e70;
   font-family:'Pretendard',sans-serif;}
 .rpg *{box-sizing:border-box;}
 .rpg .pixel-note{text-align:center;color:var(--muted);font-size:.85rem;margin:.2em 0 1.6em;}
@@ -77,8 +77,8 @@ classes: wide
 .stat .bar{height:12px;background:#eef2f7;border-radius:99px;overflow:hidden;}
 .stat .bar i{display:block;height:100%;width:0;border-radius:99px;
   background:linear-gradient(90deg,#3f6d91,#9bb8d0);transition:width 1.1s cubic-bezier(.22,1,.36,1);}
-.stat .src{font-size:.74rem;color:var(--muted);margin-top:4px;}
-.stat.up .lv::after{content:" ▲";color:#10b981;font-size:.8em;}
+.stat .src{font-size:.8125rem;color:var(--muted);margin-top:4px;}
+.stat.up .lv::after{content:" ▲";color:#3f7f6a;font-size:.8em;}
 
 /* class tree */
 .tree{display:flex;gap:0;flex-wrap:wrap;align-items:stretch;}
@@ -102,8 +102,8 @@ classes: wide
 .eq .nm{font-weight:700;font-size:.92rem;color:var(--ink);}
 .eq .gr{font-size:.72rem;font-weight:800;letter-spacing:.06em;}
 .eq .ds{font-size:.78rem;color:var(--muted);}
-.eq.legend{border-color:#f59e0b;}.eq.legend .ic{background:#fef3c7;}.eq.legend .gr{color:#d97706;}
-.eq.epic{border-color:#a855f7;}.eq.epic .ic{background:#f3e8ff;}.eq.epic .gr{color:#9333ea;}
+.eq.legend{border-color:#c2a878;}.eq.legend .ic{background:#f1eadc;}.eq.legend .gr{color:#7a5c22;}
+.eq.epic{border-color:#8f93b8;}.eq.epic .ic{background:#e6e8f1;}.eq.epic .gr{color:#565b8c;}
 .eq.rare{border-color:var(--sky);}.eq.rare .ic{background:var(--soft);}.eq.rare .gr{color:var(--blue);}
 
 /* trophies */
@@ -113,7 +113,7 @@ classes: wide
 .tp:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(15,23,42,.1);}
 .tp .em{font-size:1.7rem;}
 .tp .tt{font-weight:800;font-size:.86rem;color:var(--ink);margin:.35em 0 .15em;line-height:1.4;}
-.tp .ds{font-size:.74rem;color:var(--muted);line-height:1.45;}
+.tp .ds{font-size:.8125rem;color:var(--muted);line-height:1.45;}
 
 /* quests */
 .quest{display:flex;flex-direction:column;gap:10px;}
@@ -121,7 +121,7 @@ classes: wide
   border-radius:14px;padding:13px 16px;}
 .q .tag{flex:none;font-size:.7rem;font-weight:800;letter-spacing:.05em;padding:4px 10px;
   border-radius:999px;margin-top:2px;}
-.q.main .tag{background:#fef3c7;color:#b45309;}
+.q.main .tag{background:#f1eadc;color:#7a5c22;}
 .q.weekly .tag{background:var(--soft);color:var(--blue);}
 .q.side .tag{background:#f1f5f9;color:#475569;}
 .q .qt{font-weight:700;font-size:.93rem;color:var(--ink);}
@@ -161,31 +161,31 @@ classes: wide
 <!-- ============ CLASS TREE ============ -->
 <h3 class="sec">🧭 전직 트리</h3>
 <div class="tree">
-  <div class="node"><div class="yr">~2020</div><div class="jb">경영학도</div><div class="ds">충남대학교 경영학·컴퓨터공학 복수전공</div></div>
-  <div class="node"><div class="yr">2022–2025</div><div class="jb">공공 Data Keeper</div><div class="ds">KCA 3년: 데이터 품질·개방·정책연구, RPA·클라우드 전환</div></div>
+  <div class="node"><div class="yr">~2020</div><div class="jb">경영학도</div><div class="ds">충남대학교 경영학&#8288;·컴퓨터공학 복수전공</div></div>
+  <div class="node"><div class="yr">2022–2025</div><div class="jb">공공 Data Keeper</div><div class="ds">KCA 3년: 데이터 품질&#8288;·개방&#8288;·정책연구, RPA&#8288;·클라우드 전환</div></div>
   <div class="node"><div class="yr">2025</div><div class="jb">AX Educator</div><div class="ds">KMA: KT AX 디그리 2.0 운영, 수강생 13,019명</div></div>
-  <div class="node"><div class="yr">2026~</div><div class="jb">AX Consultant ★</div><div class="ds">무늬랩스: 대기업 Copilot·AX 도입 컨설팅. 활용 미션 설계, 현업 밀착 가이드, 성과 분석·보고를 맡는다. 석사 수련도 병행한다.</div></div>
+  <div class="node"><div class="yr">2026~</div><div class="jb">AX Consultant ★</div><div class="ds">무늬랩스: 대기업 Copilot&#8288;·AX 도입 컨설팅. 활용 미션 설계, 현업 밀착 가이드, 성과 분석&#8288;·보고를 맡는다. 석사 수련도 병행한다.</div></div>
 </div>
 
 <!-- ============ EQUIPMENT ============ -->
 <h3 class="sec">🎒 장비</h3>
 <div class="equip">
-  <div class="eq legend"><div class="ic">🦾</div><div><div class="gr">LEGENDARY</div><div class="nm">Claude Code 하네스</div><div class="ds">블로그 발행·카드뉴스·위키 작업을 맡기는 개인 시스템. v12 경량화 기록은 아래 케이스 스터디로</div></div></div>
-  <div class="eq epic"><div class="ic">🐍</div><div><div class="gr">EPIC</div><div class="nm">Python</div><div class="ds">예측모델(scikit-learn 앙상블)·K-Means 클러스터링·ARIMA 시계열 분석</div></div></div>
-  <div class="eq epic"><div class="ic">⚡</div><div><div class="gr">EPIC</div><div class="nm">Power Platform</div><div class="ds">Power Automate 피드백 993건 자동화, Copilot Studio·Power Apps, SharePoint 사이트 2개 구축</div></div></div>
-  <div class="eq rare"><div class="ic">📊</div><div><div class="gr">RARE</div><div class="nm">Power BI · Tableau</div><div class="ds">VOC 품질 KPI·AX 절감시간 실시간 대시보드 구축, Tableau 부트캠프 수료</div></div></div>
-  <div class="eq rare"><div class="ic">🗄️</div><div><div class="gr">RARE</div><div class="nm">SQL · DBeaver</div><div class="ds">SQLD 보유: 개방 데이터 81건 품질진단·정비에 실전 사용</div></div></div>
-  <div class="eq rare"><div class="ic">🎨</div><div><div class="gr">RARE</div><div class="nm">Figma · Vrew · GA4</div><div class="ds">AI 쇼츠 가이드 7편 제작, GA4 자격증(2026). 콘텐츠·분석 보조 장비</div></div></div>
+  <div class="eq legend"><div class="ic">🦾</div><div><div class="gr">LEGENDARY</div><div class="nm">Claude Code 하네스</div><div class="ds">블로그 발행&#8288;·카드뉴스&#8288;·위키 작업을 맡기는 개인 시스템. v12 경량화 기록은 아래 케이스 스터디로</div></div></div>
+  <div class="eq epic"><div class="ic">🐍</div><div><div class="gr">EPIC</div><div class="nm">Python</div><div class="ds">예측모델(scikit-learn 앙상블)&#8288;·K-Means 클러스터링&#8288;·ARIMA 시계열 분석</div></div></div>
+  <div class="eq epic"><div class="ic">⚡</div><div><div class="gr">EPIC</div><div class="nm">Power Platform</div><div class="ds">Power Automate 피드백 993건 자동화, Copilot Studio&#8288;·Power Apps, SharePoint 사이트 2개 구축</div></div></div>
+  <div class="eq rare"><div class="ic">📊</div><div><div class="gr">RARE</div><div class="nm">Power BI · Tableau</div><div class="ds">VOC 품질 KPI&#8288;·AX 절감시간 실시간 대시보드 구축, Tableau 부트캠프 수료</div></div></div>
+  <div class="eq rare"><div class="ic">🗄️</div><div><div class="gr">RARE</div><div class="nm">SQL · DBeaver</div><div class="ds">SQLD 보유: 개방 데이터 81건 품질진단&#8288;·정비에 실전 사용</div></div></div>
+  <div class="eq rare"><div class="ic">🎨</div><div><div class="gr">RARE</div><div class="nm">Figma · Vrew · GA4</div><div class="ds">AI 쇼츠 가이드 7편 제작, GA4 자격증(2026). 콘텐츠&#8288;·분석 보조 장비</div></div></div>
 </div>
 
 <!-- ============ TROPHIES ============ -->
 <h3 class="sec">🏆 업적</h3>
 <div class="trophy">
-  <div class="tp"><div class="em">🏆</div><div class="tt">과기정통부 장관 표창 (2024.12)</div><div class="ds">공공데이터 활성화 유공: 데이터 품질·개방·연계 강화 성과로 수여</div></div>
-  <div class="tp"><div class="em">🥇</div><div class="tt">평가 2년 연속 '우수' 등급</div><div class="ds">공공데이터 제공운영·데이터기반행정 실태점검, 기관 최초, 품질관리 점수 만점</div></div>
+  <div class="tp"><div class="em">🏆</div><div class="tt">과기정통부 장관 표창 (2024.12)</div><div class="ds">공공데이터 활성화 유공: 데이터 품질&#8288;·개방&#8288;·연계 강화 성과로 수여</div></div>
+  <div class="tp"><div class="em">🥇</div><div class="tt">평가 2년 연속 '우수' 등급</div><div class="ds">공공데이터 제공운영&#8288;·데이터기반행정 실태점검, 기관 최초, 품질관리 점수 만점</div></div>
   <div class="tp"><div class="em">💯</div><div class="tt">성과관리 수준진단 100점</div><div class="ds">전자정부 성과관리, 기관 최초 (2024): 9개 시스템 총괄, 3년 연속 90점 이상</div></div>
-  <div class="tp"><div class="em">📘</div><div class="tt">가이드북 다운로드 3만+</div><div class="ds">ChatGPT 업무활용 가이드북 2.0 집필·개정 총괄, 교육영상 9건 별도 제작</div></div>
-  <div class="tp"><div class="em">⏱️</div><div class="tt">연 9,392시간 절감</div><div class="ds">RPA 9건 구축·고도화 + 26억 규모 차세대 시스템 클라우드 전환, 절감 인력 4명 신규사업 전환</div></div>
+  <div class="tp"><div class="em">📘</div><div class="tt">가이드북 다운로드 3만+</div><div class="ds">ChatGPT 업무활용 가이드북 2.0 집필&#8288;·개정 총괄, 교육영상 9건 별도 제작</div></div>
+  <div class="tp"><div class="em">⏱️</div><div class="tt">연 9,392시간 절감</div><div class="ds">RPA 9건 구축&#8288;·고도화 + 26억 규모 차세대 시스템 클라우드 전환, 절감 인력 4명 신규사업 전환</div></div>
   <div class="tp"><div class="em">🎓</div><div class="tt">수강생 13,019명 교육 운영</div><div class="ds">KT AX 디그리 2.0: 수료 6,124명, 전문가 심층 피드백 993건 지원</div></div>
   <div class="tp"><div class="em">🦥</div><div class="tt">AX 실전 노트 · 자동화 연대기</div><div class="ds">직접 만들고 써 본 자동화 과정을 남겼다. 지난 기록은 지금의 질문으로 다시 읽는다.</div></div>
 </div>
@@ -193,7 +193,7 @@ classes: wide
 <!-- ============ QUESTS ============ -->
 <h3 class="sec">📜 퀘스트 로그</h3>
 <div class="quest">
-  <div class="q main"><span class="tag">MAIN</span><div><div class="qt">AI에게 넘기지 않을 것들</div><div class="qd">트렌드·논문·책과 <a href="/posts/?cat=ax">AX 실전 노트</a> 기록으로 내가 끝까지 해야 할 일을 살펴본다. <a href="/posts/what-we-keep/">첫 글</a>과 <a href="/keep/">연구 노트부터 보기</a></div></div></div>
+  <div class="q main"><span class="tag">MAIN</span><div><div class="qt">AI에게 넘기지 않을 것들</div><div class="qd">트렌드&#8288;·논문&#8288;·책과 <a href="/posts/?cat=ax">AX 실전 노트</a> 기록으로 내가 끝까지 해야 할 일을 살펴본다. <a href="/posts/what-we-keep/">첫 글</a>과 <a href="/keep/">연구 노트부터 보기</a></div></div></div>
   <div class="q side"><span class="tag">STUDY</span><div><div class="qt">빅데이터 석사 연구</div><div class="qd">성균관대 정보통신대학원 빅데이터학과(2025.03~). 2027년 8월 졸업을 목표로 일과 연구를 병행 중</div></div></div>
   <div class="q side"><span class="tag">CLEAR</span><div><div class="qt">하네스 다이어트 v12 · 2026.09 기록</div><div class="qd">반년간 불어난 AI 하네스를 실측으로 진단: 워커 14→9, 고정 로딩 −31%, 정합성 이상 17→0 → <a href="/posts/harness-v12-slimming/">케이스 스터디</a></div></div></div>
   <div class="q side"><span class="tag">SIDE</span><div><div class="qt">LLM Wiki · 세컨브레인</div><div class="qd">공부하고 만든 개념을 출처와 함께 정리한다. <a href="/wiki/">Wiki 보기</a></div></div></div>
