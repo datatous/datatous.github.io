@@ -18,7 +18,7 @@ header:
 excerpt: "자동화로 편해진 생활을 돌아보다가, 내가 직접 해야 할 일을 다시 묻게 됐다. 맡길 것은 맡기면서도 목적과 판단, 배움과 관계를 내 몫으로 남기려는 기록."
 ---
 
-<div class="mc-cover" markdown="0"><span class="mc-cover-kicker">AX PROJECT HUB · 넘기지 않을 것들</span><div class="mc-cover-title">다 맡길 수 있어도, 이건 내가 한다</div><div class="mc-cover-subtitle">AI에게 넘기지 말아야 할 것, 내가 끝까지 직접 해야 할 것을 찾아 쌓는 기록</div></div>
+<div class="mc-cover" markdown="0"><span class="mc-cover-kicker">AX PROJECT HUB · 넘기지 않을 것들</span><div class="mc-cover-title">다 맡길 수 있어도, 이건 내가 한다</div><div class="mc-cover-subtitle">AI에게 넘기지 말아야 할 것, 내가 끝까지 직접 해야 할 것을 찾아봅니다</div></div>
 
 > **3줄 요약**
 > - 출퇴근 개발부터 교회 주보 게시까지, 자동화 덕분에 할 수 있는 일이 늘고 신경 쓸 일은 줄었다.
