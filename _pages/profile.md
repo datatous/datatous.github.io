@@ -18,12 +18,12 @@ excerpt: "AX 컨설턴트 Henry입니다.<br>AI와 데이터로 일하는 방식
 </div>
 <style>
 .view-toggle{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
-  background:#eff6ff;border:1px solid #dbeafe;border-radius:12px;padding:10px 16px;margin:0 0 14px;
+  background:#eef3f6;border:1px solid #dbe6ee;border-radius:12px;padding:10px 16px;margin:0 0 14px;
   font-family:'Pretendard',sans-serif;}
-.view-toggle__label{font-weight:800;color:#1d4ed8;font-size:.95rem;}
-.view-toggle__btn{font-weight:700;color:#fff!important;background:#2563eb;border-radius:99px;
+.view-toggle__label{font-weight:800;color:#345a78;font-size:.95rem;}
+.view-toggle__btn{font-weight:700;color:#fff!important;background:#3f6d91;border-radius:99px;
   padding:7px 16px;font-size:.86rem;text-decoration:none!important;transition:background .15s;}
-.view-toggle__btn:hover{background:#1d4ed8;}
+.view-toggle__btn:hover{background:#345a78;}
 /* 2026-11-27 구조 개편: 핵심 성과 먼저, 세부는 아래로 */
 .page__hero--overlay{padding:1.7em 0;}
 @media (min-width:48em){.page__hero--overlay{padding:2em 0;}}

@@ -24,10 +24,10 @@ excerpt: "AX 컨설턴트인데 정작 내 반복 업무는 손으로 하고 있
 > - <mark>출퇴근 3시간을 개발 시간</mark>으로 바꾸는 것부터 시작했다.
 > - **2주에 하나씩**, 직접 써보고 이해한 자동화만 기록한다.
 
-## 📱 카드뉴스 (좌우로 넘겨보세요)
+## 📱 카드뉴스로 먼저 보기
 
-<iframe src="/assets/cardnews/ep00/" title="자동화 연대기 EP.00 움직이는 카드뉴스" loading="lazy" scrolling="no" style="width:100%;max-width:460px;aspect-ratio:4/5;border:0;border-radius:16px;display:block;margin:1.2em auto .3em;background:#0d0d0d;box-shadow:0 10px 34px rgba(0,0,0,.28);"></iframe>
-<p style="text-align:center;font-size:.85em;color:#999;margin:0 0 1.8em;">← 좌우로 스와이프 · 각 장면이 움직입니다</p>
+<iframe class="cardnews-frame" src="/assets/cardnews/ep00/" title="자동화 연대기 EP.00 카드뉴스" loading="lazy" scrolling="no"></iframe>
+<p class="cardnews-hint">좌우로 넘기거나 화살표를 누르세요</p>
 
 아래는 같은 이야기를 글로 풀어쓴 버전이다.
 
@@ -49,7 +49,7 @@ excerpt: "AX 컨설턴트인데 정작 내 반복 업무는 손으로 하고 있
 
 > '이 시간, 그냥 보내기엔 너무 아깝다.'
 
-그래서 지하철에서도 개발할 수 있는 환경을 먼저 세팅했다. Happy 앱에 Claude Code랑 Git 레포를 연결해서 폰으로도 코드 짜고 커밋할 수 있게 만든 거다. 이게 이 모든 것의 출발이었다. (지금은 Claude의 /remote control 커멘드로 바꿔서 쓰고 있다. 이 내용은 추후 정리해서 올려보겠다.)
+그래서 지하철에서도 개발할 수 있는 환경을 먼저 세팅했다. Happy 앱에 Claude Code랑 Git 레포를 연결해서 폰으로도 코드 짜고 커밋할 수 있게 만든 거다. 이게 이 모든 것의 출발이었다. (지금은 Claude의 Remote Control로 바꿔서 쓰고 있다. 이 이야기는 [출퇴근 3시간을 개발 시간으로](/posts/commute-dev-setup/)에 적었다.)
 
 ---
 
@@ -65,7 +65,9 @@ excerpt: "AX 컨설턴트인데 정작 내 반복 업무는 손으로 하고 있
 
 2주에 하나씩, 총 8편을 생각하고 있다. (아래 내용은 변경될 수 있다)
 
-<div class="mc-card-grid" markdown="0"><div class="mc-card mc-card--blue"><div class="mc-card-title">1편</div>출퇴근 3시간을 개발 시간으로 · Happy + Claude Code + Git 세팅</div><div class="mc-card"><div class="mc-card-title">2편</div>AI가 매주 교회 주보를 올려준다 · 제미나이 Gems + 클로드 에이전틱 자동화</div><div class="mc-card"><div class="mc-card-title">3편</div>내 블로그를 AI가 대신 써준다 · 깃블로그·네이버 멀티채널 자동 발행</div><div class="mc-card"><div class="mc-card-title">4편</div>결혼 준비를 함께 뛰는 AI 동행자 '웨딩메이트' · 예산·할 일·참석자 자동화</div><div class="mc-card"><div class="mc-card-title">5편</div>인스타 카드뉴스를 AI가 찍어낸다 · 카드뉴스 자동 제작</div><div class="mc-card"><div class="mc-card-title">6편</div>나의 논문 도우미 · RAG로 연구 자료 학습시키기</div><div class="mc-card"><div class="mc-card-title">7편</div>AI에게 스토리를 맡겼더니 · 시나리오 분석 자동화</div><div class="mc-card"><div class="mc-card-title">8편</div>회고 · 뭐가 달라졌나</div></div>
+<div class="mc-card-grid" markdown="0"><div class="mc-card mc-card--blue"><div class="mc-card-title">1편</div><a href="/posts/commute-dev-setup/">출퇴근 3시간을 개발 시간으로</a> · Happy + Claude Code + Git 세팅</div><div class="mc-card"><div class="mc-card-title">2편</div><a href="/posts/church-bulletin-automation/">AI가 매주 교회 주보를 올려준다</a> · 제미나이 Gems + 클로드 에이전틱 자동화</div><div class="mc-card"><div class="mc-card-title">3편</div>내 블로그를 AI가 대신 써준다 · 깃블로그·네이버 멀티채널 자동 발행</div><div class="mc-card"><div class="mc-card-title">4편</div>결혼 준비를 함께 뛰는 AI 동행자 '웨딩메이트' · 예산·할 일·참석자 자동화</div><div class="mc-card"><div class="mc-card-title">5편</div>인스타 카드뉴스를 AI가 찍어낸다 · 카드뉴스 자동 제작</div><div class="mc-card"><div class="mc-card-title">6편</div>나의 논문 도우미 · RAG로 연구 자료 학습시키기</div><div class="mc-card"><div class="mc-card-title">7편</div>AI에게 스토리를 맡겼더니 · 시나리오 분석 자동화</div><div class="mc-card"><div class="mc-card-title">8편</div>회고 · 뭐가 달라졌나</div></div>
+
+> 덧붙임 (2026년 12월): 위 목록은 5월에 세운 계획이다. 1편과 2편은 글로 나왔고, 결혼 준비 이야기는 [결혼 준비, AI랑 다 했다ㅋㅋ](/posts/wedding-ai-story/)로 썼다. 지금은 주기를 약속하지 않는다. 그 이유는 [AI에게 넘기지 않을 것들](/posts/what-we-keep/)에 적었다.
 
 이미 만들어놓은 것도 있고, 앞으로 만들 것도 있다. **공통점은 하나, 직접 써보고 이해한 것만 쓴다.**
 

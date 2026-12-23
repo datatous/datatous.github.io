@@ -14,51 +14,51 @@ classes: wide
 <div class="rpg" markdown="0">
 <style>
 .view-toggle{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
-  background:#eff6ff;border:1px solid #dbeafe;border-radius:12px;padding:10px 16px;margin:0 0 18px;
+  background:#eef3f6;border:1px solid #dbe6ee;border-radius:12px;padding:10px 16px;margin:0 0 18px;
   font-family:'Pretendard',sans-serif;}
-.view-toggle__label{font-weight:800;color:#1d4ed8;font-size:.95rem;}
-.view-toggle__btn{font-weight:700;color:#fff!important;background:#2563eb;border-radius:99px;
+.view-toggle__label{font-weight:800;color:#345a78;font-size:.95rem;}
+.view-toggle__btn{font-weight:700;color:#fff!important;background:#3f6d91;border-radius:99px;
   padding:7px 16px;font-size:.86rem;text-decoration:none!important;transition:background .15s;}
-.view-toggle__btn:hover{background:#1d4ed8;}
-.rpg{--ink:#0f172a;--blue:#2563eb;--sky:#60a5fa;--soft:#eff6ff;--line:#e5e7eb;--muted:#64748b;
+.view-toggle__btn:hover{background:#345a78;}
+.rpg{--ink:#141e2b;--blue:#3f6d91;--sky:#9bb8d0;--soft:#eef3f6;--line:#e5e7eb;--muted:#64748b;
   font-family:'Pretendard',sans-serif;}
 .rpg *{box-sizing:border-box;}
 .rpg .pixel-note{text-align:center;color:var(--muted);font-size:.85rem;margin:.2em 0 1.6em;}
 
 /* ===== hero ===== */
-.rpg-hero{background:radial-gradient(120% 160% at 20% 0%,#142446 0%,#0b1220 60%);
+.rpg-hero{background:radial-gradient(120% 160% at 20% 0%,#142446 0%,#141e2b 60%);
   border-radius:20px;padding:38px 28px 30px;color:#fff;position:relative;overflow:hidden;}
 .rpg-hero::before{content:"";position:absolute;inset:0;background-image:
-  linear-gradient(rgba(96,165,250,.08) 1px,transparent 1px),
-  linear-gradient(90deg,rgba(96,165,250,.08) 1px,transparent 1px);background-size:34px 34px;}
+  linear-gradient(rgba(155,184,208,.08) 1px,transparent 1px),
+  linear-gradient(90deg,rgba(155,184,208,.08) 1px,transparent 1px);background-size:34px 34px;}
 .rpg-hero-in{position:relative;display:flex;gap:34px;align-items:center;flex-wrap:wrap;justify-content:center;}
 .avatar-frame{position:relative;width:188px;height:236px;flex:none;border-radius:24px;
-  padding:4px;background:linear-gradient(150deg,#60a5fa,#2563eb 60%,#1d4ed8);
-  box-shadow:0 16px 36px rgba(37,99,235,.42);animation:bob 3.4s ease-in-out infinite;}
+  padding:4px;background:linear-gradient(150deg,#9bb8d0,#3f6d91 60%,#345a78);
+  box-shadow:0 16px 36px rgba(63,109,145,.42);animation:bob 3.4s ease-in-out infinite;}
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
 .avatar-frame img{width:100%;height:100%;object-fit:contain;border-radius:20px;display:block;
   background:radial-gradient(120% 120% at 50% 18%,#16264a 0%,#0c1426 70%);}
 .avatar-frame .scrim{display:none;}
 .avatar-frame .orb{position:absolute;animation:orbpulse 2.4s ease-in-out infinite;}
 .avatar-frame .orb.o1{top:-9px;right:-9px;width:20px;height:20px;border-radius:50%;
-  background:#2563eb;box-shadow:0 0 0 6px rgba(37,99,235,.22);}
+  background:#3f6d91;box-shadow:0 0 0 6px rgba(63,109,145,.22);}
 .avatar-frame .orb.o2{bottom:24px;left:-11px;width:13px;height:13px;border-radius:50%;
-  background:#60a5fa;animation-delay:.6s;}
+  background:#9bb8d0;animation-delay:.6s;}
 .avatar-frame .orb.o3{top:38%;right:-13px;width:9px;height:9px;border-radius:50%;
-  background:#93c5fd;animation-delay:1.1s;}
+  background:#b4cbdd;animation-delay:1.1s;}
 @keyframes orbpulse{0%,100%{opacity:.55;transform:scale(.9)}50%{opacity:1;transform:scale(1.1)}}
-.rpg-id .kicker{font-size:.78rem;letter-spacing:.18em;color:#93c5fd;font-weight:700;}
+.rpg-id .kicker{font-size:.78rem;letter-spacing:.18em;color:#b4cbdd;font-weight:700;}
 .rpg-id h2{margin:.15em 0 .1em;font-size:2rem;font-weight:800;letter-spacing:-.02em;color:#fff;border:none;}
 .rpg-id .cls{color:#cbd5e1;font-size:1rem;}
-.rpg-id .cls b{color:#60a5fa;}
+.rpg-id .cls b{color:#9bb8d0;}
 .rpg-badges{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;}
-.rpg-badges span{background:rgba(96,165,250,.14);border:1px solid rgba(96,165,250,.35);
-  color:#bfdbfe;font-size:.78rem;font-weight:700;padding:5px 12px;border-radius:999px;}
+.rpg-badges span{background:rgba(155,184,208,.14);border:1px solid rgba(155,184,208,.35);
+  color:#c9dae6;font-size:.78rem;font-weight:700;padding:5px 12px;border-radius:999px;}
 .rpg-lv{margin-top:14px;font-size:.85rem;color:#94a3b8;}
 .rpg-lv b{color:#fff;font-size:1.05rem;}
 .xpbar{width:240px;height:10px;background:rgba(255,255,255,.12);border-radius:99px;margin-top:6px;overflow:hidden;}
 .xpbar i{display:block;height:100%;width:64%;border-radius:99px;
-  background:linear-gradient(90deg,#2563eb,#60a5fa);animation:xpglow 2.2s ease-in-out infinite;}
+  background:linear-gradient(90deg,#3f6d91,#9bb8d0);animation:xpglow 2.2s ease-in-out infinite;}
 @keyframes xpglow{0%,100%{opacity:.85}50%{opacity:1}}
 
 /* ===== sections ===== */
@@ -76,7 +76,7 @@ classes: wide
 .stat .lv{font-weight:800;color:var(--blue);font-size:.92rem;}
 .stat .bar{height:12px;background:#eef2f7;border-radius:99px;overflow:hidden;}
 .stat .bar i{display:block;height:100%;width:0;border-radius:99px;
-  background:linear-gradient(90deg,#2563eb,#60a5fa);transition:width 1.1s cubic-bezier(.22,1,.36,1);}
+  background:linear-gradient(90deg,#3f6d91,#9bb8d0);transition:width 1.1s cubic-bezier(.22,1,.36,1);}
 .stat .src{font-size:.74rem;color:var(--muted);margin-top:4px;}
 .stat.up .lv::after{content:" ▲";color:#10b981;font-size:.8em;}
 
@@ -85,7 +85,7 @@ classes: wide
 .tree .node{flex:1;min-width:150px;background:#fff;border:1.5px solid var(--line);border-radius:14px;
   padding:14px 14px 12px;position:relative;margin-right:26px;}
 .tree .node:last-child{margin-right:0;border-color:var(--blue);
-  box-shadow:0 10px 26px rgba(37,99,235,.14);}
+  box-shadow:0 10px 26px rgba(63,109,145,.14);}
 .tree .node:not(:last-child)::after{content:"▶";position:absolute;right:-21px;top:50%;
   transform:translateY(-50%);color:#cbd5e1;font-size:.8rem;}
 .tree .yr{font-size:.72rem;color:var(--muted);font-weight:700;letter-spacing:.04em;}
@@ -137,7 +137,7 @@ classes: wide
 <!-- ============ HERO ============ -->
 <div class="rpg-hero"><div class="rpg-hero-in">
   <div class="avatar-frame" role="img" aria-label="Henry 일러스트, 카페에서 데이터를 보는 모습">
-    <img src="/assets/images/henry-portrait.png" alt="카페에서 데이터를 살펴보는 Henry 일러스트" width="892" height="1026">
+    <img src="/assets/images/henry-portrait.webp" alt="카페에서 데이터를 살펴보는 Henry 일러스트" width="640" height="736">
     <span class="scrim"></span>
     <span class="orb o1"></span><span class="orb o2"></span><span class="orb o3"></span>
   </div>
@@ -187,7 +187,7 @@ classes: wide
   <div class="tp"><div class="em">📘</div><div class="tt">가이드북 다운로드 3만+</div><div class="ds">ChatGPT 업무활용 가이드북 2.0 집필·개정 총괄, 교육영상 9건 별도 제작</div></div>
   <div class="tp"><div class="em">⏱️</div><div class="tt">연 9,392시간 절감</div><div class="ds">RPA 9건 구축·고도화 + 26억 규모 차세대 시스템 클라우드 전환, 절감 인력 4명 신규사업 전환</div></div>
   <div class="tp"><div class="em">🎓</div><div class="tt">수강생 13,019명 교육 운영</div><div class="ds">KT AX 디그리 2.0: 수료 6,124명, 전문가 심층 피드백 993건 지원</div></div>
-  <div class="tp"><div class="em">🦥</div><div class="tt">AX 실전 노트 · 자동화 연대기</div><div class="ds">직접 만든 자동화 EP.00~02를 남겼다. 지난 기록은 지금의 질문으로 다시 읽는다.</div></div>
+  <div class="tp"><div class="em">🦥</div><div class="tt">AX 실전 노트 · 자동화 연대기</div><div class="ds">직접 만들고 써 본 자동화 과정을 남겼다. 지난 기록은 지금의 질문으로 다시 읽는다.</div></div>
 </div>
 
 <!-- ============ QUESTS ============ -->

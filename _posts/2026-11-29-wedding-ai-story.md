@@ -13,6 +13,7 @@ tags:
 - Gemini
 - Higgsfield
 excerpt: 결혼 준비를 하면서 AI한테 플래너 자리 하나를 맡겼다. 일정부터 청첩장, 모임 명단, 축가 영상까지 같이 만들었다.
+work_tools: [Claude, Gemini, Higgsfield]
 header:
   teaser: /assets/images/posts/wedding-ai-story/04-song-story.png
 toc: false
@@ -24,8 +25,8 @@ toc: false
 > - 거창한 설정 이야기보다, 내가 실제로 어디에 썼고 어떤 결과물이 나왔는지 하나씩 풀어보려 한다.
 
 
-<iframe src="/assets/cardnews/wedding-ai-story/" title="결혼 준비, AI랑 다 했다ㅋㅋ 카드뉴스 8장" loading="lazy" scrolling="no" style="width:100%;max-width:460px;aspect-ratio:4/5;border:0;border-radius:16px;display:block;margin:1.2em auto .3em;background:#05070f;box-shadow:0 10px 34px rgba(0,0,0,.28);"></iframe>
-<p style="text-align:center;font-size:.85em;color:#64748b;">좌우로 넘겨보세요 · 8장의 실제 결혼 준비 기록</p>
+<iframe class="cardnews-frame" src="/assets/cardnews/wedding-ai-story/" title="결혼 준비, AI랑 다 했다ㅋㅋ 카드뉴스 8장" loading="lazy" scrolling="no"></iframe>
+<p class="cardnews-hint">좌우로 넘기거나 화살표를 누르세요</p>
 
 ## 먼저, AI랑 이런 것들을 했다
 
@@ -58,7 +59,7 @@ toc: false
 
 안 하기로 한 예단이나 예물 같은 건 빼달라고 했다. 나중에 캘린더와 맞춰 보니 날짜에 안 걸린 할 일도 있었다. ‘정리해줘’ 다음에 ‘정말 일정에 들어갔나?’도 봐야 했다.
 
-![직접 만든 결혼 관리 화면에서 일정 부분을 발췌하고 이름과 날짜를 가린 화면](/assets/images/posts/wedding-ai-story/01-planner.png)
+![직접 만든 결혼 관리 화면에서 일정 부분을 발췌하고 이름과 날짜를 가린 화면](/assets/images/posts/wedding-ai-story/01-planner.webp){: width="1600" height="1175"}
 
 *직접 만든 결혼 관리 화면. 이름·금액·실제 날짜는 빼고 일정 부분만 남겼다.*
 
@@ -70,7 +71,7 @@ toc: false
 
 여기에 **참석 여부를 누르면 Google Sheets에 응답이 쌓이는 기능**을 붙였다. 청첩장 화면과 시트 사이에는 Google Apps Script를 연결했다. 이름과 연락처, 참석 여부, 동행 인원을 보내면 시트에 한 줄씩 저장하는 방식이다. 내가 코드 한 줄씩 설명하기보다 원하는 화면을 보여주고 ‘이렇게 해줘’ 하면서 만든 쪽에 가까웠다.
 
-![모바일 청첩장의 일정 화면과 참석 응답 폼, 이름과 실제 날짜를 가린 공개용 화면](/assets/images/posts/wedding-ai-story/02-invitation.png)
+![모바일 청첩장의 일정 화면과 참석 응답 폼, 이름과 실제 날짜를 가린 공개용 화면](/assets/images/posts/wedding-ai-story/02-invitation.webp){: width="1579" height="1364"}
 
 *얼굴 사진 대신 일정 화면과 참석 응답 폼만 담았다. 날짜는 예시로 바꿨다.*
 
@@ -84,7 +85,7 @@ toc: false
 
 모임을 잡은 뒤에는 끝난 약속, 날짜가 정해진 약속, 아직 조율 중인 약속을 따로 정리했다. **대화 이력으로 후보를 추천받고 명단을 고르고 모임 관리 화면으로 이어가는 식**이었다.
 
-![실제로 만든 청첩장 모임 관리 HTML, 명단은 예시로 바꾼 화면](/assets/images/posts/wedding-ai-story/03-gatherings.png)
+![실제로 만든 청첩장 모임 관리 HTML, 명단은 예시로 바꾼 화면](/assets/images/posts/wedding-ai-story/03-gatherings.webp){: width="1600" height="1175"}
 
 *추천받은 후보를 추린 뒤 모임별로 정리한 ‘청첩장 누구줄래?’ 화면. 실제 지인 명단은 예시로 바꿨다.*
 
@@ -98,7 +99,7 @@ toc: false
 
 **이렇게 만든 영상을 실제 본식에서 틀고 내가 축가를 불렀다.** 가사 옆에 우리 이야기가 담긴 소품들이 나오는 영상이었다.
 
-![축가 가사 영상에 넣었던 꽃다발과 목걸이 상자 장면, 얼굴과 이름이 없는 화면](/assets/images/posts/wedding-ai-story/04-song-story.png)
+![축가 가사 영상에 넣었던 꽃다발과 목걸이 상자 장면, 얼굴과 이름이 없는 화면](/assets/images/posts/wedding-ai-story/04-song-story.webp){: width="1579" height="1863"}
 
 *실제 본식에서 상영한 가사 영상의 콘티 장면. 꽃다발과 목걸이 상자만 보이도록 얼굴·이름이 없는 부분을 골랐다.*
 
@@ -110,7 +111,7 @@ toc: false
 
 짐은 목록만 두지 않고 챙기는 순서대로 하나씩 넘기며 체크하는 HTML 화면도 만들었다. 챙긴 것과 빠진 것을 표시하고 어디까지 했는지는 브라우저에 저장하게 했다. 서류부터 챙기고 충전기를 꽂아둔 뒤 옷을 넣는 식으로, 준비하는 순서까지 화면에 담았다.
 
-![실제 결혼식과 신혼여행 준비 체크리스트에서 개인정보 없이 발췌한 화면](/assets/images/posts/wedding-ai-story/05-checklist.png)
+![실제 결혼식과 신혼여행 준비 체크리스트에서 개인정보 없이 발췌한 화면](/assets/images/posts/wedding-ai-story/05-checklist.webp){: width="1600" height="1175"}
 
 *실제 체크리스트에서 준비물과 리허설 질문을 발췌했다. 이름·장소·날짜·금액은 뺐다.*
 
@@ -126,7 +127,7 @@ toc: false
 
 예약번호를 볼 수 있는 내 보관용과 번호를 가린 공유용도 나눴다. 일정 데이터 하나를 고치면 코드가 두 HTML 화면을 함께 만들도록 했다. 장소를 누르면 Google Maps가 열리게 하고 이동 순서에 맞춰 챙길 것과 확인할 일도 붙였다.
 
-![일정과 예약을 함께 보는 신혼여행 준비 페이지, 이름과 도시와 예약번호를 가린 화면](/assets/images/posts/wedding-ai-story/06-travel-bookings.png)
+![일정과 예약을 함께 보는 신혼여행 준비 페이지, 이름과 도시와 예약번호를 가린 화면](/assets/images/posts/wedding-ai-story/06-travel-bookings.webp){: width="1600" height="1175"}
 
 *실제로 쓴 여행 준비 페이지. 도시·이름·예약번호·날짜는 공개용으로 바꿨다.*
 

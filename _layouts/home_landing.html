@@ -28,7 +28,7 @@ layout: hub_base
       <h2 id="feature-title" data-src="{{ featured.path }}">{{ featured.home_title | default: featured.title | escape }}</h2>
       {% assign summary = featured.subtitle | default: featured.excerpt | strip_html | normalize_whitespace %}
       {% if summary != '' %}<p data-src="{{ featured.path }}">{{ summary | truncate: 150 | escape }}</p>{% endif %}
-      <a class="feature-link" href="{{ featured.url | relative_url }}"><span data-src="_layouts/home_landing.html">글 읽기</span> <span aria-hidden="true">↗</span></a>
+      <a class="feature-link" href="{{ featured.url | relative_url }}"><span data-src="_layouts/home_landing.html">글 읽기</span></a>
     </div>
     {% if room_board %}
       {% include hub-feature-art.html %}
@@ -41,19 +41,30 @@ layout: hub_base
   {% endif %}
 </div>
 <script src="{{ '/assets/js/hub-home.js' | relative_url }}" defer></script>
+{% if site.data.entry_points %}
+<section class="wrap home-worries" aria-labelledby="worries-title">
+  <h2 id="worries-title" data-src="_layouts/home_landing.html">이런 고민이라면</h2>
+  <ul>
+    {% for point in site.data.entry_points %}
+      {% assign target = site.posts | where: 'slug', point.slug | first %}
+      {% if target %}<li><a href="{{ target.url | relative_url }}"><strong data-src="_data/entry_points.yml">{{ point.worry | escape }}</strong><span data-src="{{ target.path }}">{{ target.title | escape }}</span></a></li>{% endif %}
+    {% endfor %}
+  </ul>
+</section>
+{% endif %}
 <div class="wrap home-index">
   <section aria-labelledby="latest-title">
-    <div class="section-line"><h2 id="latest-title" data-src="_layouts/home_landing.html">최근에 쓴 글</h2><a href="{{ '/posts/' | relative_url }}"><span data-src="_layouts/home_landing.html">전체 글</span> <span aria-hidden="true">↗</span></a></div>
+    <div class="section-line"><h2 id="latest-title" data-src="_layouts/home_landing.html">최근에 쓴 글</h2><a href="{{ '/posts/' | relative_url }}"><span data-src="_layouts/home_landing.html">전체 글</span></a></div>
     <div class="home-notes">
       {% for post in site.posts offset:1 limit:4 %}
-        <a href="{{ post.url | relative_url }}"><time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: '%m.%d' }}</time><span data-src="{{ post.path }}">{{ post.title | escape }}</span><span aria-hidden="true">↗</span></a>
+        <a href="{{ post.url | relative_url }}"><time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: '%m.%d' }}</time><span data-src="{{ post.path }}">{{ post.title | escape }}</span><small data-no-edit>{{ post.categories | first | escape }}</small></a>
       {% endfor %}
     </div>
   </section>
   <nav class="home-directory" aria-label="작업 노트와 함께 보기">
     <h2 data-src="_layouts/home_landing.html">같이 쌓아 두는 것</h2>
-    <a href="{{ '/keep/' | relative_url }}"><strong data-src="_layouts/home_landing.html">생각의 서가</strong><span aria-hidden="true">↗</span><small data-src="_layouts/home_landing.html">AI에게 맡길 일을 고민하며 읽는 논문과 책.</small></a>
-    <a href="{{ '/wiki/' | relative_url }}"><strong data-src="_layouts/home_landing.html">지식 위키</strong><span aria-hidden="true">↗</span><small data-src="_layouts/home_landing.html">다시 찾을 개념과 도구. 출처도 같이 적는다.</small></a>
-    <a href="{{ '/about/' | relative_url }}"><strong data-src="_layouts/home_landing.html">Henry 소개</strong><span aria-hidden="true">↗</span><small data-src="_layouts/home_landing.html">지금 하는 일과 그동안 만든 것.</small></a>
+    <a href="{{ '/keep/' | relative_url }}"><strong data-src="_layouts/home_landing.html">생각의 서가</strong><small data-src="_layouts/home_landing.html">AI에게 맡길 일을 고민하며 읽는 논문과 책.</small></a>
+    <a href="{{ '/wiki/' | relative_url }}"><strong data-src="_layouts/home_landing.html">지식 위키</strong><small data-src="_layouts/home_landing.html">다시 찾을 개념과 도구. 출처도 같이 적는다.</small></a>
+    <a href="{{ '/about/' | relative_url }}"><strong data-src="_layouts/home_landing.html">Henry 소개</strong><small data-src="_layouts/home_landing.html">지금 하는 일과 그동안 만든 것.</small></a>
   </nav>
 </div>

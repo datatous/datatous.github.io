@@ -1,0 +1,10 @@
+# Home "이런 고민이라면": a reader's worry -> the post that answers it.
+# worry lines come from each post's own "이런 분께 권해요". slug = file name without the date.
+- slug: wedding-ai-story
+  worry: "AI를 어디에 써볼지 모르겠다"
+- slug: church-bulletin-automation
+  worry: "매주 돌아오는 작은 일이 귀찮다"
+- slug: harness-v12-slimming
+  worry: "만든 건 많은데 뭐가 돌고 있는지 모르겠다"
+- slug: what-we-keep
+  worry: "다 맡기면 나는 뭘 계속 해야 하지?"

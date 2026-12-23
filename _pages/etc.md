@@ -2,7 +2,7 @@
 title: "기타 콘텐츠"
 permalink: /etc/
 layout: hub_collection
-excerpt: "블로그 글과 위키 외에, 수업 발표 자료와 연구 정리 PDF를 모아 둔 공간이다."
+excerpt: "글과 위키에 담지 않은 수업 발표 자료와 연구 정리 PDF를 모아 뒀다."
 ---
 <header class="wrap archive-head">
   <h1 data-edit>{{ page.title }}</h1>

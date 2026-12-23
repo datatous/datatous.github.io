@@ -69,6 +69,7 @@ include:
 # 발행 제외 — 개발 도구/문서 (Jekyll이 Liquid 파싱하지 않도록)
 exclude:
   - tools
+  - tests
   - netlify
   - netlify.toml
   - Gemfile

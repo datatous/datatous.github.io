@@ -14,19 +14,11 @@ tags:
   - Git
   - 자동화연대기
 excerpt: "수원↔잠실 왕복 3시간, 워크데이 기준 한 달 60시간을 개발 시간으로 바꿨다. Happy 앱에서 시작해 Claude 공식 Remote Control로 갈아탄 모바일 개발 환경 기록."
+work_tools: [Claude Code, Happy, Git]
 header:
   teaser: /assets/images/posts/commute-dev-setup/photo-commute.jpg
   overlay_image: /assets/images/posts/commute-dev-setup/photo-commute.jpg
   overlay_filter: 0.5
----
-
-## 📱 카드뉴스 (좌우로 넘겨보세요)
-
-<iframe src="/assets/cardnews/ep01/" title="자동화 연대기 EP.01 카드뉴스" loading="lazy" scrolling="no" style="width:100%;max-width:460px;aspect-ratio:4/5;border:0;border-radius:16px;display:block;margin:1.2em auto .3em;background:#111827;box-shadow:0 10px 34px rgba(0,0,0,.28);"></iframe>
-<p style="text-align:center;font-size:.85em;color:#999;margin:0 0 1.8em;">← 좌우로 스와이프</p>
-
-아래는 같은 이야기를 글로 풀어쓴 버전이다.
-
 ---
 
 > **3줄 요약**
@@ -39,13 +31,20 @@ header:
 - 노트북 없이 폰만으로 뭔가 만들어보고 싶은 분
 - Claude Code를 모바일에서 쓰는 방법이 궁금한 분
 
+## 📱 카드뉴스로 먼저 보기
+
+<iframe class="cardnews-frame" src="/assets/cardnews/ep01/" title="자동화 연대기 EP.01 카드뉴스" loading="lazy" scrolling="no"></iframe>
+<p class="cardnews-hint">좌우로 넘기거나 화살표를 누르세요</p>
+
+아래는 같은 이야기를 글로 풀어쓴 버전이다.
+
 ---
 
 > "이 3시간, 그냥 보내기엔 너무 아깝잖아."
 
 이 한 문장에서 모든 게 시작됐다. 그리고 지금은 지하철 안에서도 코드를 짠다.
 
-![출퇴근길 실제 사진](/assets/images/posts/commute-dev-setup/photo-commute.jpg)
+![출퇴근길 실제 사진](/assets/images/posts/commute-dev-setup/photo-commute.webp){: width="1600" height="2133"}
 
 ---
 
@@ -107,7 +106,7 @@ Happy 앱과 비교하면:
 
 지금은 출근길에 폰으로 어제 밤에 돌려두던 작업 진행 상황을 확인하고, 필요하면 그 자리에서 다음 지시를 보낸다. PC는 집에 켜둔 채로.
 
-![출근길 8:12, 폰으로 자동화 연대기 현황 보며 다음 작업 지시 중](/assets/images/posts/commute-dev-setup/screenshot-remote-control.png)
+![출근길 8:12, 폰으로 자동화 연대기 현황 보며 다음 작업 지시 중](/assets/images/posts/commute-dev-setup/screenshot-remote-control.webp){: width="1179" height="2556"}
 
 > 실제로 이 사진도 출근길에 찍었다. 아침 8시 12분, 자동화 연대기 현황표를 Claude Code 앱으로 확인하면서 "1번 관련해서 이렇게 해라~" 타이핑하는 중이다. 지하철역 신호등 대기 시간에.
 

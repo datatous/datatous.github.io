@@ -1,19 +1,17 @@
 {% assign entry = include.post %}
 {% assign category = 'research' %}
 {% if entry.categories contains 'AX 실전 노트' %}{% assign category = 'ax' %}{% endif %}
-{% assign artwork = entry.header.teaser %}
-{% if entry.slug == 'orchestration-role-split' %}
-  {% assign artwork = '/assets/images/posts/orchestration/room-board-small.webp' %}
-{% elsif entry.slug == 'wedding-ai-story' %}
-  {% assign artwork = '/assets/images/posts/wedding-ai-story/02-invitation.png' %}
-{% elsif artwork == '/assets/images/header-banner.png' %}
-  {% assign artwork = nil %}
-{% endif %}
+{% assign artwork = '/assets/images/thumbs/' | append: entry.slug | append: '.webp' %}
+{% assign thumb_file = site.static_files | where: 'path', artwork | first %}
+{% unless thumb_file %}
+  {% assign artwork = entry.header.teaser %}
+  {% if artwork == '/assets/images/header-banner.png' %}{% assign artwork = nil %}{% endif %}
+{% endunless %}
 <article class="hub-post{% unless artwork %} hub-post--text{% endunless %}" data-category="{{ category }}">
   <div class="post-body">
     <p class="hub-meta"><span data-src="{{ entry.path }}">{{ entry.categories | first | escape }}</span><time datetime="{{ entry.date | date: '%Y-%m-%d' }}">{{ entry.date | date: '%Y.%m.%d' }}</time></p>
-    <h2><a data-src="{{ entry.path }}" href="{{ entry.url | relative_url }}">{{ entry.title | escape }}</a></h2>
+    <h2><a data-src="{{ entry.path }}" href="{{ entry.url | relative_url }}">{{ entry.title | escape | replace: ' : ', '&nbsp;: ' }}</a></h2>
     <p data-src="{{ entry.path }}">{{ entry.excerpt | strip_html | truncate: 130 | escape }}</p>
   </div>
-  {% if artwork %}<img class="post-thumb" src="{{ artwork | relative_url }}" alt="" width="168" height="112" loading="lazy">{% endif %}
+  {% if artwork %}<img class="post-thumb" src="{{ artwork | relative_url }}" alt="" width="504" height="336" loading="lazy">{% endif %}
 </article>

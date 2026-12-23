@@ -15,7 +15,7 @@ layout: hub_base
       {% else %}<a data-src="_layouts/hub_read.html" href="{{ '/wiki/' | relative_url }}">지식 위키</a>{% if page.last_modified_at %}<time datetime="{{ page.last_modified_at | date: '%Y-%m-%d' }}">수정 {{ page.last_modified_at | date: '%Y.%m.%d' }}</time>{% endif %}{% endif %}
     </div>
     {% endif %}
-    <h1 id="page-title" class="page__title">{{ page.title | markdownify | strip_html }}</h1>
+    <h1 id="page-title" class="page__title">{{ page.title | markdownify | strip_html | replace: ' : ', '&nbsp;: ' }}</h1>
     {% if page.subtitle %}<p class="reading-subtitle">{{ page.subtitle | escape }}</p>{% endif %}
   </header>
   <div class="reading-grid{% if page.toc %} reading-grid--toc{% endif %}">
@@ -26,14 +26,22 @@ layout: hub_base
     <aside class="reading-aside"><details data-reading-toc><summary data-src="_layouts/hub_read.html">이 글의 목차</summary><nav aria-label="이 글의 목차">{{ article_toc }}</nav></details></aside>
     {% endif %}
     {% endif %}
+    {% comment %} The plain hashtag line is for SNS copies of the post; here the linked tag list below replaces it. {% endcomment %}
+    {% assign body = content | replace: '<img src="/assets/', '<img loading="lazy" decoding="async" src="/assets/' %}
+    {% if is_post and page.tags %}
+      {% assign after_tags = body | split: '<p>#' | last %}
+      {% assign tag_line = after_tags | split: '</p>' | first %}
+      {% capture tag_paragraph %}<p>#{{ tag_line }}</p>{% endcapture %}
+      {% unless tag_line contains '<' or tag_line == body %}{% assign body = body | replace: tag_paragraph, '' %}{% endunless %}
+    {% endif %}
     <div class="page__content reading-body" itemprop="text">
       {% if page.work_tools %}
         <dl class="work-note"><dt data-src="_layouts/hub_read.html">이 글에서 쓴 도구</dt><dd data-src="{{ page.path }}">{{ page.work_tools | join: ' · ' | escape }}</dd></dl>
       {% endif %}
-      {{ content }}
+      {{ body }}
       {% if page.tags or page.share %}
       <footer class="reading-footer">
-        {% if page.tags %}<ul class="reading-tags" aria-label="태그">{% for tag in page.tags %}<li><a href="{{ '/tags/' | relative_url }}#{{ tag | slugify }}">{{ tag | escape }}</a></li>{% endfor %}</ul>{% endif %}
+        {% if page.tags %}<ul class="reading-tags" aria-label="태그">{% for tag in page.tags %}<li><a href="{{ '/tags/' | relative_url }}#{{ tag | slugify | remove: '-' }}">{{ tag | escape }}</a></li>{% endfor %}</ul>{% endif %}
         {% if page.share %}
         <div class="share-links" aria-label="글 공유">
           <button type="button" data-copy="canonical" hidden>글 주소 복사</button>
@@ -46,9 +54,15 @@ layout: hub_base
       </footer>
       {% endif %}
       {% if is_post and page.related %}
+        {% comment %} Build notes already list their series above, so they lead to research notes. Research notes lead to other research, then build notes. {% endcomment %}
+        {% assign others = site.posts | where_exp: 'post', 'post.url != page.url' %}
+        {% assign related = others | where_exp: 'post', "post.categories contains '연구 노트'" %}
+        {% unless page.categories contains 'AX 실전 노트' %}
+          {% assign build_notes = others | where_exp: 'post', "post.categories contains 'AX 실전 노트'" %}
+          {% assign related = related | concat: build_notes %}
+        {% endunless %}
         <nav class="related-notes" aria-label="함께 읽을 글"><h2 data-src="_layouts/hub_read.html">함께 읽을 글</h2><ul class="entry-list">
-        {% assign related = site.posts | where_exp: 'post', 'post.url != page.url' %}
-        {% for post in related limit:3 %}<li><a data-src="{{ post.path }}" href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></li>{% endfor %}
+        {% for post in related limit:3 %}<li><a data-src="{{ post.path }}" href="{{ post.url | relative_url }}">{{ post.title | escape }}</a><span data-no-edit>{{ post.categories | first | escape }}</span></li>{% endfor %}
         </ul></nav>
       {% endif %}
     </div>

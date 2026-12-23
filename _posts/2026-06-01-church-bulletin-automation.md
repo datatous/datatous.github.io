@@ -10,6 +10,7 @@ tags:
   - Zem
   - OCR
   - 업무자동화
+work_tools: [Gemini, Claude Code]
 header:
   teaser: /assets/images/posts/ep02-cover.png
   overlay_image: /assets/images/posts/church-bulletin-automation/banner-sunset.png
@@ -23,10 +24,10 @@ excerpt: "매주 일요일, 교회 주보 사진을 카페에 올리는 5분짜�
 > - 밀린 주보도 날짜순으로 한 번에 처리하니 일요일에 신경 쓸 일이 줄었다.
 
 
-## 📱 카드뉴스 (좌우로 넘겨보세요)
+## 📱 카드뉴스로 먼저 보기
 
-<iframe src="/assets/cardnews/ep02/" title="자동화 연대기 EP.02 카드뉴스" loading="lazy" scrolling="no" style="width:100%;max-width:460px;aspect-ratio:4/5;border:0;border-radius:16px;display:block;margin:1.2em auto .3em;background:#111827;box-shadow:0 10px 34px rgba(0,0,0,.28);"></iframe>
-<p style="text-align:center;font-size:.85em;color:#999;margin:0 0 1.8em;">← 좌우로 스와이프</p>
+<iframe class="cardnews-frame" src="/assets/cardnews/ep02/" title="자동화 연대기 EP.02 카드뉴스" loading="lazy" scrolling="no"></iframe>
+<p class="cardnews-hint">좌우로 넘기거나 화살표를 누르세요</p>
 
 아래는 같은 이야기를 글로 풀어쓴 버전이다.
 
@@ -72,7 +73,7 @@ Zem이 뽑아준 텍스트를 클로드에 붙여넣고 "주보 올려줘" 요�
 
 여기서 제일 재밌었던 건 제미나이의 Zem(커스터마이징 에이전트) 기능이었다. 처음엔 '그냥 클로드한테 사진 보내고 읽어달라고 하면 되지 않을까' 싶었는데, 매주 사진 두 장을 클로드로 직접 OCR 시키면 토큰 소모가 꽤 크고, 반대로 제미나이는 평소에도 자주 쓰는 도구라 Zem으로 돌리면 토큰 걱정 없이 처리할 수 있었다. 그래서 OCR은 제미나이 Zem에게 맡기고, 클로드는 게시 자동화에만 집중하도록 역할을 나눴다.
 
-![주보 사진 두 장을 주보OCR Zem에 올리는 화면](/assets/images/posts/church-bulletin-automation/01-zem-upload.png)
+![주보 사진 두 장을 주보OCR Zem에 올리는 화면](/assets/images/posts/church-bulletin-automation/01-zem-upload.webp){: width="982" height="840"}
 
 *앞면·뒷면 두 장을 Zem에 던지는 게 시작이다. 여기서부터는 손 갈 일이 거의 없다.*
 
@@ -80,7 +81,7 @@ Zem은 쉽게 말하면 **내가 원하는 역할과 지침을 한 번 입력해
 
 > "주보 사진을 올리면, 설교 제목·성경 본문·날짜·해시태그를 뽑아서 정리해줘."
 
-![주보OCR Zem 설정 화면, 요청 사항에 추출 지침을 적어둔 모습](/assets/images/posts/church-bulletin-automation/02-zem-config.png)
+![주보OCR Zem 설정 화면, 요청 사항에 추출 지침을 적어둔 모습](/assets/images/posts/church-bulletin-automation/02-zem-config.webp){: width="1312" height="817"}
 
 *설정은 이게 전부다. '요청 사항'에 원하는 형식만 적어두면 그게 곧 나만의 OCR 도구가 된다.*
 
@@ -93,7 +94,7 @@ Zem은 쉽게 말하면 **내가 원하는 역할과 지침을 한 번 입력해
 해시태그: #주일예배 #말씀묵상
 ```
 
-![Zem이 실제로 뽑아준 결과, 설교 제목·날짜·성경 본문·해시태그 10개](/assets/images/posts/church-bulletin-automation/03-zem-result.png)
+![Zem이 실제로 뽑아준 결과, 설교 제목·날짜·성경 본문·해시태그 10개](/assets/images/posts/church-bulletin-automation/03-zem-result.webp){: width="821" height="732"}
 
 *실제 추출 결과. 제목·날짜·본문에 해시태그 10개까지 원하는 형식 그대로 나온다.*
 
@@ -112,7 +113,7 @@ API를 새로 연결할 필요도 코드를 짤 필요도 없이, 지침 한 번
 
 그래서 실수로 이상하게 올라가는 걸 막으려고, 실제 게시 전에 dry-run으로 제목·날짜·해시태그를 한 번 확인하고 넘어가게 만들었다.
 
-![Claude가 게시 전 dry-run으로 보여주는 미리보기와 검증 결과](/assets/images/posts/church-bulletin-automation/04-claude-dryrun.png)
+![Claude가 게시 전 dry-run으로 보여주는 미리보기와 검증 결과](/assets/images/posts/church-bulletin-automation/04-claude-dryrun.webp){: width="1008" height="566"}
 
 *올리기 전에 앞·뒷면에서 뽑은 날짜·제목·성경 구절이 서로 맞는지 검증하고, 내 확인을 한 번 받는다.*
 
@@ -124,15 +125,15 @@ API를 새로 연결할 필요도 코드를 짤 필요도 없이, 지침 한 번
 
 이제 일요일 아침에 카카오톡으로 주보가 오면, 나는 사진을 Zem에 던져 텍스트를 받고, 이미지는 드라이브에 올린 다음, 그 텍스트를 클로드에 붙여넣고 "주보 올려줘"라고 요청한다. 그러면 5분 뒤에 카페를 보면 글이 이미 올라가 있다.
 
-![Claude가 게시를 마치고 완료를 보고하는 화면](/assets/images/posts/church-bulletin-automation/05-claude-done.png)
+![Claude가 게시를 마치고 완료를 보고하는 화면](/assets/images/posts/church-bulletin-automation/05-claude-done.webp){: width="1007" height="582"}
 
 *'게시 완료' 한 줄. 제목·해시태그·이미지 두 장이 그대로 올라갔고, 처리한 이미지는 자동으로 아카이브된다.*
 
-![네이버 카페 '오늘의 말씀'에 실제로 올라간 주보 게시글](/assets/images/posts/church-bulletin-automation/07-cafe-post.png)
+![네이버 카페 '오늘의 말씀'에 실제로 올라간 주보 게시글. 게시 시각과 연락처는 가렸다](/assets/images/posts/church-bulletin-automation/07-cafe-post.webp){: width="708" height="908"}
 
 *카페에 가보면 주보 앞·뒷면 사진과 제목·성경 구절·해시태그까지 이렇게 올라가 있다.*
 
-![오늘의 말씀 게시판에 주보가 매주 쌓인 목록](/assets/images/posts/church-bulletin-automation/06-cafe-list.png)
+![오늘의 말씀 게시판에 주보가 매주 쌓인 목록](/assets/images/posts/church-bulletin-automation/06-cafe-list.webp){: width="1261" height="901"}
 
 *매주 이렇게 하나씩 쌓인다. 이 목록을 채우는 데 이제 내 손은 거의 안 든다.*
 
@@ -148,13 +149,13 @@ API를 새로 연결할 필요도 코드를 짤 필요도 없이, 지침 한 번
 
 한 주씩만 되는 게 아니다. 몇 주가 밀렸을 때는 주보 사진을 한꺼번에 Zem에 넣어서 여러 주분 텍스트를 한 번에 뽑는다.
 
-![Zem이 여러 주분 주보를 한 번에 추출한 결과](/assets/images/posts/church-bulletin-automation/08-zem-batch.png)
+![Zem이 여러 주분 주보를 한 번에 추출한 결과](/assets/images/posts/church-bulletin-automation/08-zem-batch.webp){: width="797" height="808"}
 
 *밀린 3주치를 한 번에 넣으면 주별로 정리해서 돌려준다.*
 
 그다음 클로드에 넘기면 각 주 날짜에 맞춰 순서대로 하나씩 게시해준다. 나는 확인만 한 번 하면 끝이다.
 
-![Claude가 3주분 주보를 순차 게시하기 전 확인받는 화면](/assets/images/posts/church-bulletin-automation/09-claude-batch.png)
+![Claude가 3주분 주보를 순차 게시하기 전 확인받는 화면](/assets/images/posts/church-bulletin-automation/09-claude-batch.webp){: width="1011" height="830"}
 
 *세 건을 한 번에, 날짜·제목·성경 구절을 검증하고 순서대로 게시한다.*
 

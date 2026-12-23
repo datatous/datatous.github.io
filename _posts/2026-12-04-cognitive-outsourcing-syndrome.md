@@ -20,10 +20,8 @@ header:
 > - 한 고등학교 수학 실험에서 일반 챗봇으로 연습한 학생들이 책과 노트로만 연습한 학생들보다 시험을 못 봤다. 그런데 자기가 덜 배웠다고 느끼지는 않았다.
 > - 그래서 내 습관을 떠올려볼 질문 8개와 오늘 해볼 행동 하나를 적었다.
 
-연구 노트 · Human Edge · 2026-12-04 · 약 5분
-
-<iframe src="/assets/cardnews/cognitive-outsourcing-syndrome/" title="생각외주증후군 카드뉴스 8장" loading="lazy" scrolling="no" style="width:100%;max-width:460px;aspect-ratio:4/5;border:0;border-radius:16px;display:block;margin:1.2em auto .3em;background:#05070f;box-shadow:0 10px 34px rgba(0,0,0,.28);"></iframe>
-<p style="text-align:center;font-size:.85em;color:#64748b;">← 좌우로 넘겨보세요 · 02·06 움직이는 카드</p>
+<iframe class="cardnews-frame" src="/assets/cardnews/cognitive-outsourcing-syndrome/" title="생각외주증후군 카드뉴스 8장" loading="lazy" scrolling="no"></iframe>
+<p class="cardnews-hint">좌우로 넘기거나 화살표를 누르세요</p>
 
 **이런 분께 권해요** 🙋
 

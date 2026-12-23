@@ -1,0 +1,22 @@
+---
+title: "찾는 페이지가 없어요"
+layout: hub_collection
+permalink: /404.html
+sitemap: false
+excerpt: "주소가 바뀌었거나 잘못 적혔을 수 있어요. 제목이나 본문에 있던 말로 찾아보세요."
+---
+<header class="wrap archive-head">
+  <h1 data-edit>{{ page.title }}</h1>
+  <p data-edit>{{ page.excerpt }}</p>
+</header>
+<div class="wrap lost-page">
+  <form class="search-form" action="{{ '/search/' | relative_url }}" method="get" role="search">
+    <label for="lost-search" data-src="404.html">검색어</label>
+    <input id="lost-search" type="search" name="q" required>
+    <button><span data-src="404.html">검색</span></button>
+  </form>
+  <h2 data-src="404.html">최근에 쓴 글</h2>
+  <ul class="entry-list">
+    {% for post in site.posts limit:3 %}<li><a data-src="{{ post.path }}" href="{{ post.url | relative_url }}">{{ post.title | escape }}</a><span data-no-edit>{{ post.categories | first | escape }}</span></li>{% endfor %}
+  </ul>
+</div>

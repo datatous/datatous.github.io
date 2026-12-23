@@ -10,6 +10,7 @@ tags:
   - 에이전틱시스템
   - Mermaid
   - 최적화
+work_tools: [Claude Code, Codex, Python, Mermaid]
 header:
   teaser: /assets/images/header-banner.png
   overlay_image: /assets/images/header-banner.png
@@ -163,7 +164,7 @@ flowchart TD
   V -. 시각물이면 .-> F["+ frontend-design"]
   V --> O["답변 · 문서 · 시각물"]
   O --> P["발행 대기<br/>컨펌 후 공개"]
-  classDef gate fill:#2563eb,color:#ffffff,stroke:#1d4ed8,stroke-width:2px;
+  classDef gate fill:#3f6d91,color:#ffffff,stroke:#345a78,stroke-width:2px;
   class V gate;
 ```
 

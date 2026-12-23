@@ -1,34 +1,31 @@
 ---
 layout: archive
 ---
-
 {{ content }}
-
-<p data-src="_layouts/tags.html">글과 Wiki의 태그를 함께 모았다.</p>
-
+{% comment %}
+  Tags that differ only by case or hyphen (Claude/claude, ClaudeCode/claude-code) share one entry.
+  Entry format: key~label~document index
+{% endcomment %}
 {% assign documents = site.posts | concat: site.wiki %}
-{% assign all_tags = "" | split: "," %}
-{% for doc in documents %}
-  {% if doc.tags %}{% assign all_tags = all_tags | concat: doc.tags %}{% endif %}
+{% capture entries_text %}{% for doc in documents %}{% assign doc_index = forloop.index0 %}{% for tag in doc.tags %}{{ tag | slugify | remove: '-' }}~{{ tag }}~{{ doc_index }}|{% endfor %}{% endfor %}{% endcapture %}
+{% assign entries = entries_text | split: '|' | sort_natural %}
+{% capture keys_text %}{% for entry in entries %}{{ entry | split: '~' | first }}|{% endfor %}{% endcapture %}
+{% assign keys = keys_text | split: '|' | uniq %}
+{% capture index_html %}{% endcapture %}{% capture sections_html %}{% endcapture %}{% capture single_html %}{% endcapture %}{% assign single_count = 0 %}
+{% for key in keys %}
+  {% assign prefix = key | append: '~' %}
+  {% assign size = 0 %}{% assign label = '' %}{% assign seen = '|' %}
+  {% capture links %}{% for entry in entries %}{% assign parts = entry | split: '~' %}{% if parts[0] == key %}{% capture mark %}|{{ parts[2] }}|{% endcapture %}{% unless seen contains mark %}{% assign seen = seen | append: parts[2] | append: '|' %}{% assign size = size | plus: 1 %}{% if label == '' %}{% assign label = parts[1] %}{% endif %}{% assign doc_index = parts[2] | plus: 0 %}{% assign doc = documents[doc_index] %}<a data-src="{{ doc.path }}" href="{{ doc.url | relative_url }}">{{ doc.title | escape }}</a>~~{% endunless %}{% endif %}{% endfor %}{% endcapture %}
+  {% assign link_list = links | split: '~~' %}
+  {% if size > 1 %}
+    {% capture index_html %}{{ index_html }}<li><a href="#{{ key }}"><span data-no-edit>{{ label | escape }}</span> <small data-no-edit>{{ size }}</small></a></li>{% endcapture %}
+    {% capture sections_html %}{{ sections_html }}<section id="{{ key }}" class="taxonomy__section"><h2 data-no-edit>{{ label | escape }}</h2><ul class="entry-list">{% for link in link_list %}<li>{{ link }}</li>{% endfor %}</ul></section>{% endcapture %}
+  {% else %}
+    {% assign single_count = single_count | plus: 1 %}
+    {% capture single_html %}{{ single_html }}<li id="{{ key }}">{{ link_list | first }}<span data-no-edit>{{ label | escape }}</span></li>{% endcapture %}
+  {% endif %}
 {% endfor %}
-{% assign all_tags = all_tags | uniq | sort_natural %}
-
-<ul class="taxonomy__index">
-  {% for tag in all_tags %}
-    {% assign tagged = documents | where_exp: "doc", "doc.tags contains tag" %}
-    <li><a href="#{{ tag | slugify }}"><strong data-no-edit>{{ tag | escape }}</strong> <span class="taxonomy__count" data-no-edit>{{ tagged.size }}</span></a></li>
-  {% endfor %}
-</ul>
-
-{% for tag in all_tags %}
-  {% assign tagged = documents | where_exp: "doc", "doc.tags contains tag" %}
-  <section id="{{ tag | slugify }}" class="taxonomy__section">
-  <h2 class="archive__subtitle" data-no-edit>{{ tag | escape }}</h2>
-    <ul class="entry-list">
-      {% for post in tagged %}
-        <li><a data-src="{{ post.path }}" href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></li>
-      {% endfor %}
-    </ul>
-    <a href="#page-title" class="back-to-top">{{ site.data.ui-text[site.locale].back_to_top | default: 'Back to top' }} &uarr;</a>
-  </section>
-{% endfor %}
+<p data-src="_layouts/tags.html">글과 위키에서 두 번 이상 쓴 태그다. 한 번만 쓴 태그는 맨 아래에 접어 뒀다.</p>
+<ul class="taxonomy__index">{{ index_html }}</ul>
+{{ sections_html }}
+<details class="hub-details"><summary><span data-src="_layouts/tags.html">한 번만 쓴 태그</span> <small data-no-edit>{{ single_count }}</small></summary><ul class="entry-list">{{ single_html }}</ul></details>

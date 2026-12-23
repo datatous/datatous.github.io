@@ -11,7 +11,7 @@ sitemap: false
     "path": {{ doc.path | jsonify }},
     "url": {{ doc.url | relative_url | jsonify }},
     "collection": {{ doc.collection | jsonify }},
-    "text": {{ doc.content | strip_html | normalize_whitespace | jsonify }},
+    "text": {{ doc.content | split: '<nav class="series-nav"' | first | strip_html | normalize_whitespace | jsonify }},
     "tags": {{ doc.tags | join: ' ' | jsonify }}
   }{% unless forloop.last %},{% endunless %}
 {% endfor %}

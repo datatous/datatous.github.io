@@ -10,6 +10,30 @@ function normalizeSearch(text) {
   return text.normalize('NFKC').toLocaleLowerCase('ko');
 }
 
+// Short excerpt around the first hit, built from text nodes so page content is never parsed as HTML.
+function snippet(doc, words) {
+  const text = doc.text;
+  const lower = text.toLocaleLowerCase('ko');
+  const hits = words.map(word => lower.indexOf(word)).filter(at => at >= 0);
+  const start = Math.max(0, (hits.length ? Math.min(...hits) : 0) - 30);
+  const cut = text.slice(start, start + 120);
+  const line = document.createElement('p');
+  line.dataset.src = doc.path;
+  if (start) line.append('…');
+  const lowerCut = cut.toLocaleLowerCase('ko');
+  let at = 0;
+  while (at < cut.length) {
+    const next = words.map(word => ({ word, i: lowerCut.indexOf(word, at) })).filter(hit => hit.i >= 0).sort((a, b) => a.i - b.i)[0];
+    if (!next) break;
+    const mark = document.createElement('mark');
+    mark.textContent = cut.slice(next.i, next.i + next.word.length);
+    line.append(cut.slice(at, next.i), mark);
+    at = next.i + next.word.length;
+  }
+  line.append(cut.slice(at), start + 120 < text.length ? '…' : '');
+  return line;
+}
+
 async function renderSearch() {
   const version = ++searchVersion;
   const params = new URLSearchParams(location.search);
@@ -49,7 +73,7 @@ async function renderSearch() {
       link.textContent = doc.title;
       type.textContent = doc.collection === 'wiki' ? '위키' : '글';
       type.dataset.noEdit = '';
-      row.append(link, type);
+      row.append(link, type, snippet(doc, words));
       searchResults.append(row);
     }
   } catch {
