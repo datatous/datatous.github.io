@@ -10,7 +10,7 @@ from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
 MAX_IMAGE_KB = 400
-SKIP = ("memo/", "assets/", "tests/")
+SKIP = ("assets/", "tests/")
 
 
 class Page(HTMLParser):
@@ -27,7 +27,7 @@ class Page(HTMLParser):
         if tag == "img":
             self.images.append((a.get("src", ""), "alt" in a))
         if tag == "video":  # card scenes: the clip and its still
-            self.images += [(a[k], True) for k in ("src", "poster") if a.get(k)]
+            self.images += [(a[k], True) for k in ("src", "poster") if a.get(k) and not (k == "src" and a.get("preload") == "none")]
         if tag == "h1":
             self.h1 += 1
         if tag == "meta" and a.get("property") == "og:image":
@@ -50,7 +50,7 @@ def main():
     for f, page in pages.items():
         rel = "/" + f.relative_to(site).as_posix().replace("index.html", "")
         problems += [f"{rel}: duplicate id {i}" for i in {i for i in page.ids if page.ids.count(i) > 1}]
-        if page.h1 != 1:
+        if page.h1 != 1 and not re.match(r"/apps/[^/]+/app/", rel):  # the app itself, not a page about it
             problems.append(f"{rel}: {page.h1} h1")
         for href in page.links:
             u = urlsplit(href)

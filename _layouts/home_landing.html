@@ -52,11 +52,32 @@ layout: hub_base
   </ul>
 </section>
 {% endif %}
+{% assign app = site.data.apps | first %}
+{% if app %}
+{% assign app_home = '/apps/' | append: app.slug | append: '/' %}
+<section class="wrap home-app" aria-labelledby="home-app-title">
+  <div class="section-line"><h2 id="home-app-title" data-src="_layouts/home_landing.html">써 볼 수 있는 앱</h2>{% if site.data.apps.size > 1 %}<a href="{{ '/apps/' | relative_url }}"><span data-src="_layouts/home_landing.html">앱 모두 보기</span></a>{% endif %}</div>
+  <div class="home-app-body">
+    {% include app-scene.html app=app %}
+    <div>
+      {% include app-icon.html app=app %}
+      <h3 data-src="_data/apps.yml">{{ app.name | escape }}</h3>
+      <p data-src="_data/apps.yml">{{ app.summary | escape }}</p>
+      <div class="app-actions"><a class="etc-btn etc-btn--primary" href="{{ app_home | append: app.web | relative_url }}" target="_blank" rel="noopener">바로 써 보기<span class="visually-hidden"> (새 탭)</span></a><a class="app-more" href="{{ app_home | relative_url }}">자세히 보기</a></div>
+    </div>
+  </div>
+</section>
+{% endif %}
 <div class="wrap home-index">
   <section aria-labelledby="latest-title">
-    <div class="section-line"><h2 id="latest-title" data-src="_layouts/home_landing.html">최근에 쓴 글</h2><a href="{{ '/posts/' | relative_url }}"><span data-src="_layouts/home_landing.html">전체 글</span></a></div>
+    <div class="section-line"><h2 id="latest-title" data-src="_layouts/home_landing.html">다른 글</h2><a href="{{ '/posts/' | relative_url }}"><span data-src="_layouts/home_landing.html">전체 글</span></a></div>
     <div class="home-notes">
-      {% for post in site.posts offset:1 limit:4 %}
+      {% comment %} The top story and the posts listed under "이런 고민이라면" are already on this page. {% endcomment %}
+      {% assign listed = site.data.entry_points | map: 'slug' %}
+      {% assign shown = 0 %}
+      {% for post in site.posts offset:1 %}
+        {% if listed contains post.slug or shown == 4 %}{% continue %}{% endif %}
+        {% assign shown = shown | plus: 1 %}
         <a href="{{ post.url | relative_url }}"><time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: '%m.%d' }}</time><span data-src="{{ post.path }}">{{ post.title | escape }}</span><small data-no-edit>{{ post.categories | first | escape }}</small></a>
       {% endfor %}
     </div>

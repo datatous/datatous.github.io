@@ -1,0 +1,60 @@
+---
+layout: hub_base
+---
+{% assign app = site.data.apps | where: 'slug', page.app | first %}
+{% assign home = '/apps/' | append: app.slug | append: '/' %}
+{% assign shots = '/assets/images/apps/' | append: app.slug | append: '/' %}
+<article>
+  <header class="wrap app-head">
+    {% include app-icon.html app=app %}
+    <div class="app-head-copy">
+      <p class="hub-meta"><a href="{{ '/apps/' | relative_url }}">앱</a><span>버전 {{ app.version }}</span><time datetime="{{ app.updated | date: '%Y-%m-%d' }}">{{ app.updated | date: '%Y.%m.%d' }}</time></p>
+      <h1 data-src="_data/apps.yml">{{ app.name | escape }}</h1>
+      <p class="app-line" data-src="_data/apps.yml">{{ app.line | escape }}</p>
+    </div>
+    <div class="app-head-actions">{% include app-actions.html app=app %}</div>
+  </header>
+  <div class="wrap">
+    <figure class="app-wide{% if app.wide_kind %} app-wide--{{ app.wide_kind }}{% endif %}">
+      <img src="{{ shots | append: app.wide | relative_url }}" alt="{{ app.scene_alt | escape }}" fetchpriority="high">
+    </figure>
+    {% if app.peek %}<p class="app-peek"><a href="{{ home | append: app.peek | relative_url }}" target="_blank" rel="noopener">{{ app.peek_label | escape }}<span class="visually-hidden"> (새 탭)</span></a></p>{% endif %}
+    <ul class="app-flow app-flow--{{ app.flow.size }}">
+      {% for step in app.flow %}
+      <li><div class="app-shot{% if step.kind %} app-shot--{{ step.kind }}{% endif %}"><img src="{{ shots | append: step.image | relative_url }}" alt="" loading="lazy"></div><p data-src="_data/apps.yml">{{ step.text | escape }}</p></li>
+      {% endfor %}
+    </ul>
+  </div>
+  <div class="wrap app-sections">
+    {% if app.video %}
+    <section><h2 data-src="_data/apps.yml">{{ app.video.title | escape }}</h2><div>
+      <p data-src="_data/apps.yml">{{ app.video.text | escape }}</p>
+      <video controls muted playsinline preload="none" poster="{{ shots | append: app.video.poster | relative_url }}" src="{{ home | append: app.video.file | relative_url }}" width="1280" height="720" aria-label="{{ app.video.title | escape }}"></video>
+    </div></section>
+    {% endif %}
+    {% if app.why %}<section><h2>만든 이유</h2><div>{% for line in app.why %}<p data-src="_data/apps.yml">{{ line | escape }}</p>{% endfor %}</div></section>{% endif %}
+    {% if app.compare %}
+    <section><h2>브라우저와 Windows용</h2><div><table class="app-compare">
+      <thead><tr>{% for cell in app.compare.head %}{% if cell == '' %}<td></td>{% else %}<th scope="col">{{ cell | escape }}</th>{% endif %}{% endfor %}</tr></thead>
+      <tbody>{% for row in app.compare.rows %}<tr>{% for cell in row %}{% if forloop.first %}<th scope="row">{{ cell | escape }}</th>{% else %}<td>{{ cell | escape }}</td>{% endif %}{% endfor %}</tr>{% endfor %}</tbody>
+    </table></div></section>
+    {% endif %}
+    {% if app.install %}
+    <section id="install"><h2>{{ app.install.title | default: app.download.label | escape }}</h2><div>
+      {% if app.install.warning %}<p class="app-warning" data-src="_data/apps.yml">{{ app.install.warning | escape }}</p>{% endif %}
+      <ol>{% for step in app.install.steps %}<li data-src="_data/apps.yml">{{ step | escape }}</li>{% endfor %}</ol>
+      {% if app.install.needs %}<p>{{ app.install.needs | escape }}</p>{% endif %}
+      {% if app.download.sha256 %}
+      <a class="etc-btn" href="{{ app.download.url }}"><span>{{ app.download.label | escape }}</span> <small>{{ app.download.size }}</small></a>
+      <details><summary>받은 파일이 맞는지 확인하기</summary><p>PowerShell에 <code>Get-FileHash 파일이름.zip</code>을 입력하면 나오는 값이 아래와 같아야 해요.</p><p><code class="app-hash">{{ app.download.sha256 }}</code></p></details>
+      {% endif %}
+    </div></section>
+    {% endif %}
+    {% if app.faq %}<section><h2>자주 묻는 것</h2><div class="app-faq">{% for item in app.faq %}<details><summary data-src="_data/apps.yml">{{ item.q | escape }}</summary><p data-src="_data/apps.yml">{{ item.a | escape }}</p></details>{% endfor %}</div></section>{% endif %}
+    <section><h2>업데이트</h2><div><ul class="app-history">{% for item in app.history %}<li><strong>{{ item.version }}</strong><time datetime="{{ item.date | date: '%Y-%m-%d' }}">{{ item.date | date: '%Y.%m.%d' }}</time><p data-src="_data/apps.yml">{{ item.text | escape }}</p></li>{% endfor %}</ul>
+      {% if app.credits %}<p class="app-credits">{{ app.credits }}</p>{% endif %}
+    </div></section>
+    {% assign others = site.data.apps | where_exp: 'item', 'item.slug != app.slug' %}
+    {% if others.size > 0 %}<section><h2>다른 앱</h2><div><ul class="entry-list entry-list--notes">{% for item in others %}<li><a href="{{ '/apps/' | append: item.slug | append: '/' | relative_url }}">{{ item.name | escape }}</a><p>{{ item.line | escape }}</p></li>{% endfor %}</ul></div></section>{% endif %}
+  </div>
+</article>

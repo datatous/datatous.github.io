@@ -24,7 +24,7 @@
 {%- endif -%}
 
 {%- comment -%} Posts use their own 1200x630 image when tools/optimize_images.py made one. {%- endcomment -%}
-{%- assign share_image = site.og_image -%}
+{%- assign share_image = page.share_image | default: site.og_image -%}
 {%- if page.collection == 'posts' -%}
   {%- assign slug_image = '/assets/images/og/' | append: page.slug | append: '.jpg' -%}
   {%- assign slug_file = site.static_files | where: 'path', slug_image | first -%}
@@ -130,6 +130,26 @@
   "dateModified": {{ page.last_modified_at | default: page.date | date_to_xmlschema | jsonify }},
   "inLanguage": "ko",
   "mainEntityOfPage": {{ canonical_url | jsonify }},
+  "author": { "@type": "Person", "name": {{ site.author.name | jsonify }}, "url": {{ '/about/' | absolute_url | jsonify }} }
+}
+</script>
+{% endif %}
+
+{% if page.app %}
+{%- assign app = site.data.apps | where: 'slug', page.app | first -%}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": {{ app.name | jsonify }},
+  "description": {{ seo_description | jsonify }},
+  "image": {{ share_image | absolute_url | jsonify }},
+  "url": {{ canonical_url | jsonify }},
+  "applicationCategory": {{ app.category | jsonify }},
+  "operatingSystem": {{ app.os | jsonify }},
+  "softwareVersion": {{ app.version | jsonify }},
+  "inLanguage": "ko",
+  "offers": { "@type": "Offer", "price": 0, "priceCurrency": "KRW" },
   "author": { "@type": "Person", "name": {{ site.author.name | jsonify }}, "url": {{ '/about/' | absolute_url | jsonify }} }
 }
 </script>

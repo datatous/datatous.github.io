@@ -1,0 +1,5 @@
+{% assign shots = '/assets/images/apps/' | append: include.app.slug | append: '/' %}
+<div class="app-scene">
+  <img src="{{ shots | append: include.app.scene | relative_url }}" alt="{{ include.app.scene_alt | escape }}" width="1600" height="1000"{% if include.eager %} fetchpriority="high"{% else %} loading="lazy"{% endif %}>
+  {% if include.app.window %}<img class="app-window" src="{{ shots | append: include.app.window | relative_url }}" alt="{{ include.app.window_alt | escape }}" width="808" height="1112"{% unless include.eager %} loading="lazy"{% endunless %}>{% endif %}
+</div>

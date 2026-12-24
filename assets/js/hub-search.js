@@ -38,7 +38,7 @@ async function renderSearch() {
   const version = ++searchVersion;
   const params = new URLSearchParams(location.search);
   const query = (params.get('q') || '').trim();
-  const scope = ['posts', 'wiki'].includes(params.get('in')) ? params.get('in') : '';
+  const scope = ['posts', 'wiki', 'apps'].includes(params.get('in')) ? params.get('in') : '';
   searchInput.value = query;
   scopeInput.value = scope;
   searchResults.replaceChildren();
@@ -71,7 +71,7 @@ async function renderSearch() {
       link.href = doc.url;
       link.dataset.src = doc.path;
       link.textContent = doc.title;
-      type.textContent = doc.collection === 'wiki' ? '위키' : '글';
+      type.textContent = { wiki: '위키', apps: '앱' }[doc.collection] || '글';
       type.dataset.noEdit = '';
       row.append(link, type, snippet(doc, words));
       searchResults.append(row);

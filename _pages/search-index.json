@@ -13,6 +13,16 @@ sitemap: false
     "collection": {{ doc.collection | jsonify }},
     "text": {{ doc.content | split: '<nav class="series-nav"' | first | strip_html | normalize_whitespace | jsonify }},
     "tags": {{ doc.tags | join: ' ' | jsonify }}
+  }{% unless forloop.last and site.data.apps.size == 0 %},{% endunless %}
+{% endfor %}
+{% for app in site.data.apps %}
+  {
+    "title": {{ app.name | jsonify }},
+    "path": "_data/apps.yml",
+    "url": {{ '/apps/' | append: app.slug | append: '/' | relative_url | jsonify }},
+    "collection": "apps",
+    "text": {{ app.line | append: ' ' | append: app.summary | jsonify }},
+    "tags": "앱 도구"
   }{% unless forloop.last %},{% endunless %}
 {% endfor %}
 ]

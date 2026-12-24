@@ -1,11 +1,13 @@
 main:
   - title: "글"
     url: /posts/
+  - title: "앱"
+    url: /apps/
   - title: "서가"
     url: /keep/
   - title: "위키"
     url: /wiki/
-  - title: "기타 콘텐츠"
+  - title: "기타"
     url: /etc/
   - title: "소개"
     url: /about/

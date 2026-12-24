@@ -39,6 +39,8 @@ footer:
   links:
     - label: "글"
       url: "/posts/"
+    - label: "앱"
+      url: "/apps/"
     - label: "서가"
       url: "/keep/"
     - label: "위키"
@@ -95,6 +97,11 @@ tag_archive:
   path: /tags/
 
 defaults:
+  # The app itself runs at /apps/<slug>/app/; search engines get its page at /apps/<slug>/ instead.
+  - scope:
+      path: "apps"
+    values:
+      sitemap: false
   - scope:
       path: ""
       type: posts

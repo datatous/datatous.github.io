@@ -1,0 +1,38 @@
+{
+  "name": "집중 타이머",
+  "short_name": "집중 타이머",
+  "description": "집중이 끝나면 자연 영상이나 스트레칭으로 쉬게 해 주는 타이머",
+  "lang": "ko",
+  "id": "/apps/focus-timer/app/",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#dad9d3",
+  "theme_color": "#dad9d3",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

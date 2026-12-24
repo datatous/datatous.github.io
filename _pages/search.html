@@ -2,7 +2,8 @@
 title: "검색"
 layout: hub_collection
 permalink: /search/
-excerpt: "글과 위키 본문에서 찾기"
+sitemap: false
+excerpt: "글과 위키, 앱에서 찾기"
 ---
 <header class="wrap archive-head">
   <h1 data-edit>{{ page.title }}</h1>
@@ -12,7 +13,7 @@ excerpt: "글과 위키 본문에서 찾기"
   <form class="search-form" id="hub-search-form" data-index="{{ '/search/index.json' | relative_url }}">
     <label for="hub-search-input" data-src="_pages/search.html">검색어</label>
     <input id="hub-search-input" type="search" name="q" required>
-    <select name="in" aria-label="검색 범위"><option value="">글과 위키</option><option value="posts">글</option><option value="wiki">위키</option></select>
+    <select name="in" aria-label="검색 범위"><option value="">전체</option><option value="posts">글</option><option value="wiki">위키</option><option value="apps">앱</option></select>
     <button><span data-src="_pages/search.html">검색</span></button>
   </form>
   <p id="hub-search-status" role="status" data-no-edit></p>
