@@ -23,7 +23,7 @@ layout: hub_base
     {% capture article_toc %}{% include toc.html html=content sanitize=true h_min=2 h_max=3 %}{% endcapture %}
     {% assign article_toc = article_toc | strip %}
     {% if article_toc != '' %}
-    <aside class="reading-aside"><details data-reading-toc><summary data-src="_layouts/hub_read.html">이 글의 목차</summary><nav aria-label="이 글의 목차">{{ article_toc }}</nav></details></aside>
+    <div class="reading-aside"><details data-reading-toc><summary data-src="_layouts/hub_read.html">이 글의 목차</summary><nav aria-label="이 글의 목차">{{ article_toc }}</nav></details></div>
     {% endif %}
     {% endif %}
     {% comment %} The plain hashtag line is for SNS copies of the post; here the linked tag list below replaces it. {% endcomment %}

@@ -44,6 +44,11 @@ if (tocLinks.size) {
   markSection();
 }
 
+// Code that scrolls sideways must be reachable without a mouse.
+for (const code of document.querySelectorAll('.reading-body pre')) {
+  if (code.scrollWidth > code.clientWidth) code.tabIndex = 0;
+}
+
 if (navigator.clipboard?.writeText) {
   document.querySelectorAll('.reading-body div.highlighter-rouge:not(.language-mermaid)').forEach((block, i) => {
     const code = block.querySelector('pre code') || block.querySelector('pre');

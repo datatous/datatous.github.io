@@ -19,7 +19,7 @@ excerpt: "공부하거나 만들다가 다시 볼 만했던 개념과 도구. �
     <h2><span data-src="_pages/wiki.md">{{ pair[1] }}</span> <small data-no-edit>{{ docs.size }}</small></h2>
     <ul class="entry-list entry-list--notes">
       {% for doc in docs %}
-      <li><a data-src="{{ doc.path }}" href="{{ doc.url | relative_url }}">{{ doc.title | escape }}</a>{% if doc.excerpt %}<p data-src="{{ doc.path }}">{{ doc.excerpt | strip_html | remove_first: '> 한 줄로: ' | remove: '**' | remove: '`' | normalize_whitespace | truncate: 90 | escape }}</p>{% endif %}{% if doc.last_modified_at %}<time datetime="{{ doc.last_modified_at | date: '%Y-%m-%d' }}">{{ doc.last_modified_at | date: '%Y.%m.%d' }}</time>{% endif %}</li>
+      <li><a data-src="{{ doc.path }}" href="{{ doc.url | relative_url }}">{{ doc.title | escape }}</a>{% if doc.excerpt %}<p data-src="{{ doc.path }}">{{ doc.excerpt | strip_html | remove_first: '> 한 줄로: ' | remove: '**' | remove: '`' | normalize_whitespace | truncate: 140 | escape }}</p>{% endif %}{% if doc.last_modified_at %}<time datetime="{{ doc.last_modified_at | date: '%Y-%m-%d' }}">{{ doc.last_modified_at | date: '%Y.%m.%d' }}</time>{% endif %}</li>
       {% endfor %}
     </ul>
   </section>

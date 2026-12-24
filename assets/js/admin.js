@@ -19,6 +19,12 @@
   var FORCED = /[?&]admin=1\b/.test(location.search);
   if (!LOCAL && !REMOTE) return;
 
+  // Visitors never edit, so only an active editor pays for its stylesheet.
+  var sheet = document.createElement('link');
+  sheet.rel = 'stylesheet';
+  sheet.href = '/assets/css/admin.css';
+  document.head.appendChild(sheet);
+
   var HELPER = LOCAL ? (localStorage.getItem('datatous_admin_helper') || 'http://localhost:4001') : '';
   var STATE_KEY = 'datatous_admin_on';
   var remoteLoadError = '';

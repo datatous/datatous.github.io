@@ -2,6 +2,7 @@
 title: "영상 효율화 분야 연구"
 subtitle: "Video Generation Models as World Models 서베이 발표 정리 (arXiv:2603.28489v3)"
 permalink: /etc/vwm-efficiency-research/
+description: "영상 생성 AI를 조작에 반응하는 World Model로 쓰기 위한 효율화 기법 서베이 발표 정리. 슬라이드 17장과 대본, PDF."
 layout: hub_read
 author_profile: false
 toc: true

@@ -1,6 +1,7 @@
 ---
 title: "Henry 소개"
 permalink: /about/
+description: "AX 컨설턴트 Henry가 지금 하는 일과 그동안 만든 것을 캐릭터 시트로 정리했다."
 layout: hub_read
 author_profile: false
 classes: wide
@@ -88,9 +89,9 @@ classes: wide
   box-shadow:0 10px 26px rgba(63,109,145,.14);}
 .tree .node:not(:last-child)::after{content:"▶";position:absolute;right:-21px;top:50%;
   transform:translateY(-50%);color:#cbd5e1;font-size:.8rem;}
-.tree .yr{font-size:.72rem;color:var(--muted);font-weight:700;letter-spacing:.04em;}
+.tree .yr{font-size:.8125rem;color:var(--muted);font-weight:700;letter-spacing:.04em;}
 .tree .jb{font-weight:800;color:var(--ink);margin:.15em 0 .1em;font-size:.95rem;}
-.tree .ds{font-size:.78rem;color:var(--muted);line-height:1.5;}
+.tree .ds{font-size:.8125rem;color:var(--muted);line-height:1.5;}
 .tree .node:last-child .jb{color:var(--blue);}
 
 /* equipment */
@@ -100,8 +101,8 @@ classes: wide
 .eq .ic{width:42px;height:42px;border-radius:10px;display:flex;align-items:center;justify-content:center;
   font-size:1.25rem;flex:none;}
 .eq .nm{font-weight:700;font-size:.92rem;color:var(--ink);}
-.eq .gr{font-size:.72rem;font-weight:800;letter-spacing:.06em;}
-.eq .ds{font-size:.78rem;color:var(--muted);}
+.eq .gr{font-size:.8125rem;font-weight:800;letter-spacing:.06em;}
+.eq .ds{font-size:.8125rem;color:var(--muted);}
 .eq.legend{border-color:#c2a878;}.eq.legend .ic{background:#f1eadc;}.eq.legend .gr{color:#7a5c22;}
 .eq.epic{border-color:#8f93b8;}.eq.epic .ic{background:#e6e8f1;}.eq.epic .gr{color:#565b8c;}
 .eq.rare{border-color:var(--sky);}.eq.rare .ic{background:var(--soft);}.eq.rare .gr{color:var(--blue);}
@@ -193,7 +194,7 @@ classes: wide
 <!-- ============ QUESTS ============ -->
 <h3 class="sec">📜 퀘스트 로그</h3>
 <div class="quest">
-  <div class="q main"><span class="tag">MAIN</span><div><div class="qt">AI에게 넘기지 않을 것들</div><div class="qd">트렌드&#8288;·논문&#8288;·책과 <a href="/posts/?cat=ax">AX 실전 노트</a> 기록으로 내가 끝까지 해야 할 일을 살펴본다. <a href="/posts/what-we-keep/">첫 글</a>과 <a href="/keep/">연구 노트부터 보기</a></div></div></div>
+  <div class="q main"><span class="tag">MAIN</span><div><div class="qt">AI에게 넘기지 않을 것들</div><div class="qd">트렌드&#8288;·논문&#8288;·책과 <a href="/posts/?cat=ax">AX 실전 노트</a> 기록으로 내가 끝까지 해야 할 일을 살펴본다. <a href="/posts/what-we-keep/">연구 노트 첫 글</a>과 <a href="/keep/">서가부터 보기</a></div></div></div>
   <div class="q side"><span class="tag">STUDY</span><div><div class="qt">빅데이터 석사 연구</div><div class="qd">성균관대 정보통신대학원 빅데이터학과(2025.03~). 2027년 8월 졸업을 목표로 일과 연구를 병행 중</div></div></div>
   <div class="q side"><span class="tag">CLEAR</span><div><div class="qt">하네스 다이어트 v12 · 2026.09 기록</div><div class="qd">반년간 불어난 AI 하네스를 실측으로 진단: 워커 14→9, 고정 로딩 −31%, 정합성 이상 17→0 → <a href="/posts/harness-v12-slimming/">케이스 스터디</a></div></div></div>
   <div class="q side"><span class="tag">SIDE</span><div><div class="qt">LLM Wiki · 세컨브레인</div><div class="qd">공부하고 만든 개념을 출처와 함께 정리한다. <a href="/wiki/">Wiki 보기</a></div></div></div>

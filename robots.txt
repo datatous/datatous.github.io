@@ -1,2 +1,4 @@
 User-agent: *
-Disallow: /ms721/
+Allow: /
+
+Sitemap: https://datatous.github.io/sitemap.xml
