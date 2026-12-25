@@ -147,7 +147,7 @@
   "url": {{ canonical_url | jsonify }},
   "applicationCategory": {{ app.category | jsonify }},
   "operatingSystem": {{ app.os | jsonify }},
-  "softwareVersion": {{ app.version | jsonify }},
+  "softwareVersion": {{ site.data.app_releases[app.slug][0].version | jsonify }},
   "inLanguage": "ko",
   "offers": { "@type": "Offer", "price": 0, "priceCurrency": "KRW" },
   "author": { "@type": "Person", "name": {{ site.author.name | jsonify }}, "url": {{ '/about/' | absolute_url | jsonify }} }

@@ -21,7 +21,7 @@ sitemap: false
     "path": "_data/apps.yml",
     "url": {{ '/apps/' | append: app.slug | append: '/' | relative_url | jsonify }},
     "collection": "apps",
-    "text": {{ app.line | append: ' ' | append: app.summary | jsonify }},
+    "text": {{ app.kind | append: ' ' | append: app.line | append: ' ' | append: app.summary | jsonify }},
     "tags": "앱 도구"
   }{% unless forloop.last %},{% endunless %}
 {% endfor %}

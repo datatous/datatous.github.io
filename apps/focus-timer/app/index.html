@@ -2,15 +2,16 @@
 <html lang="ko">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>집중 타이머</title>
+<title>Focus</title>
 <meta name="description" content="집중이 끝나면 자연 영상이나 스트레칭으로 쉬게 해 주는 타이머">
 <link rel="canonical" href="https://datatous.github.io/apps/focus-timer/">
-<meta property="og:title" content="집중 타이머"><meta property="og:description" content="집중이 끝나면 자연 영상이나 스트레칭으로 쉬게 해 주는 타이머">
+<meta property="og:title" content="Focus"><meta property="og:description" content="집중이 끝나면 자연 영상이나 스트레칭으로 쉬게 해 주는 타이머">
 <meta property="og:image" content="https://datatous.github.io/assets/images/apps/focus-timer/share.jpg">
 <meta name="theme-color" content="#dad9d3">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg">
 <link rel="apple-touch-icon" href="icon-192.png">
+<meta name="app-version" content="1.2.0">
 <style>
 *{box-sizing:border-box}
 body{margin:0;display:grid;place-items:center;min-height:100vh;background:#dad9d3;color:#1c2925;font:15px "Segoe UI","Malgun Gothic",sans-serif;user-select:none}
@@ -65,7 +66,8 @@ body:not(.native) header button,[hidden]{display:none!important}
 #settings .row{display:flex;justify-content:space-between;align-items:center;gap:6px}
 #settings .row button{background:#e5e9df;color:#203f33;flex:1}
 #settings .row button[aria-pressed=true]{background:#285441;color:white}
-#settings footer{display:flex;justify-content:end;gap:8px;margin-top:24px}
+#settings footer{display:flex;justify-content:end;align-items:center;gap:8px;margin-top:24px}
+#version{margin-right:auto;color:#52625b;font-size:12px}
 #rest{position:fixed;inset:0;background:#000;overflow:hidden}
 #rest.still{cursor:none}
 #scene{position:absolute;inset:0;background:linear-gradient(#5d7f86,#24433c 58%,#142a26);opacity:0;transition:opacity 1.8s ease}
@@ -157,7 +159,7 @@ main:has(#reset:not([hidden]))~#web button{display:none}
 <div class="row" id="modes" role="group" aria-labelledby="kind"><button type="button">자연</button><button type="button">스트레칭</button><button type="button">섞어서</button></div>
 <div id="exercise" hidden><label for="routine">따라 할 동작</label>
 <select id="routine"><option>무작위</option><option>고개 돌리기</option><option>어깨와 가슴 펴기</option><option>상체 돌리기</option><option>발목 움직이기</option></select></div>
-<footer><button type="button" id="dismiss">취소</button><button>저장</button></footer>
+<footer><small id="version"></small><button type="button" id="dismiss">취소</button><button>저장</button></footer>
 </form></dialog>
 <script>
 const $ = selector => document.querySelector(selector);
@@ -167,7 +169,6 @@ const format = ms => {
   const sec = Math.max(0, Math.ceil(ms / 1000));
   return [Math.floor(sec / 60), sec % 60].map(n => String(n).padStart(2,'0')).join(':');
 };
-// Packaged apps carry media/ next to this page; the source copy reads it from the app folder.
 const media = name => 'media/' + name + '.mp4';
 const landscapes = ['sea','forest','lake','valley'];
 // Cue timings for gentle return-to-center audio chimes (media/stretch-*.mp4 is rendered against the same clock).
@@ -375,7 +376,7 @@ function focusTimer() {
     }
     $('#small').textContent = $('#clock').textContent = format(ms);
     $('#sun').setAttribute('cy',78+106*(1-ms/(minutes*60000)));
-    document.title = deadline ? format(ms)+' · 집중' : '집중 타이머';
+    document.title = deadline ? format(ms)+' · Focus' : 'Focus';
   }
   function render() {
     $('main').hidden = mini;
@@ -402,6 +403,7 @@ function focusTimer() {
   }
   $('#toggle').onclick = $('#smallToggle').onclick = toggle;
   const settings = $('#settings');
+  $('#version').textContent = 'Focus '+$('meta[name=app-version]').content;
   let draft;
   function selectMode(i) {
     draft = i;

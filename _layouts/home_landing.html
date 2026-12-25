@@ -57,15 +57,12 @@ layout: hub_base
 {% assign app_home = '/apps/' | append: app.slug | append: '/' %}
 <section class="wrap home-app" aria-labelledby="home-app-title">
   <div class="section-line"><h2 id="home-app-title" data-src="_layouts/home_landing.html">써 볼 수 있는 앱</h2>{% if site.data.apps.size > 1 %}<a href="{{ '/apps/' | relative_url }}"><span data-src="_layouts/home_landing.html">앱 모두 보기</span></a>{% endif %}</div>
-  <div class="home-app-body">
-    {% include app-scene.html app=app %}
-    <div>
-      {% include app-icon.html app=app %}
-      <h3 data-src="_data/apps.yml">{{ app.name | escape }}</h3>
-      <p data-src="_data/apps.yml">{{ app.summary | escape }}</p>
-      <div class="app-actions"><a class="etc-btn etc-btn--primary" href="{{ app_home | append: app.web | relative_url }}" target="_blank" rel="noopener">바로 써 보기<span class="visually-hidden"> (새 탭)</span></a><a class="app-more" href="{{ app_home | relative_url }}">자세히 보기</a></div>
-    </div>
+  {% include app-stage.html app=app tag='h3' %}
+  <div class="app-caption">
+    <p data-src="_data/apps.yml">{{ app.line | escape }}</p>
+    <div class="app-caption-links"><a class="app-btn app-btn--ink" href="{{ app_home | append: app.web | relative_url }}" target="_blank" rel="noopener">바로 써 보기<span class="visually-hidden"> (새 탭)</span></a><a class="app-more" href="{{ app_home | relative_url }}">자세히 보기</a></div>
   </div>
+  {% for other in site.data.apps offset:1 %}<p class="home-app-other"><a href="{{ '/apps/' | append: other.slug | append: '/' | relative_url }}">{{ other.name | escape }}</a> <small>{{ site.data.app_releases[other.slug][0].version }}</small> <span>{{ other.line | escape }}</span></p>{% endfor %}
 </section>
 {% endif %}
 <div class="wrap home-index">

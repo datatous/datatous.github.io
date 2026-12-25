@@ -1,6 +1,6 @@
 {
-  "name": "집중 타이머",
-  "short_name": "집중 타이머",
+  "name": "Focus",
+  "short_name": "Focus",
   "description": "집중이 끝나면 자연 영상이나 스트레칭으로 쉬게 해 주는 타이머",
   "lang": "ko",
   "id": "/apps/focus-timer/app/",

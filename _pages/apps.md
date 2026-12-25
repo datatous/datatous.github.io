@@ -5,35 +5,19 @@ layout: hub_collection
 excerpt: "필요해서 직접 만든 앱. 브라우저에서 바로 써 볼 수 있어요."
 share_image: /assets/images/apps/focus-timer/share.jpg
 ---
-<header class="wrap archive-head">
+<header class="wrap app-list-head">
   <h1 data-edit>{{ page.title }}</h1>
   <p data-edit>{{ page.excerpt }}</p>
 </header>
-{% assign lead = site.data.apps | first %}
-<section class="wrap app-lead" aria-labelledby="app-lead-title">
-  <div class="app-lead-copy">
-    {% include app-icon.html app=lead %}
-    <h2 id="app-lead-title"><a href="{{ '/apps/' | append: lead.slug | append: '/' | relative_url }}" data-src="_data/apps.yml">{{ lead.name | escape }}</a></h2>
-    <p data-src="_data/apps.yml">{{ lead.summary | escape }}</p>
-    {% include app-actions.html app=lead %}
-    <a class="app-more" href="{{ '/apps/' | append: lead.slug | append: '/' | relative_url }}">자세히 보기</a>
-  </div>
-  {% include app-scene.html app=lead eager=true %}
-</section>
-{% if site.data.apps.size > 1 %}
-<div class="wrap app-rows">
-{% for app in site.data.apps offset:1 %}
-  {% capture detail %}{{ '/apps/' | append: app.slug | append: '/' | relative_url }}{% endcapture %}
-  <article class="app-row">
-    {% include app-icon.html app=app %}
-    <div>
-      <h2><a href="{{ detail }}" data-src="_data/apps.yml">{{ app.name | escape }}</a></h2>
-      <p data-src="_data/apps.yml">{{ app.summary | escape }}</p>
-      {% include app-actions.html app=app %}
-      <a class="app-more" href="{{ detail }}">자세히 보기</a>
+<div class="wrap app-list{% if site.data.apps.size > 4 %} app-list--many{% endif %}">
+{% for app in site.data.apps %}
+  {% assign now = site.data.app_releases[app.slug] | first %}
+  <article>
+    {% if forloop.first %}{% include app-stage.html app=app eager=true %}{% else %}{% include app-stage.html app=app %}{% endif %}
+    <div class="app-caption">
+      <div><p data-src="_data/apps.yml">{{ app.line | escape }}</p><p class="app-caption-version">{{ now.version }} <span>{{ now.date | date: '%Y.%m.%d' }}</span></p></div>
+      <div class="app-caption-links"><a class="app-btn app-btn--ink" href="{{ '/apps/' | append: app.slug | append: '/' | append: app.web | relative_url }}" target="_blank" rel="noopener">바로 써 보기<span class="visually-hidden"> {{ app.name | escape }} (새 탭)</span></a><a class="app-more" href="{{ '/apps/' | append: app.slug | append: '/' | relative_url }}">자세히 보기<span class="visually-hidden"> {{ app.name | escape }}</span></a></div>
     </div>
-    <img class="app-row-shot" src="{{ '/assets/images/apps/' | append: app.slug | append: '/' | append: app.scene | relative_url }}" alt="{{ app.scene_alt | escape }}" width="1440" height="900" loading="lazy">
   </article>
 {% endfor %}
 </div>
-{% endif %}

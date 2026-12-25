@@ -1,9 +1,0 @@
-{% assign app_home = '/apps/' | append: include.app.slug | append: '/' %}
-{% assign file = include.app.download %}
-{% assign file_url = file.url %}
-{% unless file_url contains '://' %}{% assign file_url = app_home | append: file_url | relative_url %}{% endunless %}
-<div class="app-actions">
-  <a class="etc-btn etc-btn--primary" href="{{ app_home | append: include.app.web | relative_url }}" target="_blank" rel="noopener">바로 써 보기<span class="visually-hidden"> (새 탭)</span></a>
-  {% if file %}<a class="etc-btn" href="{{ file_url }}"{% if file.filename %} download="{{ file.filename }}"{% endif %}><span data-src="_data/apps.yml">{{ file.label | escape }}</span> <small>{{ file.size }}</small></a>{% endif %}
-</div>
-{% if file.note %}<p class="app-note"><a href="{{ app_home | append: '#install' | relative_url }}" data-src="_data/apps.yml">{{ file.note | escape }}</a></p>{% endif %}

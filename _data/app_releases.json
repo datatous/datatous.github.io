@@ -1,0 +1,40 @@
+{
+  "focus-timer": [
+    {
+      "version": "1.2.0",
+      "date": "2026-12-25",
+      "text": "이름을 Focus로 정했어요. 살짝 기울어 있던 바다 수평선을 바로잡고, 휴식 설정에서 버전을 볼 수 있게 했어요.",
+      "size": "39MB",
+      "sha256": "10620e0eefb0c08b489a485aac465eed2bd689efc57300ba34c26c9e2e22b7be",
+      "url": "https://github.com/datatous/datatous.github.io/releases/download/focus-timer-v1.2.0/Focus-1.2.0-windows.zip"
+    },
+    {
+      "version": "1.1.0",
+      "date": "2026-12-23",
+      "text": "휴식 화면을 실제 자연 영상과 3D 스트레칭으로 바꿨어요. 남은 시간은 × 둘레에 보이고 모니터가 여러 대면 나머지는 검게 가려요.",
+      "size": "41MB",
+      "sha256": "14bfe7198c73a13bf860382d5650d0ab523ad47a453ae305f93d956f7862559e",
+      "url": "https://github.com/datatous/datatous.github.io/releases/download/focus-timer-v1.1/FocusTimer-Lite-v1.1.zip"
+    },
+    {
+      "version": "1.0.0",
+      "date": "2026-12-23",
+      "text": "집중과 휴식만 남긴 첫 공유 버전이에요."
+    }
+  ],
+  "html-review": [
+    {
+      "version": "1.0.1",
+      "date": "2026-12-25",
+      "text": "화면에 적힌 이름을 HTML 검토실로 맞추고, 메모 칸 아래에서 버전을 볼 수 있게 했어요.",
+      "size": "15KB",
+      "sha256": "eb100cba898f4f3c69ef01fc1ed3f535ca2be5bdaa2cfe64e8a7c562af5a898f",
+      "url": "https://github.com/datatous/datatous.github.io/releases/download/html-review-v1.0.1/HTML-review-1.0.1.html"
+    },
+    {
+      "version": "1.0.0",
+      "date": "2026-12-18",
+      "text": "메모 찍기, 저장한 검토본 다시 열기, 장표 크기 맞춤을 넣었어요."
+    }
+  ]
+}

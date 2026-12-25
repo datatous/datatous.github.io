@@ -1,0 +1,7 @@
+{% assign stage_home = '/apps/' | append: include.app.slug | append: '/' %}
+{% assign stage_shots = '/assets/images/apps/' | append: include.app.slug | append: '/' %}
+<div class="app-stage app-stage--{{ include.app.hero }}"{% if include.app.horizon %} style="--hz:{{ include.app.horizon }}%"{% endif %}>
+  <img class="app-stage-image" src="{{ stage_shots | append: include.app.image | relative_url }}" alt="{{ include.app.image_alt | escape }}"{% if include.eager %} fetchpriority="high"{% else %} loading="lazy"{% endif %}>
+  {% if include.app.window %}<img class="app-stage-window" src="{{ stage_shots | append: include.app.window | relative_url }}" alt="{{ include.app.window_alt | escape }}" width="808" height="1112"{% unless include.eager %} loading="lazy"{% endunless %}>{% endif %}
+  <{{ include.tag | default: 'h2' }} class="app-stage-name"><a href="{{ stage_home | relative_url }}" data-src="_data/apps.yml">{{ include.app.name | escape }}</a></{{ include.tag | default: 'h2' }}>
+</div>
