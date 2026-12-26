@@ -1,0 +1,16 @@
+{% comment %} HTML review room: the whole first screen takes memos, the way the app does. Nothing typed here is saved or sent. {% endcomment %}
+<header class="scene memo-scene">
+  {% include app-doc.html %}
+  <div class="memo-copy">
+    <h1 data-src="_data/apps.yml">{{ app.name | escape }}</h1>
+    <p data-src="_data/apps.yml">{{ app.line | escape }}</p>
+    <div class="memo-actions">
+      <a class="app-btn app-btn--ink" href="{{ home | append: app.web | relative_url }}" target="_blank" rel="noopener">바로 써 보기<span class="visually-hidden"> (새 탭)</span></a>
+      <a class="app-btn" href="#get">파일로 받기</a>
+    </div>
+  </div>
+  <div class="memo memo--first"><span class="memo-pin">1</span><p class="memo-text">아무 데나 눌러 메모를 남겨 보세요</p></div>
+  <div class="memo-foot" hidden><button class="memo-add" type="button">메모 추가</button><span>적은 메모는 이 화면에만 있어요.</span></div>
+  <p class="visually-hidden" role="status"></p>
+</header>
+<script src="{{ '/assets/js/app-memo.js' | relative_url }}" defer></script>

@@ -30,8 +30,8 @@ def decks():
     return found
 
 
-async def open_deck(browser, base, folder, size, classes):
-    page = await browser.new_page(viewport={"width": size[0], "height": size[1]}, reduced_motion="reduce")
+async def open_deck(browser, base, folder, size, classes, scale=1):
+    page = await browser.new_page(viewport={"width": size[0], "height": size[1]}, device_scale_factor=scale, reduced_motion="reduce")
     reply = await page.goto(f"{base}/assets/cardnews/{folder}/", wait_until="networkidle")
     if not reply or not reply.ok:
         raise SystemExit(f"{folder}: page did not open ({reply and reply.status})")
@@ -61,8 +61,9 @@ async def web_images(browser, base, slug, folder):
     page = await open_deck(browser, base, folder, (1200, 630), ["export", "wide"])
     (await shot(page)).save(IMG / "og" / f"{slug}.jpg", quality=88, optimize=True)
     await page.close()
-    page = await open_deck(browser, base, folder, (1008, 672), ["export", "wide", "scene"])
-    (await shot(page)).resize((504, 336), Image.LANCZOS).save(IMG / "thumbs" / f"{slug}.webp", quality=84, method=6)
+    # Drawn at twice the size: the home page and the post list show it up to 760px wide.
+    page = await open_deck(browser, base, folder, (1008, 672), ["export", "wide", "scene"], scale=2)
+    (await shot(page)).resize((1296, 864), Image.LANCZOS).save(IMG / "covers" / f"{slug}.webp", quality=84, method=6)
     await page.close()
     print(slug, "thumb + share image")
 

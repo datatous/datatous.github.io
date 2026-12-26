@@ -1,7 +1,7 @@
 {% assign entry = include.post %}
 {% assign category = 'research' %}
 {% if entry.categories contains 'AX 실전 노트' %}{% assign category = 'ax' %}{% endif %}
-{% assign artwork = '/assets/images/thumbs/' | append: entry.slug | append: '.webp' %}
+{% assign artwork = '/assets/images/covers/' | append: entry.slug | append: '.webp' %}
 {% assign thumb_file = site.static_files | where: 'path', artwork | first %}
 {% unless thumb_file %}
   {% assign artwork = entry.header.teaser %}
@@ -11,7 +11,6 @@
   <div class="post-body">
     <p class="hub-meta"><span data-src="{{ entry.path }}">{{ entry.categories | first | escape }}</span><time datetime="{{ entry.date | date: '%Y-%m-%d' }}">{{ entry.date | date: '%Y.%m.%d' }}</time></p>
     <h2><a data-src="{{ entry.path }}" href="{{ entry.url | relative_url }}">{{ entry.title | escape | replace: ' : ', '&nbsp;: ' }}</a></h2>
-    <p data-src="{{ entry.path }}">{{ entry.excerpt | strip_html | truncate: 130 | escape }}</p>
   </div>
-  {% if artwork %}<img class="post-thumb" src="{{ artwork | relative_url }}" alt="" width="504" height="336" loading="lazy">{% endif %}
+  {% if artwork %}<img class="post-thumb" src="{{ artwork | relative_url }}" alt="" width="1296" height="864" loading="lazy">{% endif %}
 </article>

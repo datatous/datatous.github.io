@@ -14,6 +14,7 @@ excerpt: "AI에게 어디까지 맡길지 궁금해서 책과 논문을 모으�
   <p data-edit>{{ page.excerpt }}</p>
   <a class="text-link" href="{{ '/posts/what-we-keep/' | relative_url }}"><span data-src="_pages/keep.md">서가를 만든 이유</span></a>
 </header>
+<div class="wrap">{% include shelf-spines.html all=true %}</div>
 <div class="wrap" id="shelf">
   <div class="catalogue-tools" hidden>
     <div class="catalogue-tabs" role="group" aria-label="자료 종류">
@@ -34,7 +35,7 @@ excerpt: "AI에게 어디까지 맡길지 궁금해서 책과 논문을 모으�
     {% for it in items %}
     {% assign first_char = it.url | slice: 0 %}
     {% if first_char == '/' %}{% assign href = it.url | relative_url %}{% else %}{% assign href = it.url %}{% endif %}
-    <article class="kp-item" data-kind="{{ kp[0] }}"{% if kp[0] == 'book' %} id="shelf-book-{{ forloop.index }}"{% endif %}>
+    <article class="kp-item" data-kind="{{ kp[0] }}" id="shelf-{{ kp[0] }}-{{ forloop.index }}">
       <div>
         <h3>{% if href and href != '' %}<a data-src="_data/shelf.yml" href="{{ href }}">{{ it.title | escape }}</a>{% unless first_char == '/' %} <span class="leaves-site" aria-hidden="true">↗</span>{% endunless %}{% else %}<span data-src="_data/shelf.yml">{{ it.title | escape }}</span>{% endif %}</h3>
         <p class="m"><span data-src="_data/shelf.yml">{{ it.by | escape }}</span><span data-no-edit> · </span><span data-src="_data/shelf.yml">{{ it.year }}</span>{% if it.venue and it.venue != '' %}<span data-no-edit> · </span><span data-src="_data/shelf.yml">{{ it.venue | escape }}</span>{% endif %}</p>

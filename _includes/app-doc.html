@@ -1,0 +1,7 @@
+{% comment %} The review tool's own example document. fixed=true shows it after the two memos were followed. {% endcomment %}
+<div class="doc{% if include.fixed %} doc--fixed{% endif %}">
+  <p class="doc-tag">예시 문서</p>
+  <p class="doc-title">보고서 초안 작성 시간이<br><em>60%</em> 줄었습니다</p>
+  <div class="doc-bar"><span>기존</span><i></i><span>50분</span></div>
+  <div class="doc-bar doc-bar--now"><span>도입 후</span><i></i><span>20분</span>{% if include.fixed %}<b>30분 줄어듦</b>{% endif %}</div>
+</div>

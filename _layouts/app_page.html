@@ -7,100 +7,88 @@ layout: hub_base
 {% assign home = '/apps/' | append: app.slug | append: '/' %}
 {% assign shots = '/assets/images/apps/' | append: app.slug | append: '/' %}
 <article class="app-page">
-  <header class="app-hero app-hero--{{ app.hero }}"{% if app.horizon %} style="--hz:{{ app.horizon }}%"{% endif %}>
-    <img class="app-hero-image" src="{{ shots | append: app.image | relative_url }}" alt="{{ app.image_alt | escape }}" fetchpriority="high">
-    {% if app.rest %}<video class="app-hero-video" muted playsinline loop preload="none" data-src-video="{{ home | append: app.rest.video | relative_url }}" aria-hidden="true"></video>{% endif %}
-    <div class="app-hero-copy">
-      <p class="app-hero-meta"><a href="{{ '/apps/' | relative_url }}">앱</a><span data-src="_data/apps.yml">{{ app.kind | escape }}</span><a href="#version">{{ now.version }}</a><time datetime="{{ now.date }}">{{ now.date | date: '%Y.%m.%d' }}</time></p>
-      <h1 data-src="_data/apps.yml">{{ app.name | escape }}</h1>
-      <p class="app-hero-line{% if app.hero == 'screen' %} app-memo{% endif %}" data-src="_data/apps.yml">{{ app.line | escape }}</p>
-      <div class="app-hero-actions">
-        <a class="app-btn app-btn--ink" href="{{ home | append: app.web | relative_url }}" target="_blank" rel="noopener">바로 써 보기<span class="visually-hidden"> (새 탭)</span></a>
-        {% comment %} A file with a warning is reached through its warning; a plain one downloads right here. {% endcomment %}
-        {% for way in app.ways %}{% if way.web_file %}<a class="app-btn" href="{{ home | append: way.web_file | relative_url }}" download="{{ way.filename }}">파일로 받기 <small>{{ now.size }}</small></a>{% elsif way.download %}<a class="app-btn" href="#{{ way.id }}">{{ way.name | escape }}용 <small>{{ now.size }}</small></a>{% endif %}{% endfor %}
-      </div>
-    </div>
-    {% if app.rest %}
-    <button class="app-rest" type="button" hidden data-label="{{ app.rest.label | escape }}"><svg viewBox="0 0 64 64" aria-hidden="true"><circle class="ring-back" cx="32" cy="32" r="28"/><circle class="ring" cx="32" cy="32" r="28" pathLength="1"/><path class="play" d="M27 23.5L41 32L27 40.5Z"/><path class="stop" d="M26 26L38 38M38 26L26 38"/></svg><span>{{ app.rest.label | escape }}</span></button>
-    <noscript><a class="app-rest" href="{{ home | append: app.rest.page | relative_url }}"><span>{{ app.rest.label | escape }}</span></a></noscript>
-    {% endif %}
-  </header>
+  {% if app.hero == 'sunset' %}{% include app-hero-sunset.html %}{% else %}{% include app-hero-memo.html %}{% endif %}
 
-  {% if app.scenes %}
-  <section class="wrap app-scenes" aria-label="쓰는 모습">
-    {% for scene in app.scenes %}
-    <figure class="app-shot app-shot--{{ scene.kind | default: 'video' }}">
-      {% if scene.video %}<video controls muted playsinline preload="none" poster="{{ shots | append: scene.image | relative_url }}" src="{{ home | append: scene.video | relative_url }}" width="1280" height="720" aria-label="{{ scene.label | escape }}"></video>
-      {% else %}<div><img src="{{ shots | append: scene.image | relative_url }}" alt="{{ app.window_alt | escape }}" width="808" height="1112" loading="lazy"></div>{% endif %}
-      <figcaption data-src="_data/apps.yml">{{ scene.text | escape }}</figcaption>
-    </figure>
+  {% if app.breaks %}
+  <section class="app-breaks" aria-labelledby="breaks">
+    <div class="wrap app-line">
+      <h2 id="breaks">쉬는 화면을 골라요</h2>
+      <div class="switch" role="group" aria-label="휴식 종류" hidden>{% for set in app.breaks %}<button type="button" data-set="{{ forloop.index0 }}" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}" data-src="_data/apps.yml">{{ set.name | escape }}</button>{% endfor %}</div>
+    </div>
+    {% for set in app.breaks %}
+    <div class="fan fan--breaks" style="--n:{{ set.clips.size }}" data-breaks>
+      {% for clip in set.clips %}
+      <button type="button" class="panel{% if forloop.first %} is-open{% endif %}">
+        <img src="{{ shots | append: 'breaks/' | append: clip.file | append: '.webp' | relative_url }}" alt="" width="1280" height="720" loading="lazy">
+        <video muted playsinline loop preload="none" data-src-video="{{ home | append: 'app/media/' | append: clip.file | append: '.mp4' | relative_url }}" aria-hidden="true"></video>
+        <span data-src="_data/apps.yml">{{ clip.name | escape }}</span>
+      </button>
+      {% endfor %}
+    </div>
     {% endfor %}
   </section>
-  {% endif %}
-  {% if app.steps %}
-  <section class="wrap" aria-label="쓰는 순서"><ol class="app-steps">{% for step in app.steps %}<li data-src="_data/apps.yml">{{ step | escape }}</li>{% endfor %}</ol></section>
+  <script src="{{ '/assets/js/app-breaks.js' | relative_url }}" defer></script>
   {% endif %}
 
-  {% if app.why %}
-  <section class="wrap app-why" aria-labelledby="why">
-    <h2 id="why">만든 이유</h2>
-    <p class="app-why-lead" data-src="_data/apps.yml">{{ app.why | first | escape }}</p>
-    {% for line in app.why offset:1 %}<p data-src="_data/apps.yml">{{ line | escape }}</p>{% endfor %}
+  {% if app.hero == 'memo' %}
+  <section class="wrap app-compare" aria-labelledby="compare">
+    <h2 id="compare">메모한 대로 고쳐져 돌아와요</h2>
+    <div class="compare">
+      <div class="compare-side">{% include app-doc.html fixed=true %}</div>
+      <div class="compare-side compare-before">{% include app-doc.html %}<div class="memo memo--title"><span class="memo-pin">1</span><p class="memo-text">60%만 주황색으로</p></div><div class="memo memo--bar"><span class="memo-pin">2</span><p class="memo-text">30분 줄어듦 붙이기</p></div></div>
+      <small class="compare-label">고치기 전</small><small class="compare-label compare-label--after">고친 뒤</small>
+      <span class="compare-handle" aria-hidden="true"></span>
+      <input type="range" min="0" max="100" value="50" aria-label="고치기 전과 고친 뒤 비교">
+    </div>
+    <p class="app-note">예시 화면이에요. 메모가 담긴 파일을 AI에게 주면, 고치는 일은 그 AI가 해요.</p>
+  </section>
+  <script src="{{ '/assets/js/app-compare.js' | relative_url }}" defer></script>
+  {% endif %}
+
+  {% if app.window %}
+  <section class="wrap app-why" aria-label="만든 이유">
+    <p data-src="_data/apps.yml">{{ app.why | escape }}</p>
+    <div class="app-why-window"><img src="{{ shots | append: app.window | relative_url }}" alt="{{ app.window_alt | escape }}" width="808" height="1112" loading="lazy"></div>
   </section>
   {% endif %}
 
-  <section class="app-now" id="version" aria-labelledby="now">
+  <section class="app-get" id="get" aria-labelledby="get-title">
     <div class="wrap">
-      <div class="app-now-version">
-        <h2 id="now"><small>지금 버전</small>{{ now.version }}</h2>
-        <time datetime="{{ now.date }}">{{ now.date | date: '%Y.%m.%d' }}</time>
-        <p>{{ now.text | escape }}</p>
-      </div>
+      {% unless app.window %}<p class="app-get-why" data-src="_data/apps.yml">{{ app.why | escape }}</p>{% endunless %}
+      <h2 id="get-title">{{ app.name | escape }} <span id="version">{{ now.version }}</span></h2>
       <div class="app-ways">
         {% for way in app.ways %}
-        <div{% if way.id %} id="{{ way.id }}"{% endif %}>
+        <div>
+          {% case way.picture %}
+          {% when 'window' %}<div class="pic pic--window" aria-hidden="true"><i></i><img src="{{ shots | append: 'breaks/sea.webp' | relative_url }}" alt="" loading="lazy"></div>
+          {% when 'screens' %}<div class="pic pic--screens" aria-hidden="true"><i><img src="{{ shots | append: 'breaks/sea.webp' | relative_url }}" alt="" loading="lazy"></i><i></i></div>
+          {% endcase %}
           <h3 data-src="_data/apps.yml">{{ way.name | escape }}</h3>
-          {% for point in way.points %}<p data-src="_data/apps.yml">{{ point | escape }}</p>{% endfor %}
-          {% if way.warning %}<p class="app-warning" data-src="_data/apps.yml">{{ way.warning | escape }}</p>{% endif %}
+          <p data-src="_data/apps.yml">{{ way.line | escape }}</p>
           {% if way.download %}
           {% if way.web_file %}{% assign file = home | append: way.web_file | relative_url %}{% else %}{% assign file = now.url %}{% endif %}
-          <a class="app-btn" href="{{ file }}"{% if way.filename %} download="{{ way.filename }}"{% endif %}>{{ now.version }} 받기 <small>{{ now.size }}</small></a>
-          {% else %}<a class="app-btn app-btn--ink" href="{{ home | append: app.web | relative_url }}" target="_blank" rel="noopener">바로 써 보기<span class="visually-hidden"> (새 탭)</span></a>{% endif %}
-          {% if way.steps %}
-          <details><summary>{{ way.details | escape }}</summary>
-            <ol>{% for step in way.steps %}<li data-src="_data/apps.yml">{{ step | escape }}</li>{% endfor %}</ol>
-            <p>{{ way.needs | escape }}</p>
-            <p>PowerShell에 <code>Get-FileHash 파일이름.zip</code>을 입력하면 나오는 값이 아래와 같아야 해요.</p><p><code class="app-hash">{{ now.sha256 }}</code></p>
-          </details>
-          {% endif %}
+          <a class="app-btn" href="{{ file }}"{% if way.filename %} download="{{ way.filename }}"{% endif %}>받기 <small>{{ now.size }}</small></a>
+          {% else %}<a class="app-btn app-btn--signal" href="{{ home | append: app.web | relative_url }}" target="_blank" rel="noopener">바로 써 보기<span class="visually-hidden"> (새 탭)</span></a>{% endif %}
+          {% if way.warning %}<p class="app-warning" data-src="_data/apps.yml">{{ way.warning | escape }}</p>{% endif %}
         </div>
         {% endfor %}
       </div>
     </div>
   </section>
 
-  <div class="wrap app-more-info">
-  {% if releases.size > 1 %}
-  <section class="app-history" aria-labelledby="history">
-    <h2 id="history">이전 버전</h2>
-    <ul>{% for item in releases offset:1 limit:5 %}{% include app-release.html item=item %}{% endfor %}</ul>
-    {% if releases.size > 6 %}<details><summary>이전 버전 {{ releases.size | minus: 6 }}개 더 보기</summary><ul>{% for item in releases offset:6 %}{% include app-release.html item=item %}{% endfor %}</ul></details>{% endif %}
-  </section>
-  {% endif %}
-
-  {% if app.faq %}
-  <section class="app-faq" aria-labelledby="faq">
-    <h2 id="faq">자주 묻는 것</h2>
-    <div>{% for item in app.faq %}<details><summary data-src="_data/apps.yml">{{ item.q | escape }}</summary><p data-src="_data/apps.yml">{{ item.a | escape }}</p></details>{% endfor %}</div>
-  </section>
-  {% endif %}
-
-  </div>
-
-  <footer class="wrap app-end">
-    {% assign others = site.data.apps | where_exp: 'item', 'item.slug != app.slug' %}
-    {% for item in others %}<p><a href="{{ '/apps/' | append: item.slug | append: '/' | relative_url }}">{{ item.name | escape }}</a> <span>{{ item.line | escape }}</span></p>{% endfor %}
+  <section class="wrap app-papers" aria-label="더 알아보기">
+    {% for way in app.ways %}{% if way.steps %}
+    <details><summary data-src="_data/apps.yml">{{ way.details | escape }}</summary>
+      <ol>{% for step in way.steps %}<li data-src="_data/apps.yml">{{ step | escape }}</li>{% endfor %}</ol>
+      {% if way.needs %}<p>{{ way.needs | escape }}</p>
+      <p>PowerShell에 <code>Get-FileHash 파일이름.zip</code>을 입력하면 나오는 값이 아래와 같아야 해요.</p><p><code class="app-hash">{{ now.sha256 }}</code></p>{% endif %}
+    </details>
+    {% endif %}{% endfor %}
+    <details class="app-history"><summary>버전 기록</summary><ul>{% for item in releases %}{% include app-release.html item=item %}{% endfor %}</ul></details>
+    {% if app.faq %}<details class="app-faq"><summary>자주 묻는 것</summary><dl>{% for item in app.faq %}<dt data-src="_data/apps.yml">{{ item.q | escape }}</dt><dd data-src="_data/apps.yml">{{ item.a | escape }}</dd>{% endfor %}</dl></details>{% endif %}
     {% if app.credits %}<p class="app-credits">{{ app.credits }}</p>{% endif %}
-  </footer>
+  </section>
+
+  {% assign others = site.data.apps | where_exp: 'item', 'item.slug != app.slug' %}
+  {% if others.size > 0 %}<nav class="fan app-next" style="--n:{{ others.size }}" aria-label="다른 앱">{% for item in others %}{% include app-panel.html app=item only=true %}{% endfor %}</nav>{% endif %}
 </article>
-{% if app.rest %}<script src="{{ '/assets/js/app-rest.js' | relative_url }}" defer></script>{% endif %}

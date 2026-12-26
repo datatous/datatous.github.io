@@ -1,45 +1,39 @@
-# Apps shown at /apps/ and on the home page. One item here plus a page stub in _pages/app-<slug>.md is enough.
+# Apps shown at /apps/ and on the home page (the first two). A new app needs an item here, a page stub in
+# _pages/app-<slug>.md and its own first scene: _includes/app-hero-<hero>.html, where people try the one thing it does.
 # Only words live here. Versions, dates, files and notes come from _data/app_releases.json, written by
 # dev-drive: python tools/blog_sync/app_release.py build <app>. Web copies and screenshots: sync_apps.py --shots
-# The first item is the one shown large on the home page.
+# The first item opens wide on the home page and in the list.
 - slug: focus-timer
   name: "Focus"
   kind: "집중 타이머"
   line: "집중이 끝나면, 화면이 먼저 쉬어요."
   summary: "집중 시간이 끝나면 바다나 숲이 화면을 채우는 집중 타이머예요. 숫자도 안내 글도 없이, 멀리 보면서 쉬게 해 줘요."
-  hero: horizon
+  hero: sunset
   horizon: 38.2   # percent from the top of hero.webp and sea.mp4; the name stands on this line
   image: hero.webp
   image_alt: "언덕 사이로 멀리 수평선이 보이는 바다"
   window: window.webp
   window_alt: "약 21분이 남은 Focus 창. 해가 언덕 뒤로 지고 있다."
   web: app/
-  rest:
-    label: "20초 쉬어 보기"
-    video: app/media/sea.mp4
-    page: app/?peek=nature
+  rest: app/media/sea.mp4
   category: "UtilitiesApplication"
   os: "Windows 10, Windows 11, 웹 브라우저"
-  scenes:
-    - image: window.webp
-      kind: window
-      text: "25분, 50분, 90분 중에 고르거나 직접 정해요. 시간이 갈수록 해가 언덕 뒤로 져요."
-    - image: stretch.webp
-      video: app/media/stretch-2.mp4
-      label: "스트레칭 영상"
-      text: "몸을 풀고 싶은 날에는 휴식 화면을 스트레칭으로 바꿔요. 화살표를 따라 움직이면 돼요."
-  why:
-    - "처음에는 목표와 기록, 배경음까지 넣었는데 너무 복잡해서 타이머만 남기고 다 뺐어요."
-    - "논문 작업을 할 때 띄워 두려고 만들었어요. 휴식 화면에는 멀리 보이는 풍경만 골랐어요. 쉬는 동안만큼은 아무 생각이 안 들고 눈이 덜 피로했으면 해서예요."
+  breaks:
+    - name: "풍경"
+      clips: [{ file: sea, name: "바다" }, { file: forest, name: "숲" }, { file: lake, name: "호수" }, { file: valley, name: "계곡" }]
+    - name: "스트레칭"
+      clips: [{ file: stretch-1, name: "고개" }, { file: stretch-2, name: "어깨와 가슴" }, { file: stretch-3, name: "상체" }, { file: stretch-4, name: "발목" }]
+  why: "타이머만 남기고 다 뺐어요."
   ways:
     - name: "브라우저"
-      points: ["설치 없이 바로 열려요.", "휴식 화면이 브라우저 창 안을 채워요. F11을 누르면 화면 전체로 볼 수 있어요."]
+      picture: window
+      line: "설치 없이 바로 열려요."
     - name: "Windows"
-      id: windows
-      points: ["휴식 화면이 모니터 전체를 채우고 다른 모니터는 검은색으로 가려요.", "작은 창으로 줄이면 다른 창 위에 계속 떠 있어요."]
-      warning: "처음 열 때 ‘Windows의 PC 보호’ 경고가 떠요. 아직 코드 서명을 하지 않은 앱이라서 그래요. 이 페이지에서 받은 파일이면 ‘추가 정보’를 누른 뒤 ‘실행’을 누르세요."
+      picture: screens
+      line: "모니터를 꽉 채우고, 다른 모니터는 검게 가려요."
+      warning: "처음 열 때 ‘Windows의 PC 보호’ 경고가 떠요. 아직 코드 서명이 없어서예요. 이 페이지에서 받은 파일이면 ‘추가 정보’, ‘실행’을 차례로 누르세요."
       download: true
-      details: "설치 순서와 파일 확인"
+      details: "Windows 설치와 파일 확인"
       steps:
         - "받은 파일의 압축을 모두 풀어요."
         - "Focus 폴더에서 Focus.exe를 실행해요."
@@ -48,6 +42,10 @@
   faq:
     - q: "기록은 어디에 남나요?"
       a: "설정과 남은 시간은 쓰는 기기 안에만 저장돼요. 저에게 보내는 정보는 없어요."
+    - q: "브라우저에서도 화면을 꽉 채울 수 있나요?"
+      a: "F11을 누르면 휴식 화면이 화면 전체로 보여요."
+    - q: "다른 창 위에 띄워 둘 수 있나요?"
+      a: "Windows용에서 작은 창으로 줄이면 다른 창 위에 계속 떠 있어요."
     - q: "Windows가 실행을 아예 막아요."
       a: "‘스마트 앱 컨트롤’이 켜진 PC에서는 서명이 없는 앱을 열 수 없어요. 그 기능은 켜 두고 브라우저에서 써 주세요."
     - q: "폰에서도 되나요?"
@@ -61,24 +59,23 @@
   kind: "메모 도구"
   line: "HTML 화면에 바로 메모를 찍어요."
   summary: "고칠 곳을 누르고 메모를 적으면 원본과 메모가 파일 하나에 담겨요. AI에게 그 파일을 주고 고쳐 달라고 하면 돼요."
-  hero: screen
+  hero: memo
   image: scene.webp
   image_alt: "예시 문서에 메모 두 개를 찍은 검토실 화면"
   web: app/
   category: "DeveloperApplication"
   os: "웹 브라우저"
-  steps:
-    - "HTML 파일을 끌어다 놓아요. 가진 파일이 없으면 예시 문서로 해 볼 수 있어요."
-    - "고칠 곳을 누르고 메모를 적어요. 누른 자리에 번호가 남아요."
-    - "‘검토본 저장’으로 만든 파일을 AI에 첨부하고 “메모를 반영해 최종 HTML로 만들어 줘”라고 적어요."
-  why:
-    - "“오른쪽 위에 있는 그 제목”처럼 말로 자리를 설명하지 않아도 돼요."
-    - "AI가 만든 화면을 고칠 때, 고칠 자리와 의견을 한 번에 넘기려고 만들었어요."
+  why: "파일은 어디로도 올라가지 않아요."
   ways:
     - name: "브라우저"
-      points: ["설치 없이 바로 열려요.", "연 파일은 브라우저 안에만 있고 어디로도 올라가지 않아요."]
+      line: "설치 없이 바로 열려요."
+      details: "쓰는 순서"
+      steps:
+        - "HTML 파일을 끌어다 놓거나 ‘HTML 열기’로 골라요. 가진 파일이 없으면 예시 문서로 해 볼 수 있어요."
+        - "고칠 곳을 누르고 메모를 적어요. 누른 자리에 번호가 남아요."
+        - "‘검토본 저장’으로 만든 파일을 AI에 첨부하고 “메모를 반영해 최종 HTML로 만들어 줘”라고 적어요."
     - name: "파일"
-      points: ["HTML 파일 하나라서 받아 두면 인터넷 없이도 써요.", "지금 버전 그대로 남아요."]
+      line: "받아 두면 인터넷 없이도 써요."
       download: true
       web_file: app/index.html
       filename: "HTML-검토실.html"

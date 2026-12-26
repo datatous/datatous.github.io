@@ -4,7 +4,7 @@ usage: python tools/optimize_images.py            # build every missing copy (de
        python tools/optimize_images.py --check    # only list what is missing (exit 1)
 
 - assets/images/posts/**/*.png|jpg  -> same path, .webp (max 1600px wide)
-- CROPS below                             -> assets/images/thumbs/<slug>.webp (3:2, post list)
+- CROPS below                             -> assets/images/covers/<slug>.webp (3:2, home and post list)
                                              assets/images/og/<slug>.jpg (1200x630, link previews)
 Posts with a card deck get both files from tools/cards_export.py instead, so they are not listed here.
 Add one CROPS line when a post without a deck is published; the layouts pick the files up by slug
@@ -31,7 +31,7 @@ def jobs():
     portrait = IMG / "henry-portrait.png"
     yield portrait, portrait.with_suffix(".webp"), None, (640, None), 86
     for slug, (src, thumb, og) in CROPS.items():
-        yield IMG / src, IMG / "thumbs" / f"{slug}.webp", thumb, (504, 336), 82
+        yield IMG / src, IMG / "covers" / f"{slug}.webp", thumb, (1200, 800), 84
         yield IMG / src, IMG / "og" / f"{slug}.jpg", og, (1200, 630), 86
 
 

@@ -1,0 +1,21 @@
+{% comment %} Focus: the visitor pulls the sun down, the clock runs out and the break begins. app-sunset.js does the moving. {% endcomment %}
+<header class="scene sunset" style="--hz:{{ app.horizon }}%">
+  <img class="sunset-sea" src="{{ shots | append: app.image | relative_url }}" alt="">
+  <video class="sunset-sea" muted playsinline loop preload="none" data-src-video="{{ home | append: app.rest | relative_url }}" aria-hidden="true"></video>
+  <div class="sunset-land">
+    <button class="sunset-sun" type="button" aria-label="해를 내려 20초 쉬어 보기"></button>
+    <p class="sunset-clock" aria-hidden="true">25:00</p>
+    <svg class="sunset-hills" viewBox="0 48 404 216" preserveAspectRatio="none" aria-hidden="true"><path fill="#b5c6b4" d="M0 92Q34 77 68 85T148 104Q215 116 283 80T404 60V264H0Z"/><path fill="#729583" d="M0 58C75 69 118 129 205 126S320 83 404 100V264H0Z"/><path fill="#38665a" d="M0 129Q54 102 132 128C260 171 318 96 404 78V264H0Z"/><path fill="#1b4139" d="M0 93C104 122 182 174 275 145S359 135 404 146V264H0Z"/><path fill="#122e29" d="M0 159C139 195 271 153 404 121V264H0Z"/></svg>
+    <div class="sunset-copy">
+      <h1 data-src="_data/apps.yml">{{ app.name | escape }}</h1>
+      <p data-src="_data/apps.yml">{{ app.line | escape }}</p>
+    </div>
+    <p class="sunset-hint" hidden>해를 아래로 끌어 보세요</p>
+    <div class="sunset-actions">
+      <a class="app-btn" href="{{ home | append: app.web | relative_url }}" target="_blank" rel="noopener">바로 써 보기<span class="visually-hidden"> (새 탭)</span></a>
+      <a class="app-btn app-btn--glass" href="#get">Windows용</a>
+    </div>
+  </div>
+  <button class="sunset-stop" type="button" aria-label="휴식 끝내기" hidden><svg viewBox="0 0 64 64" aria-hidden="true"><circle class="ring-back" cx="32" cy="32" r="28"/><circle class="ring" cx="32" cy="32" r="28" pathLength="1"/><path d="M26 26L38 38M38 26L26 38"/></svg></button>
+</header>
+<script src="{{ '/assets/js/app-sunset.js' | relative_url }}" defer></script>

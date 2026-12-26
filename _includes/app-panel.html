@@ -1,0 +1,14 @@
+{% comment %} One app as a full-height picture. In .fan the pointed one opens like a window; the picture itself never stretches. {% endcomment %}
+{% assign panel_home = '/apps/' | append: include.app.slug | append: '/' %}
+{% assign panel_shots = '/assets/images/apps/' | append: include.app.slug | append: '/' %}
+{% assign panel_now = site.data.app_releases[include.app.slug] | first %}
+<article class="panel panel--{{ include.app.hero }}{% if include.lead %} is-open{% endif %}"{% if include.app.horizon %} style="--hz:{{ include.app.horizon }}%"{% endif %}>
+  {% if include.app.hero == 'memo' %}{% include app-doc.html %}<div class="memo" aria-hidden="true"><span class="memo-pin">1</span><p class="memo-text">60%만 주황색으로</p></div>
+  {% else %}<img class="panel-image" src="{{ panel_shots | append: include.app.image | relative_url }}" alt=""{% if include.lead %} fetchpriority="high"{% else %} loading="lazy"{% endif %}>
+  {% if include.app.window %}<img class="panel-window" src="{{ panel_shots | append: include.app.window | relative_url }}" alt="" width="808" height="1112">{% endif %}{% endif %}
+  <div class="panel-copy">
+    <{{ include.tag | default: 'h2' }}><a href="{{ panel_home | relative_url }}" data-src="_data/apps.yml">{{ include.app.name | escape }}</a></{{ include.tag | default: 'h2' }}>
+    <p data-src="_data/apps.yml">{{ include.app.line | escape }}</p>
+  </div>
+  {% unless include.only %}<div class="panel-foot"><a class="app-btn{% if include.app.hero == 'memo' %} app-btn--ink{% endif %}" href="{{ panel_home | append: include.app.web | relative_url }}" target="_blank" rel="noopener">바로 써 보기<span class="visually-hidden"> {{ include.app.name | escape }} (새 탭)</span></a><small>{{ panel_now.version }}</small></div>{% endunless %}
+</article>
