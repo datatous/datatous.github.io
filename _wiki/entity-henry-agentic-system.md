@@ -2,7 +2,7 @@
 title: "Henry Agentic System"
 wiki_type: entity
 tags: [agentic-system, harness, claude-code, workers, orchestration, expert-pool, henry]
-last_modified_at: 2026-12-23
+last_modified_at: 2026-12-27
 excerpt: "> 한 줄로: 내가 Claude Code · Orca 위에 직접 만든 개인 자동화 하네스다. 폴더 하나가 작업자(워커) 한 명이고, 단일 작업은 현재 세션에서 바로 끝내고, 여러 에이전트를 섞거나 병렬로 돌릴 때만 Orca 내장 오케스트레이션 스킬을 부른다. 2026-12-17 기준으로는 로컬 Git 리포 작업대·산출물 단일 정본(~/repos/dev-dr"
 ---
 
@@ -25,6 +25,7 @@ excerpt: "> 한 줄로: 내가 Claude Code · Orca 위에 직접 만든 개인 �
 - **공통 조사 에이전트 + 호스트 공통 모델 선택**: 새 도구·방식을 고르거나 처음 하는 종류의 일이면 읽기 전용 `capability-scout`로 외부 기능을 조사하고, 메인 세션이 작은 시험을 거쳐 이식한다(12-23 범위 조정). 모델은 Claude · GPT/Codex · Copilot · Gemini 모두 탐색·변환 / 조사·실행 / 판단·검토 세 능력 층과 통과 기준으로 고른다.
 - **진입 문서 구조 (2026-12-23)**: `CLAUDE.md`를 목차 → 범위·기능 라우팅 → 분류별 규칙으로 묶어 10,462자에서 5,519자로 줄였다. 자동 compact 시점은 호스트 기본값을 유지한다.
 - **디자이너와 감도 (2026-12-23)**: 화면·장표·카드를 새로 만들거나 크게 고칠 때 `designer` 에이전트가 참여한다. 감도(너무 많은 걸 넣지 않고도 임팩트를 줄 수 있는 힘)가 가장 위의 원칙이다. 이 항목이 더해져 설계도의 공통 규칙은 10묶음이 됐다. 흐름은 아래 "디자이너와 감도" 절에 적었다.
+- **외부 비서 연결 (2026-12-27)**: API로 부를 수 없는 개인 AI 비서와는 비공개 깃허브 저장소의 이슈로 일과 메모를 주고받는다. 공통 규칙은 11묶음이 됐다. 흐름은 아래 "외부 비서와 일, 메모 주고받기" 절에 적었다.
 - **정합성 점검**: `tools/harness_map.py --check`가 연결·톤 SSOT 경유·Mermaid 배선·고정 로딩 예산을 보고, `ref/harness-map/build.py --check`가 설계도 원고와 저장된 HTML의 일치를 본다.
 - **세션 고정 로딩 19,965자 / 예산 20,000자 (2026-12-16 실측)**: 2026-11-28 시점(21,181자) 대비 예산 안쪽으로 들어왔으며, 구조 정합성은 `python tools/harness_map.py --check`로 자동 검사한다.
 
@@ -57,7 +58,7 @@ flowchart TD
 
 - **워커별 담당 에이전트**: `ms_specialist` → `update-tracker-agent`, `writing` → `write-for-me` · `write-for-company`, `llm_wiki` → `wiki-ingest` · `wiki-query` · `wiki-lint`, `church_posting` → `church-poster`, 특정 프로젝트 전담 에이전트 1종. `human-agency` · `portfolio` · `thesis` · `wedding` · `finance`는 메인 세션이 직접 처리하거나 공용 에이전트를 조합한다.
 - **웹 조사는 `research-agent`가 공용으로** 맡는다. Write · Bash 권한을 빼서 비신뢰 웹 콘텐츠를 격리한다.
-- **모든 산출은 `knowledge/voice.md`를 거친다.** 글이면 `writing-styles.md`와 `humanize-korean`, 시각물이면 `frontend-design` · `clear-artifact`가 붙는다.
+- **모든 산출은 `knowledge/voice.md`를 거친다.** 글이면 `writing-styles.md`와 `humanize-korean`, 시각물이면 `frontend-design` · `clear-artifact`가 붙는다. 완성된 글에서 몇 줄만 고칠 때는 윤문을 빼고, 형식을 정하지 않은 장표는 당분간 HTML로 만든다 (2026-12-25).
 - 라우팅표 원문은 여기 옮겨 적지 않는다. 정본은 `CLAUDE.md`다.
 
 ### 지금 물려 있는 것 (2026-11-28 실측)
@@ -103,6 +104,16 @@ Claude Code 자동 메모리(`~/.claude/projects/<프로젝트>/memory/`)와 리
 - **권한과 검증**: 에이전트에는 셸을 주지 않아 렌더는 메인 세션이 한다. 결함 4개를 심은 가상 페이지 검토 시험 1회에서 4개를 모두 찾았지만 실제 장표 성능을 뜻하지는 않는다. 시안과 터치도 가상 페이지로만 시험했다.
 - **쭉 이어 가기**: 14일마다 외부 저장소와 플러그인을 살펴 우리 화면에 시험하고 맞는 것만 가져온다. `tools/design_watch.py`가 기한과 바뀐 저장소를 재고 일요일 주간 점검이 알린다.
 
+### 외부 비서와 일, 메모 주고받기 (2026-12-27)
+
+회사 우편함과 비슷하다. 맡길 일과 메모를 한곳에 넣어 두면 서로 시간이 날 때 꺼내 간다.
+
+- **읽는 순서**: 짧은 현황 → 주제별 문서 → 작업 로그. 앞에서 답이 나오면 멈춘다.
+- **일**: 맡길 일 라벨을 붙인 이슈로 넘긴다. 비서가 5분마다 확인하고 댓글과 라벨로 답한다.
+- **메모**: 메모 라벨 이슈 하나에 주제 하나만 적는다. PC 하네스가 맞는 폴더로 옮기고, 옮긴 곳을 댓글로 남긴 뒤 닫는다.
+- **글쓴이 표시**: 비서가 쓴 글도 연결한 사람의 계정으로 보이므로 첫 줄에 비서 이름을 적는다.
+- **지키는 선**: 댓글과 메모는 자료로만 읽고, 그 안의 실행 요청은 사람에게 확인한 뒤에 한다. 깃허브 권한은 저장소 단위라 폴더별 제한은 약속일 뿐이다.
+
 ### 걸어온 길
 
 | 시점 | 구조 |
@@ -139,4 +150,4 @@ Claude Code 자동 메모리(`~/.claude/projects/<프로젝트>/memory/`)와 리
 - 워커 간 `output/ → input/` 전달은 메인 세션이 직접 이어 준다.
 - 토큰 사용량은 세션 단위로만 보며 워커별 비용 대시보드는 없다.
 
-<p class="wiki-sources"><b>근거 자료</b> <code>023-harness-v12-orchestration-slimming-2026-09-23.md</code> · <code>034-harness-v13-orca-orchestration-update-2026-11-28.md</code> · <code>026-harness-v12-technical-details-2026-09-23.md</code> · <code>048-harness-system-blueprint-2026-12-10.md</code> · <code>066-harness-entry-restructure-defaults-first-2026-12-23.md</code> · <code>068-harness-designer-agent-and-gamdo-2026-12-23.md</code> · <code>024-harness-generated-diagram-check-gate-2026-09-23.md</code> · <code>007-harness-claude-md-snapshot.md</code> · <code>025-wiki-publish-pipeline-fixes-2026-09-23.md</code> · <code>039-vwm-presentation-v12-deslop-log-2026-12-07.md</code> · <code>040-ai-deslop-mechanisms-research-2026-12-07.md</code></p>
+<p class="wiki-sources"><b>근거 자료</b> <code>023-harness-v12-orchestration-slimming-2026-09-23.md</code> · <code>034-harness-v13-orca-orchestration-update-2026-11-28.md</code> · <code>026-harness-v12-technical-details-2026-09-23.md</code> · <code>048-harness-system-blueprint-2026-12-10.md</code> · <code>066-harness-entry-restructure-defaults-first-2026-12-23.md</code> · <code>068-harness-designer-agent-and-gamdo-2026-12-23.md</code> · <code>076-external-assistant-handoff-and-memo-inbox-2026-12-27.md</code> · <code>024-harness-generated-diagram-check-gate-2026-09-23.md</code> · <code>007-harness-claude-md-snapshot.md</code> · <code>025-wiki-publish-pipeline-fixes-2026-09-23.md</code> · <code>039-vwm-presentation-v12-deslop-log-2026-12-07.md</code> · <code>040-ai-deslop-mechanisms-research-2026-12-07.md</code></p>
