@@ -12,13 +12,14 @@ tags:
   - 최적화
 work_tools: [Claude Code, Codex, Python, Mermaid]
 header:
-  teaser: /assets/images/header-banner.png
-  overlay_image: /assets/images/header-banner.png
-  overlay_filter: 0.5
+  teaser: /assets/images/covers/harness-v12-slimming.webp
 excerpt: "반년 동안 불어난 Claude Code 하네스를 실측으로 진단해 워커 14→9개, 세션 고정 로딩 −31%로 줄이고, 다시 불어나지 않게 스스로 재는 점검기까지 만든 기록."
 ---
 
-<div class="mc-cover" markdown="0"><span class="mc-cover-kicker">Case Study · Henry's Agentic System v12</span><div class="mc-cover-title">줄였더니 더 잘 돌아간다</div><div class="mc-cover-subtitle">반년 동안 감으로 쌓은 AI 하네스를 실측으로 걷어낸 기록</div></div>
+<figure style="margin:0 0 1.6rem;">
+  <img src="/assets/images/posts/harness-v12-slimming/office-flow-diorama.webp" alt="접수대부터 검수대와 서가까지 이어지는 개인 AI 하네스 사무실 디오라마" style="width:100%;border-radius:10px;display:block;" loading="eager">
+  <figcaption style="margin-top:0.5rem;font-size:0.85rem;color:#5a6573;">반년 동안 불어난 AI 사무실의 흐름을 한 장으로 다시 정리한 구조 디오라마.</figcaption>
+</figure>
 
 > **3줄 요약**
 > - 반년 동안 불어난 내 Claude Code 하네스를 **재 봤더니**, 워커 14개 중 6개는 산출물이 거의 없었고, Codex용 복사본 정의 40개 중 30개가 원본과 어긋나 있었다.

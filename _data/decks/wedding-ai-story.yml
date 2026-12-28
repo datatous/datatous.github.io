@@ -11,10 +11,9 @@ cards:
       AI랑 <em>다 했다</em>ㅋㅋ
     visual:
       kind: "photo"
-      src: "/assets/images/cards/wedding-ai-story/scene-song-1.webp"
-      alt: "본식에서 튼 축가 영상 장면. 손글씨로 ‘언젠가 그대에게 준 눈부신 꽃다발’과 꽃다발 그림"
-      pos: "50% 14%"
-      whole: true
+      src: "/assets/images/cards/wedding-ai-story/scene-cover.webp"
+      alt: "네이비 리넨 위에 리본으로 묶은 청첩장 봉투와 작은 흰 꽃다발, 연필"
+      pos: "50% 42%"
 
   - title: |
       내 AI 플래너부터

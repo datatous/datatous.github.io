@@ -13,9 +13,7 @@ tags:
   - 자동화
 work_tools: [Orca, Claude Code, Codex, Antigravity]
 header:
-  teaser: /assets/images/header-banner.png
-  overlay_image: /assets/images/header-banner.png
-  overlay_filter: 0.5
+  teaser: /assets/images/covers/orchestration-role-split.webp
 excerpt: "일 하나마다 새 AI 창을 띄웠더니 비용과 열린 탭만 늘어났다. 혼자 끝낼 일은 지금 창에서 바로 처리하고 진짜 분업이 필요할 때만 도구의 오케스트레이션에 맡기기로 바꾼 기록."
 ---
 
