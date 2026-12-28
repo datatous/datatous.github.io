@@ -554,8 +554,8 @@ video.sunset-sea { opacity: 0; transition: opacity .9s var(--ease); }
   .panel--memo .panel-copy :is(h2, h3) { top: 24px; left: 16px; font-size: 2.6rem; }
   .panel--memo .panel-copy p { top: 82px; left: 17px; }
   .panel--memo .doc { top: 130px; }
-  .panel--memo .doc-title { margin-bottom: 11cqw; }
-  .panel--memo .memo { top: calc(130px + 520px * .335); }
+  .panel--memo .doc-title { margin-bottom: 18px; }
+  .panel--memo .memo { top: 386px; }
   .scene { height: clamp(560px, calc(100svh - 59px), 720px); --edge: 16px; }
   .sunset { --sun: 168px; --x: 50cqw; --y: 52cqh; --hill: 36cqh; }
   .sunset-copy { top: 32px; transform: none; }
