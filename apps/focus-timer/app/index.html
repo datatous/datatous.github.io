@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg">
 <link rel="apple-touch-icon" href="icon-192.png">
-<meta name="app-version" content="1.2.0">
+<meta name="app-version" content="1.3.0">
 <style>
 *{box-sizing:border-box}
 body{margin:0;display:grid;place-items:center;min-height:100vh;background:#dad9d3;color:#1c2925;font:15px "Segoe UI","Malgun Gothic",sans-serif;user-select:none}
@@ -26,7 +26,7 @@ header{height:63px;display:flex;align-items:center;padding:0 17px 0 27px;-webkit
 header b{display:flex;align-items:center;gap:10px;margin-right:auto;font:600 12px "Segoe UI";letter-spacing:3px}
 header b:before{content:'';width:16px;height:16px;border-radius:50%;background:linear-gradient(#f46236 46%,transparent 46% 56%,#243f37 56%)}
 header button,#expand{width:35px;height:35px}
-body:not(.native) header button,[hidden]{display:none!important}
+body:not(.native) :is(#mini,#quit),[hidden]{display:none!important}
 #clock{font:500 clamp(76px,24vw,98px)/1.12 "Segoe UI",sans-serif;letter-spacing:-.065em;font-variant-numeric:tabular-nums;padding-right:.065em;margin:2px auto 14px}
 #sky{width:100%;position:absolute;bottom:0;left:0;pointer-events:none}
 #presets{display:flex;justify-content:center;gap:6px}
@@ -49,11 +49,11 @@ body:not(.native) header button,[hidden]{display:none!important}
 #focusDialog{width:min(290px,92vw)}
 #focusDialog label{display:block;margin:14px auto 6px;font-size:13px;color:#455952}
 #focusMinutes{width:96px;font:600 32px "Segoe UI";background:transparent;color:inherit;text-align:center;border:0;border-bottom:2px solid #285441}
-#guard{margin-top:12px;font-size:13px;height:34px;padding:0 10px;color:#455952;gap:8px}
-#guard i{width:30px;height:18px;border-radius:10px;background:#87938d;padding:3px}
-#guard i:before{content:'';display:block;width:12px;height:12px;border-radius:50%;background:white}
-#guard[aria-checked=true] i{background:#285c48}
-#guard[aria-checked=true] i:before{margin-left:12px}
+#guard,#repeat{margin-top:12px;font-size:13px;height:34px;padding:0 10px;color:#455952;gap:8px}
+#guard i,#repeat i{width:30px;height:18px;border-radius:10px;background:#87938d;padding:3px}
+#guard i:before,#repeat i:before{content:'';display:block;width:12px;height:12px;border-radius:50%;background:white}
+#guard[aria-checked=true] i,#repeat[aria-checked=true] i{background:#285c48}
+#guard[aria-checked=true] i:before,#repeat[aria-checked=true] i:before{margin-left:12px}
 #compact{width:196px;height:58px;background:#16342e;color:#fff;border-radius:18px;align-items:center;justify-content:space-evenly;display:flex;-webkit-app-region:drag}
 #small{font:600 23px "Segoe UI";font-variant-numeric:tabular-nums}
 #smallToggle{width:34px;height:34px;background:#faf8ee;color:#18322a}
@@ -102,6 +102,7 @@ main:has(#reset:not([hidden]))~#web button{display:none}
 </style>
 <main>
 <header><b>FOCUS</b>
+<button id="volume"><svg width="18" height="18" viewBox="0 0 20 20" stroke="currentColor" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 7.8v4.4h2.7L9 15.5v-11L5.2 7.8z" fill="currentColor"/><path data-level="1" d="M11.5 8.3q1.1 1.7 0 3.4"/><path data-level="2" d="M13.7 6.4q2.6 3.6 0 7.2"/><path data-level="3" d="M15.9 4.5q4 5.5 0 11"/><path data-level="0" d="M12.5 7.8l4.4 4.4M16.9 7.8l-4.4 4.4"/></svg></button>
 <button id="mini" aria-label="작은 창" title="작은 창"><svg width="18" height="18" viewBox="0 0 20 20" stroke="currentColor" fill="none" stroke-width="1.5"><rect x="2" y="3" width="16" height="14" rx="3"/><rect x="10" y="10" width="5" height="4" rx=".5" fill="currentColor"/></svg></button>
 <button id="quit" aria-label="닫기"><svg width="18" height="18" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.5"><path d="M5 5L15 15M15 5L5 15"/></svg></button></header>
 <div id="clock" role="timer"></div>
@@ -110,6 +111,7 @@ main:has(#reset:not([hidden]))~#web button{display:none}
 <div id="status" hidden></div>
 <button id="guard" role="switch" title="집중이 끝나면 이 창에 휴식 화면을 띄워요. ×나 Esc를 3초간 누르면 끝낼 수 있어요.">휴식 화면<i></i></button>
 <button id="setup" aria-label="휴식 시간과 화면 설정"></button>
+<button id="repeat" role="switch" title="휴식이 끝나면 다음 집중을 바로 시작해요.">반복<i></i></button>
 <svg id="sky" viewBox="0 0 404 264" aria-hidden="true">
 <defs>
 <linearGradient id="sunset" x2="0" y2="1"><stop stop-color="#ff8047"/><stop offset="1" stop-color="#ed4827"/></linearGradient>
@@ -303,19 +305,24 @@ function focusTimer() {
   let scene = saved.scene ?? -1;
   let start = saved.start || Date.now();
   if (resting && scene < 0) scene = 0;
+  let repeat = saved.repeat ?? false;
+  let level = saved.level ?? (legacy.muted ? 0 : 2);
   let mini = false;
   let sound;
   function save() {
-    try {localStorage.setItem(key, JSON.stringify({minutes,custom,enabled,remaining,deadline,resting,durations,mode,routine,scene,start}));} catch {}
+    try {localStorage.setItem(key, JSON.stringify({minutes,custom,enabled,remaining,deadline,resting,durations,mode,routine,scene,start,repeat,level}));} catch {}
   }
-  function chime(cue = false) {
-    if (!sound || legacy.muted) return;
+  const levels = [['끔',0],['작게',.03],['보통',.07],['크게',.16]];
+  // One soft tone for stretch cues, rising when focus ends, falling when the rest ends.
+  function chime(kind = 'rest') {
+    if (!level) return;
+    try {sound ||= new AudioContext(); sound.resume();} catch {return;}
     const t = sound.currentTime;
-    for (const [pitch,offset] of (cue ? [[660,0]] : [[523,0],[784,.24]])) {
+    for (const [pitch,offset] of ({cue:[[660,0]], rest:[[523,0],[784,.24]], focus:[[784,0],[523,.24]]})[kind]) {
       const tone = sound.createOscillator(), gain = sound.createGain();
       tone.frequency.value = pitch;
       gain.gain.setValueAtTime(0,t+offset);
-      gain.gain.linearRampToValueAtTime(.14*(legacy.volume ?? 45)/100,t+offset+.02);
+      gain.gain.linearRampToValueAtTime(levels[level][1],t+offset+.02);
       gain.gain.exponentialRampToValueAtTime(.0001,t+offset+1.8);
       tone.connect(gain).connect(sound.destination);
       tone.start(t+offset); tone.stop(t+offset+2);
@@ -326,6 +333,14 @@ function focusTimer() {
     remaining = minutes*60000;
     $('#rest').hidden = true;
     save(); render();
+  }
+  function finishRest() {
+    // Skip both when the rest ran out while the computer slept.
+    const present = resting && Date.now() < resting+5000;
+    const natural = present && Date.now() >= resting-1500;
+    reset();
+    if (natural) chime('focus');
+    if (present && repeat && enabled) toggle();
   }
   function toggle() {
     if (resting) return;
@@ -346,8 +361,8 @@ function focusTimer() {
     const kind = Math.floor(scene/4);
     returnCues = returnCueOffsets(kind).map(offset => start + offset);
     if (resting <= Date.now()) return reset();
-    if (api) api.rest(resting,scene,start).then(ok => {if (!ok) reset();}).catch(() => showRest(resting,reset,scene,start));
-    else showRest(resting,reset,scene,start);
+    if (api) api.rest(resting,scene,start).then(ok => {if (!ok) reset();}).catch(() => showRest(resting,finishRest,scene,start));
+    else showRest(resting,finishRest,scene,start);
   }
   function tick() {
     if (deadline && Date.now() >= deadline) {
@@ -370,7 +385,7 @@ function focusTimer() {
     const ms = deadline ? deadline-Date.now() : remaining;
     if (resting) {
       while (returnCues.length && Date.now() >= returnCues[0]) {
-        if (Date.now()-returnCues.shift() < 800) chime(true);
+        if (Date.now()-returnCues.shift() < 800) chime('cue');
       }
       return;
     }
@@ -388,7 +403,14 @@ function focusTimer() {
     $('#reset').hidden = !active;
     $('#guard').setAttribute('aria-checked',enabled);
     $('#setup').textContent = duration()+'분 · '+modes[mode];
-    $('#setup').hidden = !enabled;
+    $('#setup').hidden = $('#repeat').hidden = !enabled;
+    $('#repeat').setAttribute('aria-checked',repeat);
+    $('#volume').title = '소리 '+levels[level][0];
+    $('#volume').setAttribute('aria-label','소리 '+levels[level][0]+', 눌러서 바꾸기');
+    document.querySelectorAll('#volume [data-level]').forEach(p => {
+      const n = Number(p.dataset.level);
+      p.style.display = (level ? n && n<=level : !n) ? '' : 'none';
+    });
     [...document.querySelectorAll('#presets > button')].forEach((b,i) => b.setAttribute('aria-pressed',minutes===sessions[i]));
     $('#useFocus').hidden = !custom;
     $('#useFocus').textContent = custom ? custom+'분' : '';
@@ -427,6 +449,8 @@ function focusTimer() {
     routine = $('#routine').selectedIndex;
     save(); render();
   };
+  $('#repeat').onclick = () => { repeat = !repeat; save(); render(); };
+  $('#volume').onclick = () => { level = (level+1)%levels.length; save(); render(); chime(); };
   $('#guard').onclick = () => { enabled = !enabled; save(); render(); };
   [...document.querySelectorAll('#presets > button')].forEach((b,i) => b.onclick = () => {minutes=sessions[i]; reset();});
   const focusDialog = $('#focusDialog');
@@ -457,7 +481,7 @@ function focusTimer() {
     $('#quit').onclick = api.close;
     $('#mini').onclick = $('#expand').onclick = async () => {await api.setMini(!mini); mini=!mini; render();};
     api.onMini(value => {mini=value; render();});
-    api.onFinish(reset);
+    api.onFinish(finishRest);
   }
   if (resting) startRest();
   else render();

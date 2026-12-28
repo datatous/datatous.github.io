@@ -1,6 +1,14 @@
 {
   "focus-timer": [
     {
+      "version": "1.3.0",
+      "date": "2026-12-28",
+      "text": "숲을 햇살이 드는 침엽수림으로 바꾸고, 스트레칭 네 동작을 캐릭터가 화살표에 맞춰 보여 주도록 했어요. 메인 화면에서 알림 음량과 반복 여부도 정할 수 있어요.",
+      "size": "38MB",
+      "sha256": "14697d253ea61f8ca9389ca1a5912d2dd69676737ec26656e0bbceb49918ad81",
+      "url": "https://github.com/datatous/datatous.github.io/releases/download/focus-timer-v1.3.0/Focus-1.3.0-windows.zip"
+    },
+    {
       "version": "1.2.0",
       "date": "2026-12-25",
       "text": "이름을 Focus로 정했어요. 살짝 기울어 있던 바다 수평선을 바로잡고, 휴식 설정에서 버전을 볼 수 있게 했어요.",
