@@ -32,6 +32,14 @@
   ],
   "html-review": [
     {
+      "version": "1.1.0",
+      "date": "2026-12-28",
+      "text": "슬라이드에서 영역을 드래그하고 수정 유형을 여러 개 고르면 메모가 자동으로 채워져요. 직접 고친 HTML과 수정 전후를 검토본 하나에 저장해요.",
+      "size": "37KB",
+      "sha256": "cd2b19bc440930f828f147b4aef3df6055749bd658b517f299fb59871ab0d73d",
+      "url": "https://github.com/datatous/datatous.github.io/releases/download/html-review-v1.1.0/HTML-review-1.1.0.html"
+    },
+    {
       "version": "1.0.1",
       "date": "2026-12-25",
       "text": "화면에 적힌 이름을 HTML 검토실로 맞추고, 메모 칸 아래에서 버전을 볼 수 있게 했어요.",

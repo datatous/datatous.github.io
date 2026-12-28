@@ -1,64 +1,713 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>HTML 검토실</title><meta name="description" content="HTML 화면에 메모를 찍어 파일 하나로 저장하는 도구"><meta name="app-version" content="1.0.1">
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="app-version" content="1.1.0">
+<title>HTML 검토실</title><meta name="description" content="HTML 문구를 고치고 영역별 메모와 함께 검토본 한 파일로 저장하는 도구">
 <style>
-*{box-sizing:border-box}body{margin:0;background:#eceee9;color:#222823;font:14px/1.55 "Malgun Gothic",system-ui,sans-serif;word-break:keep-all}button,label,input,textarea{font:inherit;color:inherit}button,.btn{border:1px solid #d6dbd5;border-radius:7px;padding:8px 13px;background:white;cursor:pointer}button:hover,.btn:hover{border-color:#739e32}button:disabled{opacity:.45;cursor:default}header,.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{background:#1d2623;color:white;padding:13px 20px}header b{font:600 19px Arial;letter-spacing:-.7px}header i{color:#ccf385}header .btn{background:#333d39;border-color:#555f59}.grow{flex:1;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}#save,.primary{background:#cef68b;color:#192419;border-color:transparent;font-weight:bold}main{display:grid;grid-template-columns:minmax(0,1fr) 308px;height:calc(100dvh - 66px)}section{display:flex;flex-direction:column;min-height:0;padding:14px;gap:12px;min-width:0}.stage{flex:1;position:relative;min-height:0}iframe{width:100%;height:100%;background:white;border:0;box-shadow:0 3px 16px #20362014}aside{background:white;padding:20px;overflow:auto;border-left:1px solid #d8ddd6}small,#name{font-size:12px;color:#657268}#name{color:#c6cec7}h2{font-size:18px;margin:0 0 12px}p{margin:8px 0 16px}#empty{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;background:radial-gradient(#c7cfc5 .7px,transparent 1px) 0 0/16px 16px;text-align:center;padding:16px}h1{font-size:clamp(21px,3vw,36px);letter-spacing:-.05em;margin:14px 0 0}.symbol{background:#233529;color:#cafc82;font:38px/70px monospace;width:70px;border-radius:21px;transform:rotate(-7deg)}[hidden]{display:none!important}.active,.black{background:#23342c;color:#fff;border-color:transparent}textarea{width:100%;resize:vertical;padding:10px;border:1px solid #bdc8bb;border-radius:6px;margin:8px 0}#target{font-size:13px;color:#31553d;overflow-wrap:anywhere}#list{margin-top:16px}.item{padding:14px 0;border-top:1px solid #dce2db;overflow-wrap:anywhere}.item button{padding:4px 8px;font-size:12px}.item p{white-space:pre-wrap;margin:8px 0}.item b{color:#34623a}#status{font-size:12px;margin-top:16px;color:#475b48}.pin{position:absolute;background:#ffce49;color:#171b1a;width:27px;height:27px;border:2px solid white;box-shadow:0 1px 5px #0003;border-radius:50% 50% 50% 0;transform:translate(0,-100%);padding:0;font:bold 13px Arial}.stage{overflow:hidden}.row button{font-size:13px}#file{max-width:100%}.btn:focus-within{outline:2px solid #7584ff}input[type=file]{position:absolute;width:1px;opacity:0}#why{font-size:12px;color:#526258}.hint{padding-top:16px;margin-top:20px;border-top:1px solid #ddd;font-size:12px;color:#657268}
-@media(max-width:760px){main{display:block;height:auto}header{padding:10px;gap:6px}header b{font-size:15px}header #name{order:4;flex-basis:100%}header button,.btn{padding:7px;font-size:12px}section{height:59dvh;padding:8px}.row{gap:5px}.row button{padding:7px}aside{padding:14px}.stage{min-height:200px}#why{display:none}}
-</style></head><body>
-<header><b><i>///</i> HTML 검토실</b><span class="grow" id="name"></span><label class="btn">HTML 열기<input type="file" id="file" accept=".html,.htm"></label><button id="save" disabled>검토본 저장 ↓</button></header>
-<main><section><div class="row"><button id="mark" class="active">＋ 메모 찍기</button><button id="view">화면 탐색</button><button id="fit">장표 맞춤</button><small id="why">수정할 곳을 클릭하세요.</small></div>
-<div class="stage"><iframe title="검토할 문서" sandbox="allow-scripts" referrerpolicy="no-referrer"></iframe><div id="empty"><div class="symbol">⌖</div><h1>어디를 고칠까요?</h1><p>HTML 파일을 여기에 놓거나 위에서 열어 주세요.</p><button class="black" id="sample">예시 문서로 시작 →</button></div></div></section>
-<aside><h2>수정 메모　<span id="num">0</span></h2><div id="target">화면에서 지점을 선택하세요.</div><textarea id="memo" rows="4" placeholder="예) 이 제목을 두 줄로 나누고 오른쪽 그래프를 키워 주세요." disabled></textarea><div class="row"><button class="black" id="add" disabled>메모 추가</button><button id="cancel" hidden>취소</button></div><div id="status" role="status"></div><div id="list"></div><div class="hint">고정 폭 문서는 장표 맞춤으로 1600px 너비에서 보세요. 검토본을 저장한 뒤 AI에 파일을 첨부하고 “메모를 반영해 최종 HTML로 만들어 줘”라고 요청하세요. 원본과 메모가 한 파일에 담깁니다.<br><br>신뢰하는 UTF-8 단일 HTML을 사용하세요. 외부 리소스는 차단하며 원본에 포함된 스크립트는 격리된 화면에서 실행합니다.<br><br><span id="version"></span></div></aside></main>
+*{box-sizing:border-box}
+:root{--ink:#1d302a;--muted:#52675e;--line:#dce3de;--green:#236047;--lime:#cef68b;--paper:#f5f7f5}
+body{margin:0;background:#e8ede9;color:var(--ink);font:14px/1.5 Pretendard,"Malgun Gothic",system-ui,sans-serif;word-break:keep-all;height:100dvh;display:flex;flex-direction:column}
+button,input,label,textarea{color:inherit;font:inherit}
+button,.btn{cursor:pointer;border:1px solid #cdd7cf;background:white;border-radius:6px;padding:7px 12px;font-size:13px;font-weight:600}
+button:enabled:hover,.btn:hover{border-color:var(--green);box-shadow:inset 0 0 0 1px var(--green)}
+button:disabled{opacity:.5;cursor:default}
+:focus-visible,.btn:focus-within{outline:3px solid #2584df;outline-offset:2px}
+[hidden]{display:none!important}
+header,.row,.tools,.modes{display:flex;align-items:center;gap:8px}
+header{background:#1d2b26;color:white;padding:12px 18px}
+header b{font-size:18px;letter-spacing:-.6px;margin-right:10px}
+header i{color:var(--lime);font:italic 800 22px Arial;letter-spacing:-2px;margin-right:5px}
+header button,.btn{background:#35463f;border-color:#597065}
+header button:enabled:hover,header .btn:hover{border-color:var(--lime);box-shadow:none}
+#file{position:absolute;width:1px;opacity:0}
+#name{font-size:13px;color:#d6dfda}
+.grow{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#save{background:var(--lime);color:var(--ink);border-color:transparent}
+main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 304px}
+main.deck{grid-template-columns:clamp(156px,15vw,224px) minmax(0,1fr) 304px}
+nav,aside{overflow:auto;background:white;padding:18px;min-width:0}
+nav{background:var(--paper);border-right:1px solid var(--line);padding:16px 12px}
+nav strong{display:block;margin:0 4px 14px}
+#slides{display:grid;gap:14px}
+.thumb{display:block;background:none;text-align:left;min-width:0;width:100%;padding:3px;border:0}
+.thumb .preview{position:relative;overflow:hidden;display:block;aspect-ratio:16/9;background:white;box-shadow:0 0 0 1px #ccd4ce;border-radius:3px}
+.thumb iframe{position:absolute;pointer-events:none;transform-origin:0 0;top:0;left:0}
+.thumb[aria-current=true] .preview{outline:3px solid var(--green);outline-offset:1px}
+.thumb[aria-current=true]{color:var(--green)}
+.thumb .row{margin-top:7px;font-size:12px;gap:5px}
+.count{background:#ffda79;color:#31250b;border-radius:10px;font:600 12px/18px Arial;padding:0 6px}
+section{min-height:0;min-width:0;display:flex;flex-direction:column}
+.tools{padding:10px 14px;border-bottom:1px solid var(--line);background:white;flex-wrap:wrap}
+.modes{background:#edf1ee;border-radius:7px;gap:1px;padding:3px}
+.modes button{background:none;border:0;padding:6px 13px}
+.modes button[aria-pressed=true],.primary{background:var(--ink);color:white}
+small,#status,.hint{font-size:12px;color:var(--muted)}
+#why{margin-left:4px}
+.stage{flex:1;min-height:0;margin:14px;overflow:hidden;position:relative}
+iframe{border:0;width:100%;height:100%;display:block;background:white}
+#empty{position:absolute;inset:0;background:radial-gradient(#c4cdc6 .8px,transparent 1px) 0 0/16px 16px #e8ede9;display:grid;place-content:center;text-align:center;justify-items:center;padding:15px}
+h1{font-size:clamp(23px,3vw,36px);letter-spacing:-.045em;margin:12px 0 0}
+#empty p{margin:8px 0 20px}
+#empty svg{width:68px;color:var(--green)}
+aside{border-left:1px solid var(--line);overflow-wrap:break-word}
+h2{font-size:18px;margin:0}
+#num{color:var(--green);margin-left:4px}
+#filter{font-size:12px;margin-left:auto;display:flex;align-items:center}
+#target{font-size:13px;margin:16px 0;color:var(--green)}
+fieldset{padding:0;border:0;margin:0;min-width:0}
+legend{font-weight:600;font-size:13px;margin-bottom:7px;padding:0}
+#types{display:grid;grid-template-columns:repeat(6,1fr);gap:4px}
+#types button,.item button{font-size:12px;padding:5px 9px}
+#types button{padding:7px 2px}
+#types [aria-pressed=true]{border-color:var(--green);color:#10402a;background:#e1f4e6}
+textarea{display:block;resize:vertical;padding:10px;width:100%;border:1px solid #bac8bf;border-radius:6px;margin:12px 0 9px}
+#status{margin:12px 0;min-height:18px}
+.item{padding:14px 0;border-top:1px solid var(--line)}
+.item b{font-size:13px;color:var(--green)}
+.item p{margin:7px 0 10px;white-space:pre-wrap}
+.item del,.item ins{display:block;padding:4px 8px;white-space:pre-wrap}
+.item del{background:#edf1ee;color:#506157;text-decoration:none;margin-top:7px}
+.item del:before{content:"수정 전　";font-size:12px}
+.item ins:before{content:"수정 후　";font-size:12px}
+.item ins{background:#e6f5e9;text-decoration:none;color:#185233;margin-bottom:10px}
+.hint{padding-top:15px;margin-top:12px;border-top:1px solid var(--line)}
+summary{cursor:pointer}
+.pin,.area{position:absolute;background:#ffce49;color:#171b1a;border:2px solid white;box-shadow:0 1px 5px #0003}
+.pin{width:27px;height:27px;border-radius:50% 50% 50% 0;padding:0;font:bold 13px Arial;z-index:2}
+.area{pointer-events:none;border:2px solid #dc8a00;background:#ffce4929;box-shadow:0 0 0 1px #fff9}
+.area.pending{border-style:dashed}
+@media(prefers-color-scheme: dark){:root:not([data-theme="light"]){--dark:1}}
+:root[data-theme="dark"]{--dark:1}
+html.dark{color-scheme:dark;--ink:#ebf2ee;--green:#a1dfb2;--muted:#c1d1c6;--line:#40534a;--paper:#202f28}
+.dark body,.dark #empty{background:#14211b}
+.dark aside,.dark .tools{background:#1c2a24}
+.dark .modes,.dark textarea,.dark aside button{background:#35463f;border-color:#597065}
+.dark .primary,.dark .modes button[aria-pressed=true]{background:var(--lime);color:#18291e}
+.dark .item del{background:#35463f;color:#d1dbd6}
+.dark .item ins{background:#264938;color:#c1f5d2}
+@media(max-width:940px){
+ main,main.deck{grid-template-columns:minmax(0,1fr) 266px}
+ main.deck{grid-template-rows:auto minmax(0,1fr)}
+ nav{grid-column:1/-1;padding:7px 10px;border-bottom:1px solid var(--line)}
+ nav strong{display:none}
+ #slides{display:flex;gap:10px}
+ .thumb{flex:0 0 114px}
+ aside{padding:14px}
+ .stage{margin:8px}
+ #why{display:none}
+}
+@media(max-width:720px){
+ body{height:auto}
+ main,main.deck{display:block}
+ section{height:54dvh;min-height:300px}
+ main.deck section{height:40dvh;min-height:255px}
+ header{padding:10px;flex-wrap:wrap;gap:6px}
+ header b{font-size:15px;margin:0 auto 0 0}
+ header i{font-size:17px}
+ header button,.btn{font-size:12px;padding:7px}
+ #name:not(:empty){order:5;flex-basis:100%}
+ .tools{padding:6px 9px}
+ .modes button{padding:6px 11px}
+ .thumb{flex-basis:98px}
+ #target{margin:10px 0}
+}
+</style>
+</head>
+<body>
+<header><b><i>///</i> HTML 검토실</b><span class="grow" id="name"></span>
+<label class="btn">HTML 열기<input type="file" id="file" accept=".html,.htm"></label>
+<button id="save" disabled>검토본 저장</button></header>
+<main>
+<nav hidden aria-label="슬라이드"><strong>슬라이드 <small id="page"></small></strong><div id="slides"></div></nav>
+<section>
+<div class="tools"><div class="modes" role="group" aria-label="작업 모드">
+<button id="view">보기</button><button id="mark" aria-pressed="true">메모</button><button id="edit">문구 수정</button>
+</div><small id="why"></small></div>
+<div class="stage">
+<iframe id="document" title="검토할 문서" sandbox="allow-scripts" referrerpolicy="no-referrer"></iframe>
+<div id="empty">
+<svg viewBox="0 0 72 60" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="55" height="42" rx="4" fill="white"/><path d="M14 16h33M14 25h18M14 34h12"/><path fill="#cef68b" d="M38 24h29v22H55L42 56V46h-4z"/></svg>
+<h1>어디를 고칠까요?</h1><p>HTML 파일을 여기에 놓거나 위에서 열어 주세요.</p>
+<button class="primary" id="sample">예시 문서 열기</button></div>
+</div></section>
+<aside>
+<div class="row"><h2>수정 메모 <span id="num">0</span></h2><label id="filter" hidden><input type="checkbox" id="only">현재 슬라이드만</label></div>
+<div id="target"></div>
+<fieldset><legend>수정 유형 <small>여러 개 선택 가능</small></legend><div id="types"></div></fieldset>
+<textarea aria-label="수정 메모" id="memo" rows="3" placeholder="어떻게 바꾸면 좋을까요?" disabled></textarea>
+<div class="row"><button class="primary" id="add" disabled>메모 추가</button><button id="cancel" hidden>취소</button></div>
+<div id="status" role="status"></div><div id="list"></div>
+<details class="hint"><summary>저장 방법과 지원 파일</summary>
+<p>검토본 한 파일에 원본과 직접 고친 HTML, 메모를 함께 저장해요. 삭제를 선택하면 삭제 요청만 메모에 남아요.</p>
+<p>신뢰하는 UTF-8 단일 HTML을 열어 주세요. 외부 파일은 불러오지 않아요.</p><span id="version"></span></details>
+</aside></main>
 <script type="application/json" id="studio-review-v1">null</script>
 <script>
-const $=s=>document.querySelector(s),frame=$('iframe'),base='<!doctype html>\n'+document.documentElement.outerHTML;
-let fit=false;function resizeFrame(){const s=fit?Math.min(1,$(".stage").clientWidth/1600):1;frame.style.width=100/s+"%";frame.style.height=100/s+"%";frame.style.transformOrigin="top left";frame.style.transform="scale("+s+")";frame.dataset.scale=s;$("#fit").classList.toggle("active",fit);sync()}$("#fit").onclick=()=>{fit=!fit;resizeFrame()};addEventListener("resize",resizeFrame);let doc=null,dirty=false,mode=true,point=null,index=-1,ready=false;
-$('#version').textContent='버전 '+$('meta[name=app-version]').content;
-const say=t=>$('#status').textContent=t;
-const example=`<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>업무 개선 실험</title><style>*{box-sizing:border-box}body{margin:0;padding:6vw;background:#fdfbf4;color:#123936;font:16px/1.5 system-ui;word-break:keep-all}header,footer{display:flex;justify-content:space-between;border-top:2px solid;padding-top:12px;font:bold 12px monospace}h1{font-size:clamp(28px,5.7vw,70px);line-height:1.17;letter-spacing:-.055em;margin:7vw 0 2vw}p{color:#4a625d}section{margin:6vw 0}div{display:flex;align-items:center;gap:12px;margin:16px 0;font-weight:bold}i{display:block;height:clamp(28px,5vw,62px);background:repeating-linear-gradient(115deg,#a5bab1 0 4px,#ebeee4 4px 7px);width:62%}div+div i{width:24.8%;background:#f56836}footer{margin-top:6vw;font:13px system-ui}</style><header>FIELD STUDY　/　01 <span>예시 데이터</span></header><h1>보고서 초안 작성 시간이<br>60% 줄었습니다</h1><p>영업팀은 회의록에서 핵심 내용을 추려 주간 보고서의 첫 초안을 만들었습니다.</p><section><div>기존<i></i>50분</div><div>도입 후<i></i>20분</div></section><footer>영업팀 업무 개선 실험<span>01 / 01</span></footer></html>`;
-function bridge(){
- let marking=true,notes=[],pending=false;
+const $=s=>document.querySelector(s), frame=$('#document');
+const base='<!doctype html>\n'+document.documentElement.outerHTML;
+const example=`<!doctype html><html lang="ko"><meta charset="utf-8"><title>업무 개선 실험</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#e8ede9;color:#143c36;font:2vw/1.5 system-ui;word-break:keep-all;scroll-snap-type:y mandatory}
+html{scroll-snap-type:y mandatory}.page{height:100vh;display:grid;place-items:center}
+.slide{width:min(100vw,177.77vh);aspect-ratio:16/9;container-type:inline-size;background:#fffefa;position:relative;overflow:hidden}
+header,footer{position:absolute;left:6%;right:6%;display:flex;justify-content:space-between;font-size:1.6cqw}
+header{top:8%;border-top:2px solid;padding-top:1.4cqw;font-weight:700}footer{bottom:7%}
+h1,h2{font-size:5.2cqw;line-height:1.23;letter-spacing:-.05em;margin:0;position:absolute;top:24%;left:6%}
+p{position:absolute;left:6%;top:57%;font-size:2.2cqw;color:#49645e}
+em{color:#cc4c20;font-style:normal}
+.chart{position:absolute;left:6%;top:43%;width:88%;font-size:2.3cqw}
+.chart div{display:flex;align-items:center;gap:2cqw;margin:2cqw 0}
+b{width:12%}i{height:4cqw;background:#95b1a4;width:60%}.chart div+div i{background:#db602c;width:24%}
+.cover{background:#143c36;color:#f5ffed}.cover p{color:#c0e3d2}.cover h1{font-size:6.3cqw}
+</style>
+<div class="page"><section class="slide cover"><header>FIELD STUDY　/　01 <span>예시 데이터</span></header><h1>영업팀의 주간 보고서,<br>초안 작성 시간을 줄이는 법</h1><p>회의록에서 핵심 내용을 추려 보고서 초안을 만들었어요.</p><footer>업무 개선 실험<span>01 / 03</span></footer></section></div>
+<div class="page"><section class="slide"><header>FIELD STUDY　/　02 <span>예시 데이터</span></header><h2>초안 작성 시간이 <em>60%</em> 줄었어요</h2><div class="chart"><div><b>기존</b><i></i>50분</div><div><b>도입 후</b><i></i>20분</div></div><footer>업무 개선 실험<span>02 / 03</span></footer></section></div>
+<div class="page"><section class="slide"><header>FIELD STUDY　/　03 <span>예시 데이터</span></header><h2>남은 30분은<br>내용 검토에 썼어요</h2><p>담당자가 수치와 출처를 확인하고 빠진 결정을 덧붙였어요.</p><footer>업무 개선 실험<span>03 / 03</span></footer></section></div>`;
+
+// A patch addresses one text node, so inline styles, links and sibling nodes survive.
+function applyText(root,n,undo=false){
+ let el;
+ try{el=root.querySelector(n.selector)}catch{return false}
+ if(!el||!root.body.contains(el)||el.closest('script,style,textarea,noscript,iframe,template,object,embed'))return false;
+ const text=el.childNodes[n.node],from=undo?n.after:n.before,to=undo?n.before:n.after;
+ if(text?.nodeType!==3||text.data!==from)return false;
+ text.data=to;
+ return true;
+}
+
+// This runs inside the source document's opaque-origin sandbox.
+function bridge(patch){
  const send=(kind,value)=>parent.postMessage({kind,value},'*');
- function capture(el,x,y){let r=el.getBoundingClientRect(),path=[],a=el;
- while(a&&a.nodeType===1){path.unshift(a.localName+':nth-child('+(Array.prototype.indexOf.call(a.parentNode.children,a)+1)+')');a=a.parentElement}
- return {slide:el.closest(".slide")?.id||"",selector:path.join(' > '),id:el.id||'',text:(el.innerText||el.getAttribute('alt')||'').trim().slice(0,160),x:(x-r.left)/(r.width||1),y:(y-r.top)/(r.height||1),viewport:[innerWidth,innerHeight],scroll:[scrollX,scrollY]}}
- function pos(n){let a;try{a=document.querySelector(n.selector)}catch{}if(!a||a.closest('[aria-hidden=true]'))return null;let r=a.getBoundingClientRect();return r.width&&r.height?[r.left+r.width*n.x,r.top+r.height*n.y]:null}
- function refresh(){if(!pending){pending=true;requestAnimationFrame(()=>{pending=false;send('positions',notes.map(pos))})}}
- addEventListener('message',e=>{if(e.source!==parent)return;let m=e.data;if(m.kind==='sync'){notes=m.notes;marking=m.mark;refresh()}if(m.kind==='goto'){let a=document.querySelector(m.note.selector);if(a&&a.closest('.slide')&&document.querySelector('#nav-next')&&document.querySelector('#nav-prev')){
-const slides=[...document.querySelectorAll('.slide')],cur=slides.findIndex(s=>s.classList.contains('active')),to=slides.indexOf(a.closest('.slide'));
-if(cur>=0&&to>=0)for(let j=0;j<Math.abs(to-cur);j++)document.dispatchEvent(new KeyboardEvent('keydown',{key:to>cur?'ArrowRight':'ArrowLeft',bubbles:true}));
-}if(a)a.scrollIntoView({block:'center',inline:'center'});refresh()}});
- for(let type of ['pointerdown','mousedown','click','submit'])addEventListener(type,e=>{if(!marking)return;e.preventDefault();e.stopImmediatePropagation();if(type==='click')send('pick',capture(e.target,e.clientX,e.clientY))},true);
- new MutationObserver(refresh).observe(document.documentElement,{subtree:true,attributes:true,attributeFilter:['class','aria-hidden']});addEventListener('animationend',refresh,true);addEventListener('transitionend',refresh,true);addEventListener('scroll',refresh,true);addEventListener('resize',refresh);addEventListener('load',refresh);new ResizeObserver(refresh).observe(document.documentElement);send('ready',1)
+ let mode='mark',notes=[],slides=[],drag=null,editing=null,pending=false,active=-1;
+ let viewportHeight=innerHeight;
+ const locate=selector=>{try{return document.querySelector(selector)}catch{return null}};
+ const slideOf=el=>slides.findIndex(s=>s.contains(el));
+ const clamp=(v,max)=>Math.max(0,Math.min(max,v));
+ function capture(el,x,y){
+  const r=el.getBoundingClientRect(),path=[];
+  for(let a=el;a;a=a.parentElement){
+   path.unshift(a.localName+':nth-child('+(Array.prototype.indexOf.call(a.parentNode.children,a)+1)+')');
+  }
+  const page=slideOf(el);
+  return {slide:slides[page]?.id||'',page,selector:path.join(' > '),id:el.id||'',
+   text:(el.innerText||el.getAttribute('alt')||el.textContent||'').trim().slice(0,160),
+   x:(x-r.left)/(r.width||1),y:(y-r.top)/(r.height||1),viewport:[innerWidth,innerHeight],scroll:[scrollX,scrollY]};
+ }
+ function pos(n){
+  const el=locate(n.selector);
+  if(!el||el.closest('[aria-hidden=true]')||getComputedStyle(el).visibility==='hidden')return null;
+  const r=el.getBoundingClientRect();
+  if(!r.width||!r.height)return null;
+  return [r.left+r.width*n.x,n.kind==='edit'?r.top:r.top+r.height*n.y,r.width*(n.area?.width||0),r.height*(n.area?.height||0)];
+ }
+ function current(){
+  let best=-1,score=0;
+  slides.forEach((s,i)=>{
+   if(s.getAttribute('aria-hidden')==='true')return;
+   const r=s.getBoundingClientRect();
+   const size=Math.max(0,Math.min(innerHeight,r.bottom)-Math.max(0,r.top))*Math.max(0,Math.min(innerWidth,r.right)-Math.max(0,r.left));
+   if(size>score&&getComputedStyle(s).visibility!=='hidden'){best=i;score=size}
+  });
+  return best;
+ }
+ function refresh(){
+  if(pending)return;
+  pending=true;
+  requestAnimationFrame(()=>{
+   pending=false;
+   if(viewportHeight!==innerHeight&&slides[active]&&document.documentElement.scrollHeight>innerHeight){
+    slides[active].scrollIntoView({block:'center',behavior:'instant'});
+   }
+   viewportHeight=innerHeight;
+   const next=current();
+   if(next>=0&&next!==active){active=next;send('current',active)}
+   send('positions',notes.map(pos));
+  });
+ }
+ function jump(page,el){
+  const s=slides[page];
+  if(s){
+   const cur=slides.findIndex(a=>a.matches('.active,.present,[aria-hidden=false]'));
+   const hidden=a=>a.hidden||a.getAttribute('aria-hidden')==='true'||!a.offsetWidth||getComputedStyle(a).visibility==='hidden';
+   if(cur>=0&&cur!==page&&(hidden(s)||s.getBoundingClientRect().top===slides[cur].getBoundingClientRect().top)){
+    const next=page>cur,button=locate(next?'#nav-next':'#nav-prev');
+    for(let j=0;j<Math.abs(page-cur);j++){
+     if(button)button.click();
+     else document.dispatchEvent(new KeyboardEvent('keydown',{key:next?'ArrowRight':'ArrowLeft',bubbles:true}));
+    }
+    if(!s.matches('.active,.present')&&slides[cur].matches('.active,.present')){
+     const names=['active','present'].filter(name=>slides[cur].classList.contains(name));
+     for(const a of slides){
+      for(const name of names)a.classList.toggle(name,a===s);
+      if(a.hasAttribute('aria-hidden'))a.setAttribute('aria-hidden',String(a!==s));
+     }
+    }
+   }
+   if(s.hidden)slides.forEach(a=>a.hidden=a!==s);
+   if(s.style.display==='none')slides.forEach(a=>a.style.display=a===s?'block':'none');
+   s.scrollIntoView({block:'center',inline:'center',behavior:'instant'});
+  }
+  if(el&&(!s||s.getBoundingClientRect().height>innerHeight+1))el.scrollIntoView({block:'center',inline:'center',behavior:'instant'});
+  refresh();
+ }
+ function thumbnail(page){
+  const s=slides[page];
+  if(!s)return;
+  const visible=slides[active]||slides[0];
+  const w=s.offsetWidth||visible.offsetWidth||innerWidth,h=s.offsetHeight||visible.offsetHeight||w*9/16;
+  const copy=s.cloneNode(true);
+  copy.hidden=false;
+  copy.classList.remove('prev','past','future');
+  copy.classList.add('active');
+  copy.setAttribute('aria-hidden','false');
+  copy.style.cssText+=';display:'+(getComputedStyle(s).display==='none'?'block':getComputedStyle(s).display)+'!important;position:relative!important;inset:auto!important;visibility:visible!important;opacity:1!important;transform:none!important;margin:0!important;width:'+w+'px!important;height:'+h+'px!important';
+  let tree=copy;
+  for(let a=s.parentElement;a&&a!==document.body;a=a.parentElement){
+   const wrapper=a.cloneNode(false);
+   wrapper.style.cssText+=';display:block!important;position:static!important;transform:none!important;width:100%!important;height:100%!important;padding:0!important;margin:0!important';
+   wrapper.append(tree);tree=wrapper;
+  }
+  tree.querySelectorAll('script,iframe,object,embed,link,base,meta').forEach(a=>a.remove());
+  send('thumb',{page,w,h,html:tree.outerHTML,title:title(s)});
+ }
+ function title(s){return (s.querySelector('h1,h2,h3,[role=heading]')?.textContent||s.getAttribute('aria-label')||s.id||'슬라이드').trim().slice(0,80)}
+ function endEdit(cancel=false){
+  if(!editing)return;
+  const {box,text,n}=editing;
+  editing=null;
+  const value=box.innerText.replace(/\r?\n/g,' ');
+  box.replaceWith(text);
+  if(!cancel&&value!==n.before&&value!==n.initial){
+   delete n.initial;
+   text.data=value;
+   send('change',{...n,after:value});
+   thumbnail(n.page);
+  }
+  refresh();
+ }
+ function startEdit(e){
+  if(editing?.box.contains(e.target))return;
+  endEdit();
+  const caret=document.caretPositionFromPoint?.(e.clientX,e.clientY)?.offsetNode||
+    document.caretRangeFromPoint?.(e.clientX,e.clientY)?.startContainer;
+  let text=caret?.nodeType===3&&e.target.contains(caret)?caret:null;
+  if(!text?.data.trim())text=[...e.target.childNodes].find(a=>a.nodeType===3&&a.data.trim());
+  const el=text?.parentElement;
+  if(!el||!(el instanceof HTMLElement)||el.closest('script,style,textarea,noscript,iframe,template,select')){
+   send('notice','글자가 있는 곳을 클릭하세요.');return;
+  }
+  const n=capture(el,e.clientX,e.clientY);
+  n.node=Array.prototype.indexOf.call(el.childNodes,text);
+  n.before=text.data;
+  const box=document.createElement('span');
+  box.contentEditable='plaintext-only';
+  box.style.cssText='outline:2px solid #23855e!important;background:#aaffca40!important;white-space:pre-wrap!important;cursor:text!important';
+  box.textContent=n.before;
+  editing={box,text,n};
+  text.replaceWith(box);
+  n.initial=box.innerText.replace(/\r?\n/g,' ');
+  box.addEventListener('blur',()=>endEdit(),{once:true});
+  box.focus({preventScroll:true});
+  getSelection().selectAllChildren(box);
+ }
+ function rect(e){
+  const r=drag.anchor.getBoundingClientRect();
+  const x=clamp(e.clientX-r.left,r.width)+r.left,y=clamp(e.clientY-r.top,r.height)+r.top;
+  return [Math.min(x,drag.x),Math.min(y,drag.y),Math.abs(x-drag.x),Math.abs(y-drag.y)];
+ }
+ function abortDrag(){drag=null;send('drag',null)}
+ addEventListener('pointerdown',e=>{
+  if(mode==='view'||!e.isPrimary||e.button!==0||editing?.box.contains(e.target))return;
+  e.preventDefault();e.stopImmediatePropagation();
+  if(mode==='edit'){startEdit(e);return}
+  const el=e.target,anchor=slides[slideOf(el)]||document.documentElement;
+  drag={id:e.pointerId,x:e.clientX,y:e.clientY,el,anchor};
+  el.setPointerCapture(e.pointerId);
+ },true);
+ addEventListener('pointermove',e=>{
+  if(drag?.id===e.pointerId)send('drag',rect(e));
+ },true);
+ addEventListener('pointerup',e=>{
+  if(drag?.id!==e.pointerId)return;
+  const [x,y,w,h]=rect(e),{anchor,el}=drag;
+  abortDrag();
+  if(w<5||h<5){send('pick',capture(el,e.clientX,e.clientY));return}
+  const n=capture(anchor,x,y),r=anchor.getBoundingClientRect();
+  n.area={width:w/r.width,height:h/r.height};
+  n.text=(el.innerText||el.getAttribute('alt')||'').trim().slice(0,85);
+  send('pick',n);
+ },true);
+ for(const type of ['lostpointercapture','pointercancel'])addEventListener(type,e=>{
+  if(drag?.id===e.pointerId)abortDrag();
+ },true);
+ for(const type of ['mousedown','click','submit','dragstart','touchstart','touchend'])addEventListener(type,e=>{
+  if(mode==='view'||!e.isTrusted||editing?.box.contains(e.target))return;
+  if(!type.startsWith('touch'))e.preventDefault();
+  e.stopImmediatePropagation();
+ },true);
+ addEventListener('keydown',e=>{
+  if(editing){
+   e.stopImmediatePropagation();
+   if(!e.isComposing&&['Enter','Escape'].includes(e.key)){e.preventDefault();endEdit(e.key==='Escape')}
+  }else if(drag&&e.key==='Escape')abortDrag();
+ },true);
+ const style=document.createElement('style');
+ function setMode(m){
+  if(mode!==m){endEdit();abortDrag()}
+  mode=m;
+  style.textContent=m==='mark'?'html,body,body *{cursor:crosshair!important;user-select:none!important;touch-action:none!important}':
+   m==='edit'?'body *{cursor:text!important}':'';
+ }
+ addEventListener('message',e=>{
+  if(e.source!==parent)return;
+  const m=e.data;
+  if(m.kind==='sync'){notes=m.notes;if(mode!==m.mode)setMode(m.mode);refresh()}
+  if(m.kind==='goto'){
+   endEdit();
+   const el=m.note&&locate(m.note.selector);
+   jump(el?slideOf(el):m.page,el);
+  }
+  if(m.kind==='thumb')thumbnail(m.page);
+  if(m.kind==='flush'){endEdit();send('flushed',m.action)}
+  if(m.kind==='restore'){
+   endEdit();
+   const failed=m.changes.filter(n=>!patch(document,n,m.undo));
+   if(m.undo&&!failed.length)send('undone',m.changes[0]);
+   if(failed.length)send('notice','원문과 일치하지 않는 문구가 있어요. 검토본으로 저장해 주세요.');
+   for(const page of new Set(m.changes.map(n=>n.page)))thumbnail(page);
+   refresh();
+  }
+ });
+ addEventListener('load',()=>{
+  for(const selector of ['.slide','[data-slide]','.reveal .slides section','.page','[data-page]']){
+   slides=[...document.querySelectorAll(selector)].filter(s=>!s.parentElement?.closest(selector));
+   if(slides.length>1)break;
+  }
+  if(slides.length<2)slides=[];
+  const css=[...document.querySelectorAll('style')].map(a=>a.outerHTML).join('');
+  document.head.append(style);
+  setMode(mode);
+  const width=Math.max(...slides.map(s=>s.getBoundingClientRect().width),0);
+  send('ready',{slides:slides.map(s=>({id:s.id,title:title(s)})),css,body:document.body.className,width:width>innerWidth+2?width:0});
+  new MutationObserver(refresh).observe(document.body,{subtree:true,attributes:true,attributeFilter:['class','aria-hidden','hidden']});
+  for(const type of ['animationend','transitionend','scroll','resize'])addEventListener(type,refresh,true);
+  new ResizeObserver(refresh).observe(document.documentElement);
+  refresh();
+ });
 }
-function send(m){frame.contentWindow.postMessage(m,'*')}
-function sync(){if(ready)send({kind:'sync',mark:mode,notes:[...doc.notes,...(point&&index<0?[point]:[])]})}
-function clear(){point=null;index=-1;$('#target').textContent='화면에서 지점을 선택하세요.';$('#memo').value='';$('#memo').disabled=$('#add').disabled=true;$('#cancel').hidden=true;$('#add').textContent='메모 추가';sync()}
+const say=t=>$('#status').textContent=t;
+function theme(){document.documentElement.classList.toggle('dark',getComputedStyle(document.documentElement).getPropertyValue('--dark')==='1')}
+theme();matchMedia('(prefers-color-scheme: dark)').addEventListener('change',theme);
+const create=(tag,cls)=>{const el=document.createElement(tag);el.className=cls;return el};
+const memo=$('#memo'),add=$('#add'),stage=$('.stage');
+const csp="default-src 'none'; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; media-src data: blob:; base-uri 'none'; form-action 'none'";
+const policy=script=>'<meta http-equiv="Content-Security-Policy" content="'+csp+(script?"; script-src 'unsafe-inline'":'')+'">';
+let doc=null,ready=false,dirty=false,mode='mark',point=null,index=-1,categories=[],generated=new Set(),slides=[],current=0,styles='',action=null;
+const hints={view:'버튼과 링크를 눌러 문서를 살펴보세요.',mark:'한 곳을 클릭하거나 영역을 드래그하세요.',edit:'고칠 문구를 클릭하세요. Enter로 적용하고 Esc로 취소해요.'};
+$('#version').textContent='버전 '+$('meta[name=app-version]').content;
+function send(m){if(ready)frame.contentWindow.postMessage(m,'*')}
+function sync(){
+ if(!ready)return;
+ const notes=mode==='mark'?[...doc.notes,...(point&&index<0?[point]:[])]:[];
+ send({kind:'sync',mode,mark:mode==='mark',notes:notes.map(({selector,x,y,area,kind})=>({selector,x,y,area,kind}))});
+}
+function setMode(m){
+ mode=m;
+ for(const id in hints)$('#'+id).setAttribute('aria-pressed',id===mode);
+ $('#why').textContent=doc?hints[m]:'';
+ sync();
+}
+for(const id in hints)$('#'+id).onclick=()=>setMode(id);
+const templates={
+ 문구:'문구를 수정해 주세요.',배치:'배치를 조정해 주세요.',크기:'크기를 조정해 주세요.',
+ 색상:'색상을 바꿔 주세요.',삭제:'선택한 부분을 삭제해 주세요.',기타:'기타 요청:'
+};
+function typesOf(n){
+ return Array.isArray(n.categories)?n.categories.filter(t=>Object.hasOwn(templates,t)):
+  (n.category||'').split(', ').filter(t=>Object.hasOwn(templates,t));
+}
+function showTypes(){
+ for(const b of $('#types').children)b.setAttribute('aria-pressed',categories.includes(b.textContent));
+}
+function toggleType(name){
+ const line=templates[name],lines=memo.value.split('\n');
+ if(categories.includes(name)){
+  categories=categories.filter(t=>t!==name);
+  const i=lines.indexOf(line);
+  if(generated.delete(name)&&i>=0)lines.splice(i,1);
+ }else{
+  categories.push(name);
+  if(!lines.includes(line)){
+   if(!memo.value)lines.length=0;
+   lines.push(line);generated.add(name);
+  }
+ }
+ memo.value=lines.join('\n');
+ showTypes();memo.oninput();
+ if(point){memo.focus();memo.setSelectionRange(memo.value.length,memo.value.length)}
+}
+for(const name of Object.keys(templates)){
+ const b=create('button','');b.textContent=name;
+ b.onclick=()=>toggleType(name);
+ $('#types').append(b);
+}
+function clear(){
+ point=null;index=-1;categories=[];generated.clear();showTypes();
+ $('#target').textContent='수정할 곳을 먼저 선택하세요.';
+ memo.value='';memo.disabled=add.disabled=true;
+ $('#cancel').hidden=true;add.textContent='메모 추가';sync();
+}
+function draft(){return point&&(memo.value!==(point.memo||'')||index>=0&&categories.join()!==typesOf(point).join())}
+function choose(n,i=-1){
+ if(draft()&&!confirm('작성 중인 메모를 버릴까요?'))return false;
+ if(i>=0||point){
+  categories=typesOf(n);showTypes();
+  generated=new Set(categories.filter(t=>n.generated?.includes(t)));
+  memo.value=n.memo||'';
+ }
+ point=n;index=i;
+ memo.disabled=false;
+ $('#target').textContent=(i<0?(n.area?'선택한 영역':'선택한 곳'):(i+1)+'번')+' · '+(n.text||n.id||'본문').slice(0,85);
+ $('#cancel').hidden=false;add.textContent=i<0?'메모 추가':'수정 완료';
+ memo.oninput();sync();memo.focus();return true;
+}
+memo.oninput=()=>{
+ for(const t of generated)if(!memo.value.split('\n').includes(templates[t]))generated.delete(t);
+ add.disabled=!point||!memo.value.trim();
+ $('#cancel').hidden=!point&&!categories.length;
+};
+memo.onkeydown=e=>{
+ if(e.isComposing)return;
+ if(e.key==='Escape')clear();
+ if(e.key==='Enter'&&(e.ctrlKey||e.metaKey))add.click();
+};
+$('#cancel').onclick=clear;
+function changed(t){dirty=true;list();say(t||'검토본을 저장하면 변경 내용이 남아요.')}
+add.onclick=()=>{
+ const n={...point,categories:[...categories],category:categories.join(', '),generated:[...generated],memo:memo.value.trim()};
+ if(index<0)doc.notes.push(n);else doc.notes[index]=n;
+ clear();changed();
+};
+function changeText(n){
+ if(!Number.isInteger(n.node)||typeof n.before!=='string'||typeof n.after!=='string'||typeof n.selector!=='string')return;
+ const i=doc.notes.findIndex(a=>a.kind==='edit'&&a.selector===n.selector&&a.node===n.node&&a.after===n.before);
+ const before=i<0?n.before:doc.notes[i].before;
+ if(before===n.after){
+  drop(i);changed('원문으로 되돌렸어요.');return;
+ }
+ const note={...n,before,kind:'edit',category:'문구',categories:['문구'],text:before,memo:before+' → '+(n.after||'(삭제)')};
+ if(i<0)doc.notes.push(note);else doc.notes[i]=note;
+ changed('문구를 고쳤어요. 수정 전후를 메모에 남겼어요.');
+}
+function pageOf(n){return n.page??slides.findIndex(s=>s.id&&s.id===n.slide)}
+function go(i){
+ const note=doc.notes[i];
+ if(!note)return;
+ if(note.kind!=='edit'&&!choose(note,i))return;
+ setMode('mark');
+ send({kind:'goto',note,page:pageOf(note)});
+}
+function drop(i){
+ if(i<0)return;
+ doc.notes.splice(i,1);
+ if(index===i)clear();else if(index>i)index--;
+}
+function list(){
+ const counts=slides.map(()=>0);
+ $('#num').textContent=doc.notes.length;
+ $('#list').replaceChildren();
+ doc.notes.forEach((n,i)=>{
+  const page=pageOf(n),edit=n.kind==='edit';
+  if(slides[page])counts[page]++;
+  if(slides.length&&$('#only').checked&&page!==current)return;
+  const item=create('div','item');
+  const label=create('b','');
+  label.textContent=[(i+1)+'번',slides[page]?(page+1)+'장':'',edit?'문구 수정':n.category,n.area?'영역':''].filter(Boolean).join(' · ');
+  item.append(label);
+  if(edit){
+   const old=create('del',''),value=create('ins','');
+   old.textContent=n.before;value.textContent=n.after||'(삭제)';item.append(old,value);
+  }else{
+   const p=create('p','');p.textContent=n.memo;item.append(p);
+  }
+  const show=create('button',''),remove=create('button','');
+  show.textContent=edit?'위치 보기':'위치 보기 · 수정';show.onclick=()=>go(i);
+  remove.textContent=edit?'되돌리기':'삭제';
+  remove.onclick=()=>{
+   if(!confirm(edit?'수정 전 문구로 되돌리고 메모를 지울까요?':'이 메모를 삭제할까요?'))return;
+   if(edit){send({kind:'restore',changes:[n],undo:true});return}
+   drop(i);changed();
+  };
+  item.append(show,' ',remove);$('#list').append(item);
+ });
+ document.querySelectorAll('.count').forEach((el,i)=>{el.hidden=!counts[i];el.textContent=counts[i];el.title='메모 '+counts[i]+'개'});
+ sync();
+}
+$('#only').onchange=list;
+function highlight(page){
+ current=page;
+ $('#page').textContent=(page+1)+' / '+slides.length;
+ const buttons=[...$('#slides').children];
+ buttons.forEach((b,i)=>b.setAttribute('aria-current',i===page));
+ const b=buttons[page],nav=$('nav');
+ if(b){
+  const r=b.getBoundingClientRect(),v=nav.getBoundingClientRect();
+  if(r.left<v.left||r.right>v.right)nav.scrollLeft+=r.left-v.left-12;
+  if(r.top<v.top||r.bottom>v.bottom)nav.scrollTop+=r.top-v.top-12;
+ }
+ if($('#only').checked)list();
+}
+const lazy=new IntersectionObserver(entries=>{
+ for(const {target,isIntersecting} of entries)if(isIntersecting&&target.isConnected){
+  lazy.unobserve(target);send({kind:'thumb',page:Number(target.dataset.page)});
+ }
+},{root:$('nav'),rootMargin:'220px'});
+function buildSlides(data){
+ slides=data.slides;
+ styles=policy(false)+data.css+'<style>html,body{display:block!important;margin:0!important;padding:0!important;width:100%!important;height:100%!important;overflow:hidden!important}*,*::before,*::after{animation:none!important;transition:none!important}</style><body class="'+String(data.body).replace(/[^\w -]/g,'')+'">';
+ $('main').classList.toggle('deck',!!slides.length);
+ $('nav').hidden=$('#filter').hidden=!slides.length;
+ slides.forEach((s,i)=>{
+  const b=create('button','thumb');b.dataset.page=i;
+  b.innerHTML='<span class="preview"></span><span class="row"><span></span><span class="grow"></span><span class="count" hidden></span></span>';
+  b.querySelector('.row span').textContent=i+1;
+  b.querySelector('.grow').textContent=s.title;
+  b.onclick=()=>send({kind:'goto',page:i});
+  $('#slides').append(b);lazy.observe(b);
+ });
+ highlight(0);
+}
+function scaleThumb(box){
+ const f=box.firstChild;
+ if(f)f.style.transform='scale('+box.clientWidth/parseFloat(f.style.width)+')';
+}
+const thumbSize=new ResizeObserver(entries=>entries.forEach(e=>scaleThumb(e.target)));
+function showThumb({page,w,h,html,title}){
+ const b=$('#slides').children[page];
+ if(!b||!(w>0&&h>0))return;
+ const box=b.firstChild;
+ b.querySelector('.grow').textContent=b.title=title;
+ const f=create('iframe','');
+ f.setAttribute('sandbox','');f.tabIndex=-1;f.setAttribute('aria-hidden','true');f.inert=true;
+ f.style.width=w+'px';f.style.height=h+'px';
+ box.style.aspectRatio=w+'/'+h;
+ f.srcdoc='<!doctype html>'+styles+html;
+ box.replaceChildren(f);scaleThumb(box);thumbSize.observe(box);
+}
+let naturalWidth=0,scale=1;
+function resizeDocument(){
+ scale=naturalWidth?Math.min(1,stage.clientWidth/naturalWidth):1;
+ frame.style.width=frame.style.height=100/scale+'%';
+ frame.style.transformOrigin='0 0';
+ frame.style.transform='scale('+scale+')';
+ sync();
+}
+new ResizeObserver(resizeDocument).observe(stage);
+function area([x,y,w,h],cls){
+ const box=create('div','area '+cls);
+ Object.assign(box.style,{left:x+'px',top:y+'px',width:w+'px',height:h+'px'});
+ stage.append(box);
+}
+function positions(coords){
+ stage.querySelectorAll('.pin,.saved').forEach(el=>el.remove());
+ if(mode!=='mark')return;
+ coords.forEach((p,i)=>{
+  if(!p)return;
+  const scaled=p.map(v=>v*scale);
+  const [x,y,w,h]=scaled;
+  if(x+w<0||y+h<0||x>stage.clientWidth||y>stage.clientHeight)return;
+  if(w&&h)area(scaled,'saved'+(i>=doc.notes.length?' pending':''));
+  const b=create('button','pin');
+  b.textContent=i<doc.notes.length?i+1:'+';
+  b.setAttribute('aria-label',i<doc.notes.length?'메모 '+(i+1):'메모 작성');
+  b.style.left=Math.max(0,Math.min(x,stage.clientWidth-28))+'px';
+  b.style.top=Math.max(0,y-27)+'px';
+  b.onclick=()=>i<doc.notes.length?go(i):memo.focus();
+  stage.append(b);
+ });
+}
+addEventListener('message',e=>{
+ if(!doc||e.source!==frame.contentWindow)return;
+ const {kind,value}=e.data||{};
+ if(kind==='ready'){
+  ready=true;buildSlides(value);naturalWidth=value.width;resizeDocument();
+  send({kind:'restore',changes:doc.notes.filter(n=>n.kind==='edit')});list();
+ }
+ if(kind==='current')highlight(value);
+ if(kind==='thumb')showThumb(value);
+ if(kind==='pick'&&mode==='mark')choose(value);
+ if(kind==='drag'){
+  stage.querySelector('.drawing')?.remove();
+  if(value)area(value.map(v=>v*scale),'drawing pending');
+ }
+ if(kind==='change')changeText(value);
+ if(kind==='undone'){
+  const i=doc.notes.findIndex(n=>n.kind==='edit'&&n.selector===value.selector&&n.node===value.node&&n.after===value.after);
+  if(i!==-1){drop(i);changed('원문으로 되돌렸어요.')}
+ }
+ if(kind==='positions')positions(value);
+ if(kind==='notice')say(value);
+ if(kind==='flushed'&&action&&value===action){action=null;save()}
+});
 function openDoc(data){
- if(!data||data.format!=='studio-review-v1'||typeof data.source!=='string'||!Array.isArray(data.notes)||data.notes.some(n=>!n||typeof n.memo!=='string'||typeof n.selector!=='string'))throw Error();
- doc=data;ready=false;dirty=false;fit=!!data.fit;resizeFrame();clear();$('#empty').hidden=true;$('#name').textContent=String(doc.name);$('#save').disabled=false;$('.stage').querySelectorAll('.pin').forEach(el=>el.remove());
- const csp="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; media-src data: blob:; base-uri 'none'; form-action 'none'";
- const html=new DOMParser().parseFromString(doc.source,'text/html');html.querySelectorAll('meta[http-equiv],base,iframe,object,embed,link').forEach(el=>el.remove());
- html.head.insertAdjacentHTML('afterbegin','<meta http-equiv="Content-Security-Policy" content="'+csp+'"><script>('+bridge.toString()+')()<\/script>');
- frame.srcdoc='<!doctype html>'+html.documentElement.outerHTML;setMode(true);list();say('메모를 추가한 뒤 검토본을 저장하세요.')
+ if(!data||data.format!=='studio-review-v1'||typeof data.source!=='string'||!Array.isArray(data.notes)||
+  data.notes.some(n=>!n||typeof n.memo!=='string'||typeof n.selector!=='string'||
+  n.kind==='edit'&&(typeof n.after!=='string'||typeof n.before!=='string'||!Number.isInteger(n.node))))throw Error();
+ const html=new DOMParser().parseFromString(data.source,'text/html');
+ html.querySelectorAll('meta[http-equiv],base,iframe,object,embed,link').forEach(el=>el.replaceWith(html.createElement('template')));
+ html.head.insertAdjacentHTML('afterbegin',policy(true)+'<script>('+bridge.toString()+')('+applyText.toString()+')<\/script>');
+ doc=data;delete doc.fit;delete doc.revised;
+ ready=false;dirty=false;action=null;slides=[];current=0;clear();
+ $('#empty').hidden=true;$('#name').textContent=String(doc.name);$('#save').disabled=false;
+ stage.querySelectorAll('.pin,.area').forEach(el=>el.remove());
+ lazy.disconnect();thumbSize.disconnect();$('#slides').replaceChildren();$('#only').checked=false;
+ $('main').classList.remove('deck');$('nav').hidden=$('#filter').hidden=true;
+ naturalWidth=0;resizeDocument();
+ frame.srcdoc='<!doctype html>'+html.documentElement.outerHTML;
+ setMode('mark');list();say('');
 }
-function setMode(m){mode=m;$('#mark').classList.toggle('active',m);$('#view').classList.toggle('active',!m);$('#why').textContent=m?'수정할 곳을 클릭하세요.':'버튼이나 탭을 조작한 뒤 메모 모드로 돌아오세요.';sync()}
-$('#mark').onclick=()=>setMode(true);$('#view').onclick=()=>setMode(false);
-function choose(n,i=-1){if($('#memo').value.trim()&&$('#memo').value!==(doc.notes[index]?.memo||'')&&!confirm('작성 중인 메모를 버릴까요?'))return;
- point=n;index=i;$('#memo').disabled=false;$('#memo').value=n.memo||'';$('#target').textContent=(i<0?'선택한 곳':(i+1)+'번')+' · '+(n.text||n.id||n.selector).slice(0,85);$('#cancel').hidden=false;$('#add').textContent=i<0?'메모 추가':'수정 완료';$('#memo').oninput();sync();$('#memo').focus()}
-$('#memo').oninput=()=>$('#add').disabled=!$('#memo').value.trim();$('#cancel').onclick=clear;
-$('#add').onclick=()=>{let n={...point,memo:$('#memo').value.trim()};if(index<0)doc.notes.push(n);else doc.notes[index]=n;dirty=true;clear();list();say('아직 파일에 저장하지 않았습니다.')};
-function go(i){if(i>=doc.notes.length)return;choose(doc.notes[i],i);send({kind:'goto',note:doc.notes[i]})}
-function list(){$('#num').textContent=doc.notes.length;$('#list').replaceChildren();doc.notes.forEach((n,i)=>{const item=document.createElement('div');item.className='item';item.innerHTML='<b></b><p></p><button>위치 보기 · 수정</button> <button>삭제</button>';item.firstChild.textContent=(i+1)+'　'+String(n.text||n.id||'선택한 지점').slice(0,36);item.children[1].textContent=n.memo;item.children[2].onclick=()=>go(i);item.lastChild.onclick=()=>{if(!confirm('이 메모를 삭제할까요?'))return;doc.notes.splice(i,1);dirty=true;clear();list();say('삭제한 내용을 저장하세요.')};$('#list').append(item)});sync()}
-addEventListener('message',e=>{if(!doc||e.source!==frame.contentWindow)return;let {kind,value}=e.data||{};
- if(kind==='ready'){ready=true;sync()}
- if(kind==='pick'&&mode)choose(value);
- if(kind==='positions'){document.querySelectorAll('.pin').forEach(el=>el.remove());if(!mode)return;value.forEach((xy,i)=>{if(!xy||xy[0]<0||xy[1]<0||xy[0]>frame.clientWidth||xy[1]>frame.clientHeight)return;let b=document.createElement('button');b.className='pin';b.textContent=i<doc.notes.length?i+1:'+';b.style.left=Math.min(xy[0]*(+frame.dataset.scale||1),$(".stage").clientWidth-28)+'px';b.style.top=Math.max(28,xy[1]*(+frame.dataset.scale||1))+'px';b.onclick=()=>go(i);$('.stage').append(b)})}});
-function unsaved(){return dirty||($('#memo').value.trim()&&$('#memo').value!==(doc?.notes[index]?.memo||''))}
+function unsaved(){return dirty||draft()}
 addEventListener('beforeunload',e=>{if(unsaved()){e.preventDefault();e.returnValue=''}});
-async function read(f){if(!f)return;if(unsaved()&&!confirm('저장하지 않은 변경을 버리고 열까요?'))return;
- try{if(!/\.html?$/i.test(f.name))throw Error();let source=new TextDecoder('utf-8',{fatal:true,ignoreBOM:true}).decode(await f.arrayBuffer());let found=new DOMParser().parseFromString(source,'text/html').querySelector('script#studio-review-v1');if(found)openDoc(JSON.parse(found.textContent));else openDoc({format:'studio-review-v1',name:f.name,notes:[],source})}catch{say('문서를 열 수 없습니다. 원본 HTML이나 저장한 검토본을 선택하세요.')}}
-$('#file').onchange=e=>{read(e.target.files[0]);e.target.value=''};addEventListener('dragover',e=>e.preventDefault());addEventListener('drop',e=>{e.preventDefault();read(e.dataTransfer.files[0])});
+async function read(f){
+ if(!f||unsaved()&&!confirm('저장하지 않은 변경을 버리고 열까요?'))return;
+ try{
+  if(!/\.html?$/i.test(f.name))throw Error();
+  const source=new TextDecoder('utf-8',{fatal:true,ignoreBOM:true}).decode(await f.arrayBuffer());
+  const found=new DOMParser().parseFromString(source,'text/html').querySelector('script#studio-review-v1');
+  openDoc(found?JSON.parse(found.textContent):{format:'studio-review-v1',name:f.name,notes:[],source});
+ }catch{say('문서를 열 수 없어요. 원본 HTML이나 저장한 검토본을 선택하세요.')}
+}
+$('#file').onchange=e=>{read(e.target.files[0]);e.target.value=''};
+addEventListener('dragover',e=>e.preventDefault());
+addEventListener('drop',e=>{e.preventDefault();read(e.dataTransfer.files[0])});
 $('#sample').onclick=()=>openDoc({format:'studio-review-v1',name:'업무개선-예시.html',notes:[],source:example});
-$('#save').onclick=()=>{if(!$('#add').disabled)$('#add').click();doc.fit=fit;let json=JSON.stringify(doc,null,2).replace(/</g,'\\u003c');let file=base.replace(/(<script type="application\/json" id="studio-review-v1">)[\s\S]*?(<\/script>)/,(_,a,b)=>a+json+b);
- let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([file],{type:'text/html;charset=utf-8'}));a.download=String(doc.name).replace(/\.html?$/i,'')+'-검토본.html';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000);dirty=false;say('검토본 다운로드를 요청했습니다. 저장된 파일을 AI에 첨부하세요.')};
-const embedded=JSON.parse($('#studio-review-v1').textContent);if(embedded)openDoc(embedded)
-</script></body></html>
+function save(){
+ if(!add.disabled)add.click();
+ const payload={...doc},edits=doc.notes.filter(n=>n.kind==='edit');
+ let complete=true;
+ if(edits.length){
+  const html=new DOMParser().parseFromString(doc.source,'text/html');
+  complete=edits.every(n=>applyText(html,n));
+  if(complete)payload.revised=(html.doctype?new XMLSerializer().serializeToString(html.doctype)+'\n':'')+html.documentElement.outerHTML;
+ }
+ const json=JSON.stringify(payload,null,2).replace(/</g,'\\u003c');
+ const file=base.replace(/(<script type="application\/json" id="studio-review-v1">)[\s\S]*?(<\/script>)/,(_,a,b)=>a+json+b);
+ dirty=false;
+ const a=document.createElement('a');
+ a.href=URL.createObjectURL(new Blob([file],{type:'text/html;charset=utf-8'}));
+ a.download=String(doc.name).replace(/\.html?$/i,'')+'-검토본.html';
+ a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+ say(complete?'검토본 다운로드를 시작했어요.':'원문과 다른 문구가 있어 수정한 HTML은 담지 못했어요. 원본과 수정 메모는 저장했어요.');
+}
+$('#save').onclick=()=>{
+ if(!ready){say('문서가 열리면 다시 시도하세요.');return}
+ action='save';send({kind:'flush',action});
+};
+clear();setMode('mark');
+const embedded=JSON.parse($('#studio-review-v1').textContent);
+if(embedded)openDoc(embedded);
+</script>
+</body>
+</html>
