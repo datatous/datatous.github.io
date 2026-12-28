@@ -326,9 +326,13 @@ html { font-size: 100%; word-break: keep-all; overflow-wrap: anywhere; }
 .panel--memo .memo { top: calc(200px + var(--w) * .325); left: calc(var(--left) + var(--w) * .13); }
 @container (max-width: 640px) {
   .panel-window, .panel--memo .panel-foot { display: none; }
-  .panel--memo .doc { width: calc(100% - var(--left) - 16px); }
-  .panel--memo .doc-title { font-size: clamp(1rem, 8.2cqw, 1.85rem); white-space: normal; word-break: keep-all; }
-  .panel--memo .memo { left: calc(var(--left) + 12px); top: calc(200px + 34%); }
+  .panel--memo .doc { width: calc(100% - var(--left) - 16px); padding-top: 42px; }
+  .panel--memo .doc-tag { top: 14px; font-size: 12px; }
+  .panel--memo .doc-title { margin-top: 0; margin-bottom: 18px; font-size: clamp(1rem, 8cqw, 1.85rem); line-height: 1.25; white-space: normal; word-break: keep-all; }
+  .panel--memo .doc-bar { grid-template-columns: 3.4em auto auto; gap: 6px; font-size: 12px; }
+  .panel--memo .doc-bar i { width: clamp(64px, 30cqw, 140px); height: 14px; }
+  .panel--memo .doc-bar--now i { width: clamp(26px, 12cqw, 56px); }
+  .panel--memo .memo { left: calc(var(--left) + 12px); top: 416px; }
 }
 @container (max-width: 520px) { .panel-foot { display: none; } }
 @container (max-width: 330px) { .panel-copy p { display: none; } }
