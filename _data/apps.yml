@@ -21,7 +21,7 @@
     - name: "풍경"
       clips: [{ file: sea, name: "바다" }, { file: forest, name: "숲" }, { file: lake, name: "호수" }, { file: valley, name: "계곡" }]
     - name: "스트레칭"
-      clips: [{ file: stretch-1, name: "고개" }, { file: stretch-2, name: "어깨와 가슴" }, { file: stretch-3, name: "상체" }, { file: stretch-4, name: "발목" }]
+      clips: [{ file: stretch-1, name: "고개" }, { file: stretch-2, name: "어깨와 가슴" }, { file: stretch-3, name: "상체" }, { file: stretch-4, name: "다리 뻗고 발끝 당기기" }]
   why: "타이머만 남기고 다 뺐어요."
   ways:
     - name: "브라우저"

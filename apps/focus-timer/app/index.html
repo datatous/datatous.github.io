@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg">
 <link rel="apple-touch-icon" href="icon-192.png">
-<meta name="app-version" content="1.3.0">
+<meta name="app-version" content="1.4.0">
 <style>
 *{box-sizing:border-box}
 body{margin:0;display:grid;place-items:center;min-height:100vh;background:#dad9d3;color:#1c2925;font:15px "Segoe UI","Malgun Gothic",sans-serif;user-select:none}
@@ -83,8 +83,12 @@ body:not(.native) :is(#mini,#quit),[hidden]{display:none!important}
 #rest.leaving #skip{opacity:0}
 #skip svg{width:64px;height:64px}
 #skip .ring-bg{stroke:#ffffff2e;stroke-width:3;fill:none}
-#skip .ring-fill{stroke:#fff;stroke-width:3;stroke-linecap:round;fill:none;transform:rotate(-90deg);transform-origin:32px 32px}
-#skip.holding .ring-fill{stroke:#ff8a5c}
+#skip{contain:paint;transform:translateZ(0);color:white}
+#skip.holding{color:#ff8a5c}
+#skip .half{position:absolute;inset:0;overflow:hidden;pointer-events:none;clip-path:inset(0 50% 0 0)}
+#skip .half.right{clip-path:inset(0 0 0 50%)}
+#skip .half i{position:absolute;inset:2.5px;border:3px solid currentColor;border-radius:50%;clip-path:inset(0 50% 0 0);will-change:transform}
+#skip .right i{clip-path:inset(0 0 0 50%)}
 #skip .mark-x{stroke:#fff;stroke-width:2;stroke-linecap:round}
 @media(max-height:480px){#skip{bottom:3vh}}
 #routine{width:100%;border:1px solid #acb9ad;border-radius:10px;background:#fff9;padding:8px;color:inherit;font:inherit}
@@ -134,11 +138,12 @@ main:has(#reset:not([hidden]))~#web button{display:none}
 </nav>
 <div id="compact" hidden><span id="small"></span><button id="smallToggle"></button><button id="expand" aria-label="큰 창">↗</button></div>
 <section id="rest" hidden>
-<div id="scene" aria-hidden="true"><video id="nature" muted loop playsinline preload="auto"></video><video id="coach" muted playsinline preload="auto"></video></div>
+<div id="scene" aria-hidden="true"><video id="nature" muted playsinline preload="auto"></video><video id="coach" muted playsinline preload="auto"></video></div>
 <button id="skip" aria-label="휴식 끝내기">
+<span aria-hidden="true" class="half"><i></i></span><span aria-hidden="true" class="half right"><i></i></span>
 <svg viewBox="0 0 64 64" aria-hidden="true">
 <circle class="ring-bg" cx="32" cy="32" r="28"/>
-<circle class="ring-fill" cx="32" cy="32" r="28"/>
+
 <path class="mark-x" d="M26 26L38 38M38 26L26 38"/>
 </svg>
 </button>
@@ -160,7 +165,7 @@ main:has(#reset:not([hidden]))~#web button{display:none}
 <label id="kind">휴식 화면</label>
 <div class="row" id="modes" role="group" aria-labelledby="kind"><button type="button">자연</button><button type="button">스트레칭</button><button type="button">섞어서</button></div>
 <div id="exercise" hidden><label for="routine">따라 할 동작</label>
-<select id="routine"><option>무작위</option><option>고개 돌리기</option><option>어깨와 가슴 펴기</option><option>상체 돌리기</option><option>발목 움직이기</option></select></div>
+<select id="routine"><option>무작위</option><option>고개 돌리기</option><option>어깨와 가슴 펴기</option><option>상체 돌리기</option><option>다리 뻗고 발끝 당기기</option></select></div>
 <footer><small id="version"></small><button type="button" id="dismiss">취소</button><button>저장</button></footer>
 </form></dialog>
 <script>
@@ -196,11 +201,61 @@ function showRest(until, finish, scene, startedAt) {
   const rest = $('#rest'), nature = $('#nature'), coach = $('#coach');
   const kind = Math.floor(scene/4), coachEnd = routineDuration(kind);
   const elapsed = () => Math.max(0, Date.now()-startedAt);
-  const play = video => video.play().catch(() => {});
+  const play = video => video.play().catch(() => {
+    if (!alive) return;
+    if (video===coach) showNature();
+    else if (video===active && ready) {
+      // Keep looping the good decoder if the standby player fails.
+      const prev=video===nature ? spare : nature;
+      if (!prev.classList.contains('show')) return;
+      active=prev; prev.loop=true; prev.currentTime=0;
+      prev.play().catch(()=>{});
+    }
+  });
+  // Prime a second decoder so the visible player never seeks back to zero.
+  let spare, active, switchTimer, ready = false;
   const showNature = () => {
-    if (nature.src) return;
-    nature.onplaying = () => nature.classList.add('show');
-    nature.src = media(landscapes[scene%4]);
+    if (active) return;
+    const src = media(landscapes[scene%4]);
+    spare = nature.cloneNode(false);
+    spare.removeAttribute('id');
+    nature.after(spare);
+    active = nature;
+    for (const v of [nature,spare]) {
+      v.muted = true;
+      // Hand off on the last 24 fps frame instead of waiting for an ended event.
+      const arm = () => {
+        if (!alive || v!==active || v.paused || v.loop || !Number.isFinite(v.duration)) return;
+        clearTimeout(switchTimer);
+        const delay = (v.duration-v.currentTime)*1000-42;
+        switchTimer=setTimeout(()=>{
+          if (!alive || v!==active || v.paused) return;
+          if (v.duration-v.currentTime>.050) { arm(); return; }
+          const next = v===nature ? spare : nature;
+          if (next.readyState>=2 && !next.seeking) { active=next; play(next); }
+        },Math.max(0,delay));
+      };
+      v.onseeked=arm;
+      v.onplaying = () => {
+        if (!alive || v!==active) return;
+        const prev = v===nature ? spare : nature;
+        v.classList.add('show');
+        if (ready && prev.classList.contains('show')) {
+          v.style.transition = prev.style.transition = 'none';
+          prev.classList.remove('show');
+          prev.currentTime = 0;
+        }
+        ready = true;
+        arm();
+      };
+      v.onended = () => {
+        if (!alive || active!==v) return;
+        const next = v===nature ? spare : nature;
+        if (next.readyState < 2) { v.currentTime=0; play(v); return; }
+        active=next; play(next);
+      };
+      v.src = src;
+    }
     play(nature);
   };
   nature.classList.remove('show');
@@ -216,22 +271,41 @@ function showRest(until, finish, scene, startedAt) {
   requestAnimationFrame(() => requestAnimationFrame(() => rest.classList.add('on')));
   $('main').hidden = true;
   $('#compact').hidden = true;
-  const skip = $('#skip'), ring = skip.querySelector('.ring-fill');
-  const circum = 2*Math.PI*28;
-  // Time left drains clockwise from the top. Holding drains whatever is left within HOLD ms.
-  const drawRing = ratio => {
-    const left = circum*Math.max(0, Math.min(1, ratio));
-    ring.style.visibility = left < .5 ? 'hidden' : '';
-    ring.setAttribute('stroke-dasharray', left.toFixed(2)+' '+(circum*2).toFixed(2));
-    ring.setAttribute('stroke-dashoffset', (left-circum).toFixed(2));
-  };
-  let held = 0, from = 1, shown = 1, alive = true, last = performance.now(), idle;
+  const skip = $('#skip'), halves = [...skip.querySelectorAll('.half i')].reverse();
+  const total = Math.max(1,until-startedAt);
+  let held = null, alive = true, idle, holdTimer, ending=false;
+  // Compositor rotates two clipped semicircles. No per-frame SVG writes.
+  function countdown(ms, restore=false) {
+    halves.forEach((el,i)=>{
+      const previous = restore ? getComputedStyle(el).transform : null;
+      el.getAnimations().forEach(a=>a.cancel());
+      const at=Math.min(180,Math.max(0,(1-ms/total)*360-i*180));
+      const delay=Math.max(0,ms-total*(1-i*.5));
+      const duration=(180-at)*total/360;
+      el.animate([{transform:'rotate('+at+'deg)'},{transform:'rotate(180deg)'}],
+                 {duration,delay,fill:'both'});
+      if (restore && ms>300) {
+        const to=Math.min(180,at+Math.max(0,200-delay)*360/total);
+        el.animate([{transform:previous},{transform:'rotate('+to+'deg)'}],{duration:200,easing:'ease-out'});
+      }
+    });
+  }
+  countdown(Math.max(0,until-Date.now()));
   const start = () => {
-    if (held) return;
-    held = performance.now(); from = shown;
+    if (held!==null || ending) return;
+    held=performance.now();
+    const remaining=Math.max(1,until-Date.now());
     skip.classList.add('holding');
+    countdown(remaining);
+    halves.forEach(el=>el.getAnimations().forEach(a=>a.playbackRate=remaining/HOLD));
+    holdTimer=setTimeout(()=>{ending=true;leave(350);setTimeout(close,380);},HOLD);
   };
-  const cancel = () => { held = 0; skip.classList.remove('holding'); };
+  const cancel = () => {
+    if(held===null || ending) return;
+    clearTimeout(holdTimer); held=null;
+    skip.classList.remove('holding');
+    countdown(Math.max(0,until-Date.now()),true);
+  };
   const wake = () => {
     rest.classList.remove('still');
     clearTimeout(idle);
@@ -245,45 +319,41 @@ function showRest(until, finish, scene, startedAt) {
   window.onkeydown = e => {
     if (['Escape','Enter',' '].includes(e.key)) {e.preventDefault(); if (!e.repeat) start();}
   };
-  window.onkeyup = cancel;
+  window.onkeyup = e => { if (['Escape','Enter',' '].includes(e.key)) cancel(); };
   function leave(ms) {
     if (rest.classList.contains('leaving')) return;
     rest.style.setProperty('--leave', ms+'ms');
     rest.classList.add('leaving');
   }
   function close() {
+    if (!alive) return;
     alive = false;
     clearTimeout(idle);
     window.onblur = window.onkeydown = window.onkeyup = rest.onpointermove = null;
-    cancel();
-    for (const video of [nature,coach]) {
+    clearTimeout(holdTimer);
+    clearTimeout(switchTimer);
+    timers.forEach(clearTimeout);
+    skip.classList.remove('holding');
+    skip.onpointerdown=skip.onlostpointercapture=null;
+    halves.forEach(el=>el.getAnimations().forEach(a=>a.cancel()));
+    for (const video of [nature,coach,spare].filter(Boolean)) {
+      video.onended=video.onseeked=null; video.loop=false; video.style.transition='';
+      video.classList.remove('show');
       video.onplaying = video.onerror = video.onloadedmetadata = null;
       video.pause(); video.removeAttribute('src'); video.load();
     }
+    spare?.remove();
     rest.classList.remove('on','leaving','still');
     finish();
   }
-  function frame(now) {
-    if (!alive) return;
-    const left = until-Date.now(), passed = elapsed();
-    if (passed >= coachEnd-3000) showNature();
-    if (passed >= coachEnd-1500) coach.classList.remove('show');
-    else if (coach.classList.contains('show') && !coach.seeking && Math.abs(coach.currentTime*1000-passed) > 400) coach.currentTime = passed/1000;
-    const actual = left/Math.max(1, until-startedAt);
-    if (held) shown = from*(1-(now-held)/HOLD);
-    else shown += (actual-shown)*Math.min(1, (now-last)/160);
-    last = now;
-    drawRing(shown);
-    if (left <= 1200) leave(1200);
-    const done = held && now-held >= HOLD;
-    if (done) {
-      alive = false;
-      leave(350);
-      setTimeout(close, 380);
-    } else if (left <= 0) close();
-    else requestAnimationFrame(frame);
+  const timers=[];
+  const schedule=(fn,time)=>timers.push(setTimeout(fn,Math.max(0,time-Date.now())));
+  if(kind && !active){
+    schedule(showNature,startedAt+coachEnd-3000);
+    schedule(()=>coach.classList.remove('show'),startedAt+coachEnd-1500);
   }
-  requestAnimationFrame(frame);
+  schedule(()=>leave(1200),until-1200);
+  schedule(close,until);
 }
 
 function focusTimer() {
