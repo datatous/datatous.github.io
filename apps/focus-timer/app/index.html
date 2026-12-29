@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg">
 <link rel="apple-touch-icon" href="icon-192.png">
-<meta name="app-version" content="1.4.0">
+<meta name="app-version" content="1.4.2">
 <style>
 *{box-sizing:border-box}
 body{margin:0;display:grid;place-items:center;min-height:100vh;background:#dad9d3;color:#1c2925;font:15px "Segoe UI","Malgun Gothic",sans-serif;user-select:none}
@@ -27,7 +27,7 @@ header b{display:flex;align-items:center;gap:10px;margin-right:auto;font:600 12p
 header b:before{content:'';width:16px;height:16px;border-radius:50%;background:linear-gradient(#f46236 46%,transparent 46% 56%,#243f37 56%)}
 header button,#expand{width:35px;height:35px}
 body:not(.native) :is(#mini,#quit),[hidden]{display:none!important}
-#clock{font:500 clamp(76px,24vw,98px)/1.12 "Segoe UI",sans-serif;letter-spacing:-.065em;font-variant-numeric:tabular-nums;padding-right:.065em;margin:2px auto 14px}
+#clock{font:500 clamp(76px,24vw,98px)/1.12 "Segoe UI",sans-serif;letter-spacing:-.035em;font-variant-numeric:tabular-nums;padding-right:.035em;margin:2px auto 14px}
 #sky{width:100%;position:absolute;bottom:0;left:0;pointer-events:none}
 #presets{display:flex;justify-content:center;gap:6px}
 #presets button{width:clamp(50px,16vw,66px);height:36px;color:#52625b;font-weight:600;font-size:14px}
@@ -49,7 +49,7 @@ body:not(.native) :is(#mini,#quit),[hidden]{display:none!important}
 #focusDialog{width:min(290px,92vw)}
 #focusDialog label{display:block;margin:14px auto 6px;font-size:13px;color:#455952}
 #focusMinutes{width:96px;font:600 32px "Segoe UI";background:transparent;color:inherit;text-align:center;border:0;border-bottom:2px solid #285441}
-#guard,#repeat{margin-top:12px;font-size:13px;height:34px;padding:0 10px;color:#455952;gap:8px}
+#guard,#repeat{font-size:13px;height:34px;padding:0 8px;color:#455952;gap:8px}
 #guard i,#repeat i{width:30px;height:18px;border-radius:10px;background:#87938d;padding:3px}
 #guard i:before,#repeat i:before{content:'';display:block;width:12px;height:12px;border-radius:50%;background:white}
 #guard[aria-checked=true] i,#repeat[aria-checked=true] i{background:#285c48}
@@ -57,8 +57,15 @@ body:not(.native) :is(#mini,#quit),[hidden]{display:none!important}
 #compact{width:196px;height:58px;background:#16342e;color:#fff;border-radius:18px;align-items:center;justify-content:space-evenly;display:flex;-webkit-app-region:drag}
 #small{font:600 23px "Segoe UI";font-variant-numeric:tabular-nums}
 #smallToggle{width:34px;height:34px;background:#faf8ee;color:#18322a}
-#setup{font-size:13px;color:#344d44;margin-left:3px;padding:7px 10px;background:#e7ebe1}
-#setup:after{content:'⌄';margin-top:-5px}
+#setup{font-size:13px;color:#344d44;height:34px;padding:0 10px;background:#e7ebe1}
+#options{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:12px;white-space:nowrap}
+#setup:after{content:'';width:5px;height:5px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:translateY(-1px) rotate(45deg)}
+@media(max-width:380px){
+  #options{gap:2px}
+  #guard,#repeat,#setup{font-size:12px;padding:0 4px;gap:4px}
+  #presets{gap:3px}
+  #presets button{font-size:13px}
+}
 #settings{width:min(330px,94vw);padding:24px;text-align:left}
 #settings label{display:block;font-size:13px;margin:18px 0 8px;color:#40574e}
 #duration{width:64px;font:600 24px "Segoe UI";color:inherit;background:transparent;border:0;border-bottom:2px solid #456555;text-align:center}
@@ -73,7 +80,7 @@ body:not(.native) :is(#mini,#quit),[hidden]{display:none!important}
 #scene{position:absolute;inset:0;background:linear-gradient(#5d7f86,#24433c 58%,#142a26);opacity:0;transition:opacity 1.8s ease}
 #rest.on #scene{opacity:1}
 #rest.leaving #scene{opacity:0;transition-duration:var(--leave,1.2s)}
-#scene video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.6s ease}
+#scene video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .35s ease}
 #scene video.show{opacity:1}
 #skip{position:absolute;bottom:4.5vh;left:50%;width:64px;height:64px;margin-left:-32px;padding:0;border-radius:50%;background:#0d1f1c66;opacity:.72;transition:opacity .3s ease,transform .3s ease}
 #skip:hover,#skip:focus-visible,#skip.holding{opacity:1;background:#0d1f1c99}
@@ -96,6 +103,14 @@ dialog{border:0;border-radius:20px;padding:24px;color:inherit;background:#f7f5ed
 dialog::backdrop{background:#0e241d77;backdrop-filter:blur(4px)}
 dialog button{margin:16px 4px 0;padding:10px 18px;background:#e0e6dc}
 dialog button:last-child{background:#19352d;color:white}
+#expand:hover{background:#ffffff20}
+#settings footer button{min-width:60px}
+dialog input:focus-visible,dialog select:focus-visible{outline:2px solid #285c48;outline-offset:2px;border-radius:5px}
+/* WebView2 fills the region cut by Windows, including fractional DPI edges. */
+body.webview{overflow:hidden;background:#16342e}
+.webview main,.webview #compact{width:100vw;height:100vh;border-radius:0;box-shadow:none}
+.webview main{background:linear-gradient(#f7f5ed 75%,#122e29 75%)}
+.webview #sky{width:calc(100% + 2px);left:-1px;bottom:-1px}
 
 body:not(.native){grid-template-rows:auto auto;align-content:center;row-gap:14px;padding:12px 0}
 #web{display:flex;gap:6px;font-size:14px;font-weight:600}
@@ -113,9 +128,9 @@ main:has(#reset:not([hidden]))~#web button{display:none}
 <div id="presets"><button>25분</button><button>50분</button><button>90분</button>
 <div id="customSlot"><button id="useFocus" hidden></button><button id="editFocus" title="집중 시간 직접 설정" aria-label="집중 시간 직접 설정"><span>직접 설정</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 16L16 4Q18 2 20 4T20 8L8 20L3 21ZM14 6L18 10"/></svg></button></div></div>
 <div id="status" hidden></div>
-<button id="guard" role="switch" title="집중이 끝나면 이 창에 휴식 화면을 띄워요. ×나 Esc를 3초간 누르면 끝낼 수 있어요.">휴식 화면<i></i></button>
+<div id="options"><button id="guard" role="switch" title="집중이 끝나면 이 창에 휴식 화면을 띄워요. ×나 Esc를 3초간 누르면 끝낼 수 있어요.">휴식 화면<i></i></button>
 <button id="setup" aria-label="휴식 시간과 화면 설정"></button>
-<button id="repeat" role="switch" title="휴식이 끝나면 다음 집중을 바로 시작해요.">반복<i></i></button>
+<button id="repeat" role="switch" title="휴식이 끝나면 다음 집중을 바로 시작해요.">반복<i></i></button></div>
 <svg id="sky" viewBox="0 0 404 264" aria-hidden="true">
 <defs>
 <linearGradient id="sunset" x2="0" y2="1"><stop stop-color="#ff8047"/><stop offset="1" stop-color="#ed4827"/></linearGradient>
@@ -136,7 +151,7 @@ main:has(#reset:not([hidden]))~#web button{display:none}
 <nav id="web" aria-label="브라우저판 메뉴">
 <button type="button" data-peek="0">휴식 화면 보기</button><button type="button" data-peek="8">스트레칭 보기</button><a href="/apps/focus-timer/">앱 소개</a>
 </nav>
-<div id="compact" hidden><span id="small"></span><button id="smallToggle"></button><button id="expand" aria-label="큰 창">↗</button></div>
+<div id="compact" hidden><span id="small"></span><button id="smallToggle"></button><button id="expand" aria-label="큰 창"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 3h6v6m0-6-6 6M9 17H3v-6m0 6 6-6"/></svg></button></div>
 <section id="rest" hidden>
 <div id="scene" aria-hidden="true"><video id="nature" muted playsinline preload="auto"></video><video id="coach" muted playsinline preload="auto"></video></div>
 <button id="skip" aria-label="휴식 끝내기">
@@ -171,6 +186,7 @@ main:has(#reset:not([hidden]))~#web button{display:none}
 <script>
 const $ = selector => document.querySelector(selector);
 const api = window.focusApp;
+if (api && window.chrome?.webview) document.body.classList.add('webview');
 const key = 'focus.landscape.v1';
 const format = ms => {
   const sec = Math.max(0, Math.ceil(ms / 1000));
@@ -185,7 +201,7 @@ function returnCueOffsets(kind) {
   let t = 2500;
   for (let i=0;i<4;i++) {
     t += 3000 + 5000;
-    cues.push(t);
+    cues.push(t - (i===1 ? 11 : 1)*1000/24);
     t += 3000;
   }
   return cues;
@@ -223,14 +239,14 @@ function showRest(until, finish, scene, startedAt) {
     active = nature;
     for (const v of [nature,spare]) {
       v.muted = true;
-      // Hand off on the last 24 fps frame instead of waiting for an ended event.
+      // Allow the last frame to display before switching decoders.
       const arm = () => {
         if (!alive || v!==active || v.paused || v.loop || !Number.isFinite(v.duration)) return;
         clearTimeout(switchTimer);
-        const delay = (v.duration-v.currentTime)*1000-42;
+        const delay = (v.duration-v.currentTime)*1000-8;
         switchTimer=setTimeout(()=>{
           if (!alive || v!==active || v.paused) return;
-          if (v.duration-v.currentTime>.050) { arm(); return; }
+          if (v.duration-v.currentTime>.010) { arm(); return; }
           const next = v===nature ? spare : nature;
           if (next.readyState>=2 && !next.seeking) { active=next; play(next); }
         },Math.max(0,delay));
@@ -349,8 +365,8 @@ function showRest(until, finish, scene, startedAt) {
   const timers=[];
   const schedule=(fn,time)=>timers.push(setTimeout(fn,Math.max(0,time-Date.now())));
   if(kind && !active){
-    schedule(showNature,startedAt+coachEnd-3000);
-    schedule(()=>coach.classList.remove('show'),startedAt+coachEnd-1500);
+    schedule(showNature,startedAt+coachEnd-1500);
+    schedule(()=>coach.classList.remove('show'),startedAt+coachEnd-950);
   }
   schedule(()=>leave(1200),until-1200);
   schedule(close,until);
