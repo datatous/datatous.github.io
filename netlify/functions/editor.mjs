@@ -114,11 +114,12 @@ async function readJson(request) {
 }
 
 function blobStore() {
-  return getStore("axhub-admin-drafts");
+  // Strong reads: publishing must see the draft that was just saved.
+  return getStore({ name: "axhub-admin-drafts", consistency: "strong" });
 }
 
 async function getDraft() {
-  return (await blobStore().getJSON(draftKey)) || { baseSha: null, edits: [] };
+  return (await blobStore().get(draftKey, { type: "json" })) || { baseSha: null, edits: [] };
 }
 
 function appJwt() {
@@ -197,6 +198,24 @@ async function fileAtRef(token, path, ref) {
   return Buffer.from(encodedContent.replace(/\s/g, ""), "base64").toString("utf8");
 }
 
+// Unrelated commits on the branch must not block a draft; only its own source files matter.
+async function changedDraftFiles(token, baseSha, headSha, edits) {
+  if (!baseSha || baseSha === headSha) return [];
+  const read = (path, ref) => fileAtRef(token, path, ref).catch((error) => {
+    if (error.status === 404) return null;
+    throw error;
+  });
+  const checks = await Promise.all([...new Set(edits.map((edit) => edit.src))].map(async (path) => {
+    const [before, now] = await Promise.all([read(path, baseSha), read(path, headSha)]);
+    return before === null || before !== now ? path : null;
+  }));
+  return checks.filter(Boolean);
+}
+
+function staleDraftMessage(paths) {
+  return `초안을 저장한 뒤 원본이 바뀌었어요: ${paths.join(", ")}. 초안은 보존했어요. 초안 목록에서 이 파일의 항목을 뺀 뒤 새 화면에서 다시 고쳐 주세요.`;
+}
+
 async function loadAdminAsset(name) {
   const safe = new Set(["admin.html", "admin-console.css", "admin-console.js"]);
   if (!safe.has(name)) throw new Error("관리 화면 파일을 찾지 못했어요.");
@@ -245,7 +264,10 @@ async function proxyPage(request, requireAuth) {
   const path = incoming.pathname.startsWith("/preview/")
     ? incoming.pathname.slice("/preview".length)
     : incoming.pathname === "/preview" ? "/" : incoming.pathname;
-  const upstream = new URL(path + incoming.search, publicSite);
+  // Set the parts separately: "//host/" joined as a string would load another site on the admin origin.
+  const upstream = new URL(publicSite);
+  upstream.pathname = path;
+  upstream.search = incoming.search;
   const response = await fetch(upstream, {
     method: request.method === "HEAD" ? "HEAD" : "GET",
     headers: { "User-Agent": "AX-Hub-Private-Editor/1.0" },
@@ -278,7 +300,15 @@ async function proxyPage(request, requireAuth) {
 }
 
 async function pageList() {
-  const response = await fetch(`${publicSite}/sitemap.xml`, { headers: { "User-Agent": "AX-Hub-Editor" } });
+  const headers = { "User-Agent": "AX-Hub-Editor" };
+  const [response, titles] = await Promise.all([
+    fetch(`${publicSite}/sitemap.xml`, { headers }),
+    // Titles are a convenience; without them the list falls back to addresses.
+    fetch(`${publicSite}/search/index.json`, { headers })
+      .then((result) => result.json())
+      .then((items) => new Map(items.map((item) => [new URL(item.url, publicSite).pathname, item.title])))
+      .catch(() => new Map()),
+  ]);
   if (!response.ok) throw new Error("공개 사이트의 페이지 목록을 가져오지 못했어요.");
   const xml = await response.text();
   const paths = [...xml.matchAll(/<loc>\s*([^<]+)\s*<\/loc>/gi)]
@@ -290,11 +320,12 @@ async function pageList() {
         return null;
       }
     })
-    .filter(Boolean);
+    // Files such as PDFs and the numbered list pages have no text of their own to edit.
+    .filter((path) => path && /(\/|\.html)$/.test(path) && !/^\/page\d+\/$/.test(path));
   return [...new Set(paths)].sort((a, b) => a === "/" ? -1 : b === "/" ? 1 : a.localeCompare(b))
     .map((path) => ({
       path,
-      title: path === "/" ? "홈" : decodeURIComponent(path.replace(/^\/|\/$/g, "")).replaceAll("/", " · "),
+      title: path === "/" ? "홈" : titles.get(path) || decodeURIComponent(path.replace(/^\/|\/$/g, "")).replaceAll("/", " · "),
     }));
 }
 
@@ -326,43 +357,55 @@ async function handleSave(request) {
   }
   if (body.edits.length > maxEdits) return json(413, { ok: false, error: `한 번에 ${maxEdits}건까지만 저장할 수 있어요.` });
 
-  const token = await installationToken();
-  const headSha = await branchHead(token);
   const draft = await getDraft();
-  if (draft.baseSha && draft.baseSha !== headSha) {
-    return json(409, { ok: false, error: "공개 원본이 초안 저장 후 바뀌었어요. 초안은 보존했으니 다시 확인해 주세요." });
-  }
-
   const results = new Array(body.edits.length);
+  const additions = [];
   let combined = draft.edits;
-  const sourceCache = new Map();
-  for (let index = 0; index < body.edits.length; index += 1) {
-    let edit;
+  let baseSha = draft.baseSha;
+  body.edits.forEach((value, index) => {
     try {
-      edit = normalizeEdit(body.edits[index]);
+      const edit = normalizeEdit(value);
       if (edit.original === edit.updated) {
-        results[index] = { ok: true, message: "변경 없음" };
-        continue;
+        combined = mergeDraftEdits(combined, [edit]);
+        results[index] = { ok: true, message: "초안에서 뺐어요." };
+      } else {
+        additions.push({ edit, index });
       }
-      if (!sourceCache.has(edit.src)) {
-        sourceCache.set(edit.src, await fileAtRef(token, edit.src, headSha));
-      }
-      const candidate = mergeDraftEdits(combined, [edit]);
-      const sameFile = candidate.filter((item) => item.src === edit.src);
-      const check = applyEditsToSource(sourceCache.get(edit.src), sameFile);
-      const invalid = check.results.find((item) => !item.ok);
-      if (invalid) {
-        results[index] = { ok: false, message: invalid.message };
-        continue;
-      }
-      combined = candidate;
-      results[index] = { ok: true, message: "비공개 초안에 저장했어요." };
     } catch (error) {
-      results[index] = { ok: false, message: error.message || "초안을 저장하지 못했어요." };
+      results[index] = { ok: false, message: error.message };
+    }
+  });
+
+  // Taking edits out needs no source check, so a stale draft can always be cleaned up.
+  if (additions.length) {
+    const token = await installationToken();
+    const headSha = await branchHead(token);
+    const changed = await changedDraftFiles(token, baseSha, headSha, combined);
+    if (changed.length) return json(409, { ok: false, error: staleDraftMessage(changed) });
+    baseSha = headSha;
+    const sourceCache = new Map();
+    for (const { edit, index } of additions) {
+      try {
+        if (!sourceCache.has(edit.src)) {
+          sourceCache.set(edit.src, await fileAtRef(token, edit.src, headSha));
+        }
+        const candidate = mergeDraftEdits(combined, [edit]);
+        const sameFile = candidate.filter((item) => item.src === edit.src);
+        const check = applyEditsToSource(sourceCache.get(edit.src), sameFile);
+        const invalid = check.results.find((item) => !item.ok);
+        if (invalid) {
+          results[index] = { ok: false, message: invalid.message };
+          continue;
+        }
+        combined = candidate;
+        results[index] = { ok: true, message: "비공개 초안에 저장했어요." };
+      } catch (error) {
+        results[index] = { ok: false, message: error.message || "초안을 저장하지 못했어요." };
+      }
     }
   }
   const saved = combined.length
-    ? { baseSha: headSha, edits: combined, updatedAt: new Date().toISOString() }
+    ? { baseSha, edits: combined, updatedAt: new Date().toISOString() }
     : null;
   if (saved) await blobStore().setJSON(draftKey, saved);
   else await blobStore().delete(draftKey);
@@ -375,14 +418,19 @@ async function handleSave(request) {
 
 async function handlePublish(request) {
   if (!requireSameOrigin(request)) return json(403, { ok: false, error: "같은 사이트에서만 배포할 수 있어요." });
+  const body = await readJson(request);
   const draft = await getDraft();
   if (!draft.edits.length) return json(400, { ok: false, error: "배포할 초안이 없어요." });
 
+  // Publish only the draft that was on screen when the user confirmed.
+  if (body?.updated_at !== draft.updatedAt) {
+    return json(409, { ok: false, error: "확인한 뒤에 초안이 바뀌었어요. 목록을 다시 확인하고 배포해 주세요." });
+  }
+
   const token = await installationToken();
   const headSha = await branchHead(token);
-  if (draft.baseSha !== headSha) {
-    return json(409, { ok: false, error: "master가 초안 작성 후 바뀌었어요. 초안은 안전하게 보존했어요. 새 원본을 확인한 뒤 다시 저장해 주세요." });
-  }
+  const changed = await changedDraftFiles(token, draft.baseSha, headSha, draft.edits);
+  if (changed.length) return json(409, { ok: false, error: staleDraftMessage(changed) });
   const commitData = await githubRequest(
     `/repos/${repository}/git/commits/${headSha}`,
     token
@@ -428,6 +476,7 @@ async function handlePublish(request) {
   return json(200, {
     ok: true,
     commit: commit.sha,
+    commit_url: `https://github.com/${repository}/commit/${commit.sha}`,
     files: tree.length,
     message: "master에 반영했어요. GitHub Pages 배포가 시작됐어요.",
   });

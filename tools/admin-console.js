@@ -11,7 +11,11 @@ const saveServerStatus = document.querySelector("#save-server-status");
 const openPreview = document.querySelector("#open-preview");
 const publishButton = document.querySelector("#publish-draft");
 const discardButton = document.querySelector("#discard-draft");
-const draftCountLabel = document.querySelector("#draft-count");
+const saveButton = document.querySelector("#save-draft");
+const resetButton = document.querySelector("#reset-pending");
+const publishDialog = document.querySelector("#publish-dialog");
+const notice = document.querySelector("#notice");
+const noticeLink = document.querySelector("#notice-link");
 const remote = window.AXHUB_ADMIN_REMOTE === true || window.location.pathname.startsWith("/admin");
 const previewBase = new URL(window.location.href);
 
@@ -33,18 +37,14 @@ let activePage = "/";
 let pageButtons = [];
 let checkSequence = 0;
 let loadTimeout;
+let pendingEdits = [];
+let draft = { edits: [], updated_at: null };
+let editMode = true;
+let saving = false;
+let publishing = false;
 
-if (!remote) {
-  publishButton.hidden = true;
-  discardButton.hidden = true;
-  document.querySelector("#logout").hidden = true;
-  document.querySelector(".sidebar-note").innerHTML =
-    '<span class="local-icon" aria-hidden="true">●</span><p><strong>내 PC에서만 편집</strong><br>저장해도 공개 사이트는 바뀌지 않아요.</p>';
-  document.querySelector(".section-kicker").textContent = "LOCAL SAVE";
-  document.querySelector(".save-note h2").textContent = "저장과 공개는 따로예요";
-  document.querySelector(".save-note > p:last-child").textContent =
-    "저장은 이 PC의 원본 파일에만 반영돼요. 검토가 끝난 뒤 GitHub에 올려야 방문자 화면이 바뀝니다.";
-}
+for (const element of document.querySelectorAll("[data-remote-only]")) element.hidden = !remote;
+for (const element of document.querySelectorAll("[data-local-only]")) element.hidden = remote;
 
 function setConnectionStatus(element, state, message) {
   element.dataset.state = state;
@@ -67,7 +67,9 @@ async function requestJson(url, options = {}) {
     ...options,
   });
   const body = await response.json().catch(() => ({}));
-  if (!response.ok) throw new Error(body.error || `요청에 실패했어요 (${response.status}).`);
+  if (!response.ok) {
+    throw Object.assign(new Error(body.error || `요청에 실패했어요 (${response.status}).`), { status: response.status });
+  }
   return body;
 }
 
@@ -132,24 +134,110 @@ async function loadPages() {
   }
 }
 
-function setDraftCount(count) {
-  const value = Number.isInteger(count) && count > 0 ? count : 0;
-  draftCountLabel.textContent = value;
-  publishButton.disabled = value === 0;
-  discardButton.disabled = value === 0;
+function showNotice(message, kind = "info", link = null) {
+  notice.dataset.kind = kind;
+  document.querySelector("#notice-text").textContent = message;
+  noticeLink.hidden = !link;
+  if (link) {
+    noticeLink.href = link.href;
+    noticeLink.textContent = link.label;
+  }
+  notice.hidden = false;
 }
 
-async function refreshDraftCount() {
-  if (!remote) return;
-  try {
-    const draft = await requestJson("/api/draft");
-    setDraftCount(Array.isArray(draft.edits) ? draft.edits.length : 0);
-  } catch (error) {
-    setConnectionStatus(saveServerStatus, "offline", error.message);
+// Logging in again in another tab keeps the unsaved edits in this one.
+function showError(message, status) {
+  if (status === 401) {
+    showNotice("로그인이 만료됐어요. 새 탭에서 로그인한 뒤 이 화면에서 다시 시도해 주세요. 고친 내용은 그대로 있어요.", "error",
+      { href: "/admin", label: "새 탭에서 로그인" });
+  } else {
+    showNotice(message, "error");
   }
 }
 
+function sourceLabel(src) {
+  const exact = {
+    "index.html": "홈",
+    "_data/navigation.yml": "주 메뉴 · 모든 페이지",
+    "_data/apps.yml": "앱 소개",
+    "_includes/hub-header.html": "헤더 · 모든 페이지",
+    "_includes/hub-footer.html": "푸터 · 모든 페이지",
+    "_layouts/home_landing.html": "홈 화면 구성",
+  };
+  if (exact[src]) return exact[src];
+  if (src.startsWith("_posts/")) return "글";
+  if (src.startsWith("_pages/")) return "페이지";
+  return "공통 영역 · 여러 페이지";
+}
+
+function renderChanges(list, edits, onRemove) {
+  list.replaceChildren(...edits.map((edit) => {
+    const item = document.createElement("li");
+    const add = (tag, className, text) => {
+      const element = document.createElement(tag);
+      element.className = className;
+      element.textContent = text;
+      item.append(element);
+      return element;
+    };
+    add("span", "change-source", sourceLabel(edit.src)).title = edit.src;
+    add("del", "change-old", edit.original);
+    add("ins", "change-new", edit.updated || "(문구 삭제)");
+    if (edit.error) add("p", "change-error", edit.error);
+    if (onRemove) {
+      const button = add("button", "text-button", "빼기");
+      button.type = "button";
+      button.setAttribute("aria-label", `초안에서 빼기: ${edit.updated || edit.original}`);
+      button.addEventListener("click", () => onRemove(edit, button));
+    }
+    return item;
+  }));
+}
+
+function renderChangesPanel() {
+  renderChanges(document.querySelector("#pending-list"), pendingEdits);
+  renderChanges(document.querySelector("#draft-list"), draft.edits, removeDraftEdit);
+  document.querySelector("#pending-count").textContent = pendingEdits.length;
+  document.querySelector("#draft-count").textContent = draft.edits.length;
+  document.querySelector("#pending-empty").hidden = pendingEdits.length > 0;
+  document.querySelector("#draft-empty").hidden = draft.edits.length > 0;
+  const time = document.querySelector("#draft-time");
+  time.hidden = !draft.updated_at;
+  if (draft.updated_at) {
+    time.textContent = `${new Date(draft.updated_at).toLocaleString("ko-KR", { dateStyle: "medium", timeStyle: "short" })} 저장`;
+  }
+  saveButton.disabled = saving || publishing || !pendingEdits.length;
+  resetButton.disabled = saving || !pendingEdits.length;
+  publishButton.disabled = saving || publishing || !draft.edits.length;
+  discardButton.disabled = saving || publishing || !draft.edits.length;
+}
+
+async function refreshDraft() {
+  if (!remote) return false;
+  try {
+    const result = await requestJson("/api/draft");
+    draft = { edits: Array.isArray(result.edits) ? result.edits : [], updated_at: result.updated_at };
+    return true;
+  } catch (error) {
+    showError(error.message, error.status);
+    return false;
+  } finally {
+    renderChangesPanel();
+  }
+}
+
+function commandFrame(command, detail = {}) {
+  frame.contentWindow?.postMessage({ type: "axhub-command", command, ...detail }, window.location.origin);
+}
+
+function confirmLeaving() {
+  return !pendingEdits.length ||
+    window.confirm(`저장하지 않은 수정 ${pendingEdits.length}건이 사라져요. 계속할까요?`);
+}
+
 function selectPage(path) {
+  if (!confirmLeaving()) return;
+  notice.hidden = true;
   activePage = path;
   pageButtons.forEach((button) => {
     if (button.dataset.page === path) button.setAttribute("aria-current", "page");
@@ -160,9 +248,12 @@ function selectPage(path) {
 
 async function refreshPreview() {
   const sequence = ++checkSequence;
+  pendingEdits = [];
+  saving = false;
+  renderChangesPanel();
   const previewUrl = makePreviewUrl();
   const selected = pageButtons.find((button) => button.dataset.page === activePage);
-  const title = selected ? selected.dataset.title : "홈";
+  const title = selected ? selected.dataset.title : activePage;
   const probeUrl = remote ? new URL("/preview/", window.location.origin) : new URL("/", previewOrigin);
 
   clearTimeout(loadTimeout);
@@ -170,6 +261,9 @@ async function refreshPreview() {
   frame.onerror = null;
   document.querySelector("#current-page-label").textContent = title;
   document.querySelector("#page-title").textContent = title;
+  document.querySelector("#page-description").textContent = /^\/wiki\/./.test(activePage)
+    ? "위키 본문은 자동 동기화라 여기서 고칠 수 없어요. 원본 위키에서 고쳐 주세요."
+    : "미리보기에서 문장을 클릭해 고쳐요.";
   setConnectionStatus(previewStatus, "checking", "미리보기 확인 중");
   if (!remote) setConnectionStatus(saveServerStatus, "checking", "저장 서버 확인 중");
   openPreview.removeAttribute("href");
@@ -240,43 +334,87 @@ async function refreshPreview() {
   openPreview.removeAttribute("aria-disabled");
 }
 
-async function publishDraft() {
-  if (!remote || publishButton.disabled) return;
-  const confirmed = window.confirm(
-    "비공개 초안을 datatous/datatous.github.io의 master에 커밋하고 공개 배포를 시작할까요?"
-  );
-  if (!confirmed) return;
-  publishButton.disabled = true;
-  setConnectionStatus(saveServerStatus, "checking", "공개 배포 중");
+function savePending() {
+  if (saveButton.disabled) return;
+  saving = true;
+  notice.hidden = true;
+  renderChangesPanel();
+  commandFrame("save");
+}
+
+async function removeDraftEdit(edit, button) {
+  button.disabled = true;
   try {
-    const result = await requestJson("/api/publish", { method: "POST" });
-    setDraftCount(0);
-    setConnectionStatus(saveServerStatus, "connected", "master 반영됨 · Pages 배포 시작");
-    await refreshPreview();
-    window.alert(`${result.message}\n커밋: ${result.commit}`);
+    await requestJson("/api/save", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ edits: [{ ...edit, updated: edit.original }] }),
+    });
+    commandFrame("drop", { edit });
+    await refreshDraft();
   } catch (error) {
-    setConnectionStatus(saveServerStatus, "offline", error.message);
-    await refreshDraftCount();
+    showError(error.message, error.status);
+    button.disabled = false;
+  }
+}
+
+async function openPublishDialog() {
+  // Show what the server will publish, not what this tab last saw.
+  if (!(await refreshDraft()) || !draft.edits.length) return;
+  renderChanges(document.querySelector("#publish-list"), draft.edits);
+  const unsaved = document.querySelector("#publish-unsaved");
+  unsaved.hidden = !pendingEdits.length;
+  unsaved.textContent = `저장하지 않은 수정 ${pendingEdits.length}건은 배포에 포함되지 않아요.`;
+  document.querySelector("#publish-confirm").textContent = `${draft.edits.length}건 배포하기`;
+  publishDialog.returnValue = "cancel";
+  publishDialog.showModal();
+}
+
+async function publishDraft() {
+  publishing = true;
+  renderChangesPanel();
+  showNotice("배포하는 중이에요.");
+  try {
+    const result = await requestJson("/api/publish", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ updated_at: draft.updated_at }),
+    });
+    showNotice("master에 반영했어요. 공개 사이트에 보이기까지 몇 분 걸려요. 그동안 미리보기에는 이전 문구가 나올 수 있어요.", "success",
+      { href: result.commit_url, label: "커밋 보기" });
+  } catch (error) {
+    showError(error.message, error.status);
+  } finally {
+    publishing = false;
+    await refreshDraft();
   }
 }
 
 async function discardDraft() {
-  if (!remote || discardButton.disabled) return;
+  if (discardButton.disabled) return;
   if (!window.confirm("저장한 비공개 초안을 모두 지울까요? 공개 사이트는 바뀌지 않아요.")) return;
-  discardButton.disabled = true;
+  const removed = draft.edits;
   try {
     await requestJson("/api/discard", { method: "POST" });
-    setDraftCount(0);
-    setConnectionStatus(saveServerStatus, "connected", "비공개 초안을 비웠어요");
-    frame.contentWindow?.location.reload();
+    removed.forEach((edit) => commandFrame("drop", { edit }));
+    showNotice("비공개 초안을 비웠어요.");
+    await refreshDraft();
   } catch (error) {
-    setConnectionStatus(saveServerStatus, "offline", error.message);
-    await refreshDraftCount();
+    showError(error.message, error.status);
   }
 }
 
+function setEditMode(on) {
+  editMode = on;
+  for (const button of document.querySelectorAll("[data-mode]")) {
+    button.setAttribute("aria-pressed", String((button.dataset.mode === "edit") === on));
+  }
+  commandFrame("edit-mode", { on });
+}
+
 async function logout() {
-  if (!remote) return;
+  if (!remote || !confirmLeaving()) return;
+  pendingEdits = [];
   try {
     await requestJson("/api/logout", { method: "POST" });
   } finally {
@@ -284,9 +422,23 @@ async function logout() {
   }
 }
 
-document.querySelector("#refresh-preview").addEventListener("click", refreshPreview);
+document.querySelector("#refresh-preview").addEventListener("click", () => {
+  if (confirmLeaving()) refreshPreview();
+});
 pageSearch.addEventListener("input", filterPages);
-publishButton.addEventListener("click", publishDraft);
+saveButton.addEventListener("click", savePending);
+resetButton.addEventListener("click", () => {
+  notice.hidden = true;
+  commandFrame("reset");
+});
+publishButton.addEventListener("click", openPublishDialog);
+publishDialog.addEventListener("close", () => {
+  if (publishDialog.returnValue === "publish") publishDraft();
+});
+document.querySelector("#notice-close").addEventListener("click", () => { notice.hidden = true; });
+for (const button of document.querySelectorAll("[data-mode]")) {
+  button.addEventListener("click", () => setEditMode(button.dataset.mode === "edit"));
+}
 discardButton.addEventListener("click", discardDraft);
 document.querySelector("#logout").addEventListener("click", logout);
 
@@ -300,9 +452,35 @@ for (const button of document.querySelectorAll("[data-viewport]")) {
 }
 
 window.addEventListener("message", (event) => {
-  if (event.origin !== window.location.origin || event.data?.type !== "axhub-draft-updated") return;
-  setDraftCount(event.data.count);
-  setConnectionStatus(saveServerStatus, "connected", "비공개 초안 저장됨");
+  if (!remote || event.origin !== window.location.origin || event.source !== frame.contentWindow) return;
+  const data = event.data || {};
+  if (data.type === "axhub-ready") {
+    commandFrame("edit-mode", { on: editMode });
+    if (data.error) showError(data.error);
+  } else if (data.type === "axhub-pending" && Array.isArray(data.edits)) {
+    pendingEdits = data.edits;
+    renderChangesPanel();
+  } else if (data.type === "axhub-saved") {
+    saving = false;
+    if (data.failed) {
+      showNotice(`${data.saved}건은 저장했고 ${data.failed}건은 저장하지 못했어요. ‘저장 전 수정’에서 이유를 확인해 주세요.`, "error");
+    } else {
+      showNotice(`${data.saved}건을 비공개 초안에 저장했어요. 배포 전까지 공개되지 않아요.`, "success");
+    }
+    refreshDraft();
+  } else if (data.type === "axhub-save-failed") {
+    saving = false;
+    renderChangesPanel();
+    showError(data.error, data.status);
+  } else if (data.type === "axhub-navigate" && typeof data.path === "string") {
+    selectPage(data.path);
+  }
+});
+
+window.addEventListener("beforeunload", (event) => {
+  if (!pendingEdits.length) return;
+  event.preventDefault();
+  event.returnValue = "";
 });
 
 renderPageButtons(
@@ -312,7 +490,7 @@ renderPageButtons(
   }))
 );
 if (remote) {
-  Promise.all([loadPages(), refreshDraftCount()]).finally(refreshPreview);
+  Promise.all([loadPages(), refreshDraft()]).finally(refreshPreview);
 } else {
   refreshPreview();
 }

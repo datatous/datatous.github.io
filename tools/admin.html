@@ -9,19 +9,26 @@
   <script src="./admin-console.js" defer></script>
 </head>
 <body>
-  <header class="app-header">
-    <a class="brand" href="/admin" aria-label="AX Hub 사이트 관리 홈">
-      <span class="brand-mark" aria-hidden="true">AX</span>
-      <span>AX Hub <small>사이트 관리</small></span>
-    </a>
-    <div class="header-tools">
-      <span class="connection-chip" id="save-server-status" data-state="checking" role="status">저장 서버 확인 중</span>
-      <button class="discard-button" id="discard-draft" type="button" disabled>초안 비우기</button>
-      <button class="publish-button" id="publish-draft" type="button" disabled>배포 <span id="draft-count">0</span></button>
-      <button class="logout-button" id="logout" type="button">로그아웃</button>
-      <a class="public-link" href="https://datatous.github.io/" target="_blank" rel="noopener">공개 사이트 열기 <span aria-hidden="true">↗</span></a>
+  <div class="app-top">
+    <header class="app-header">
+      <a class="brand" href="/admin" aria-label="AX Hub 사이트 관리 홈">
+        <span class="brand-mark" aria-hidden="true">AX</span>
+        <span>AX Hub <small>사이트 관리</small></span>
+      </a>
+      <div class="header-tools">
+        <span class="connection-chip" id="save-server-status" data-state="checking" role="status">저장 서버 확인 중</span>
+        <a class="public-link" href="https://datatous.github.io/" target="_blank" rel="noopener">공개 사이트 <span aria-hidden="true">↗</span></a>
+        <button class="logout-button" id="logout" type="button" data-remote-only>로그아웃</button>
+        <button class="save-button" id="save-draft" type="button" data-remote-only disabled>초안 저장 <span id="pending-count">0</span></button>
+        <button class="publish-button" id="publish-draft" type="button" data-remote-only disabled>배포 <span id="draft-count">0</span></button>
+      </div>
+    </header>
+    <div class="notice" id="notice" data-kind="info" hidden>
+      <p id="notice-text" role="status"></p>
+      <a id="notice-link" target="_blank" rel="noopener" hidden></a>
+      <button id="notice-close" type="button">닫기</button>
     </div>
-  </header>
+  </div>
 
   <div class="admin-layout">
     <aside class="page-sidebar" aria-label="사이트 페이지">
@@ -31,13 +38,15 @@
       <nav class="page-nav">
         <button type="button" data-page="/" data-title="홈" aria-current="page"><span class="nav-mark" aria-hidden="true">H</span>홈</button>
         <button type="button" data-page="/posts/" data-title="글 목록"><span class="nav-mark" aria-hidden="true">글</span>글 목록</button>
+        <button type="button" data-page="/apps/" data-title="앱"><span class="nav-mark" aria-hidden="true">앱</span>앱</button>
         <button type="button" data-page="/keep/" data-title="생각의 서가"><span class="nav-mark" aria-hidden="true">서</span>생각의 서가</button>
         <button type="button" data-page="/wiki/" data-title="지식 위키"><span class="nav-mark" aria-hidden="true">위</span>지식 위키</button>
+        <button type="button" data-page="/etc/" data-title="기타 콘텐츠"><span class="nav-mark" aria-hidden="true">기</span>기타 콘텐츠</button>
         <button type="button" data-page="/about/" data-title="소개"><span class="nav-mark" aria-hidden="true">소</span>소개</button>
         <button type="button" data-page="/profile/" data-title="프로필"><span class="nav-mark" aria-hidden="true">프</span>프로필</button>
         <button type="button" data-page="/search/" data-title="검색"><span class="nav-mark" aria-hidden="true">검</span>검색</button>
       </nav>
-      <div class="sidebar-note">
+      <div class="sidebar-note" data-remote-only>
         <span class="local-icon" aria-hidden="true">●</span>
         <p><strong>초안은 비공개예요</strong><br>배포를 눌러야 공개 사이트에 반영돼요.</p>
       </div>
@@ -48,16 +57,22 @@
         <div>
           <p class="breadcrumb">사이트 <span aria-hidden="true">/</span> <span id="current-page-label">홈</span></p>
           <h1 id="page-title">홈</h1>
-          <p class="page-description">미리보기에서 문장을 고치고, 초안 저장 후 배포할 수 있어요.</p>
+          <p class="page-description" id="page-description">미리보기에서 문장을 클릭해 고쳐요.</p>
         </div>
         <span class="connection-chip preview-chip" id="preview-status" data-state="checking" role="status">미리보기 확인 중</span>
       </div>
 
       <section class="preview-card" aria-label="사이트 미리보기">
         <div class="preview-toolbar">
-          <div class="viewport-controls" role="group" aria-label="미리보기 화면 크기">
-            <button type="button" data-viewport="desktop" aria-pressed="true">데스크톱</button>
-            <button type="button" data-viewport="mobile" aria-pressed="false">모바일</button>
+          <div class="toolbar-group">
+            <div class="viewport-controls" role="group" aria-label="미리보기 방식" data-remote-only>
+              <button type="button" data-mode="edit" aria-pressed="true">편집</button>
+              <button type="button" data-mode="view" aria-pressed="false">보기만</button>
+            </div>
+            <div class="viewport-controls" role="group" aria-label="미리보기 화면 크기">
+              <button type="button" data-viewport="desktop" aria-pressed="true">데스크톱</button>
+              <button type="button" data-viewport="mobile" aria-pressed="false">모바일</button>
+            </div>
           </div>
           <div class="preview-actions">
             <a class="open-link" id="open-preview" aria-disabled="true" target="_blank" rel="noopener">새 탭에서 열기 <span aria-hidden="true">↗</span></a>
@@ -83,25 +98,52 @@
       </section>
     </main>
 
-    <aside class="inspector" aria-label="편집 안내">
-      <section class="inspector-section">
-        <p class="section-kicker">EDIT</p>
-        <h2>문구를 고치는 순서</h2>
+    <aside class="inspector" aria-label="수정 내용">
+      <section class="inspector-section" data-remote-only aria-labelledby="pending-title">
+        <div class="section-head">
+          <h2 id="pending-title">저장 전 수정</h2>
+          <button class="text-button" id="reset-pending" type="button" disabled>모두 되돌리기</button>
+        </div>
+        <ul class="change-list" id="pending-list"></ul>
+        <p class="empty-copy" id="pending-empty">미리보기에서 문장을 클릭해 고치면 여기에 보여요.</p>
+      </section>
+      <section class="inspector-section" data-remote-only aria-labelledby="draft-title">
+        <div class="section-head">
+          <h2 id="draft-title">비공개 초안</h2>
+          <button class="text-button text-button--warn" id="discard-draft" type="button" disabled>모두 비우기</button>
+        </div>
+        <p class="draft-time" id="draft-time" hidden></p>
+        <ul class="change-list" id="draft-list"></ul>
+        <p class="empty-copy" id="draft-empty">저장된 초안이 없어요.</p>
+      </section>
+      <section class="inspector-section save-note" data-local-only hidden>
+        <h2>저장과 공개는 따로예요</h2>
+        <p>저장은 이 PC의 원본 파일에만 반영돼요. 검토가 끝난 뒤 GitHub에 올려야 방문자 화면이 바뀝니다.</p>
+      </section>
+      <details class="inspector-section help">
+        <summary>사용 방법</summary>
         <ol class="steps">
-          <li><span>문구 클릭</span><small>미리보기에서 고칠 문장을 선택해요.</small></li>
-          <li><span>Enter로 확인</span><small>수정 내용이 미리보기와 변경 목록에 보여요.</small></li>
-          <li><span>초안 저장</span><small>비공개로 보관하고, 공개 전까지 다시 확인해요.</small></li>
-          <li><span>배포</span><small>확정하면 master에 기록되고 사이트 배포가 시작돼요.</small></li>
+          <li><span>문구 클릭</span><small>파란 점선이 있는 문장을 눌러 고쳐요. <kbd>Enter</kbd>는 확인, <kbd>Esc</kbd>는 취소예요.</small></li>
+          <li data-remote-only><span>초안 저장</span><small>비공개로 보관해요. 공개 사이트는 그대로예요.</small></li>
+          <li data-remote-only><span>보기만</span><small>편집 표시 없이 방문자처럼 확인해요.</small></li>
+          <li data-remote-only><span>배포</span><small>목록을 확인하고 확정하면 공개 사이트에 반영돼요.</small></li>
         </ol>
-        <p class="escape-tip"><kbd>Esc</kbd>를 누르면 편집 중인 문장만 되돌려요.</p>
-      </section>
-      <section class="inspector-section save-note">
-        <p class="section-kicker">PRIVATE DRAFT</p>
-        <h2>공개 전까지는 비공개</h2>
-        <p>초안은 Netlify의 비공개 저장소에만 있어요. 배포를 누르면 master에 커밋되고 GitHub Pages가 새 화면을 만들어요.</p>
-      </section>
-      <footer class="inspector-footer">AX Hub 관리 화면 · 공유 비밀번호로 보호</footer>
+        <p class="escape-tip">굵은 글씨나 링크가 섞인 문단, 이미지, 링크 주소, 위키 본문은 여기서 고칠 수 없어요.</p>
+      </details>
     </aside>
   </div>
+
+  <dialog class="publish-dialog" id="publish-dialog" aria-labelledby="publish-title">
+    <form method="dialog">
+      <h2 id="publish-title">공개 사이트에 배포할까요?</h2>
+      <p>아래 문구가 master에 커밋되고 방문자에게 보여요.</p>
+      <p class="dialog-warning" id="publish-unsaved" hidden></p>
+      <ul class="change-list" id="publish-list"></ul>
+      <div class="dialog-actions">
+        <button class="logout-button" value="cancel" autofocus>취소</button>
+        <button class="publish-button" id="publish-confirm" value="publish">배포하기</button>
+      </div>
+    </form>
+  </dialog>
 </body>
 </html>

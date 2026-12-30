@@ -10,6 +10,30 @@ function isStandaloneSourceText(source, start, end) {
     (!after || sourceTextBoundary.test(after));
 }
 
+function insideYaml(source, path, position) {
+  if (/\.ya?ml$/i.test(path)) return true;
+  const frontMatter = source.match(/^---\r?\n[\s\S]*?\r?\n---(?=\r?\n|$)/);
+  return Boolean(frontMatter && position < frontMatter[0].length);
+}
+
+// A published edit goes straight to the site build, so refuse text that would break the source syntax.
+function unsafeTextReason(source, path, position, updated) {
+  if (/\{\{|\{%|<[a-z!/]/i.test(updated)) return "HTML 태그나 {{ }} 같은 템플릿 문법은 넣을 수 없어요.";
+  if (!insideYaml(source, path, position)) return null;
+  const before = source.slice(source.lastIndexOf("\n", position - 1) + 1, position);
+  const opens = (quote) => before.split(quote).length % 2 === 0;
+  if (opens('"')) {
+    return /["\\\r\n]/.test(updated) ? '이 자리에는 큰따옴표(")와 역슬래시(\\)를 쓸 수 없어요. “ ” 를 써 주세요.' : null;
+  }
+  if (opens("'")) {
+    return /['\r\n]/.test(updated) ? "이 자리에는 작은따옴표(')를 쓸 수 없어요. ‘ ’ 를 써 주세요." : null;
+  }
+  const flow = before.includes("{") || before.includes("[");
+  const breaksPlainValue = /:\s|:$|\s#|[\r\n]|^[-?:,[\]{}#&*!|>'"%@`]/.test(updated.trim()) ||
+    (flow && /[,[\]{}]/.test(updated));
+  return breaksPlainValue ? "이 자리에는 콜론(:)이나 #, 맨 앞 특수문자를 쓸 수 없어요. 문구를 조금 바꿔 주세요." : null;
+}
+
 export function normalizeSourcePath(value) {
   if (typeof value !== "string") throw new Error("파일 경로가 문자열이 아니에요.");
   const path = value.replaceAll("\\", "/").replace(/^\/+/, "");
@@ -120,6 +144,7 @@ export function findAndReplace(
     const replacement = `${leading}${updated.trim()}${trailing}`;
     return {
       ok: true,
+      position,
       source: source.slice(0, position) + replacement + source.slice(position + candidate.length),
     };
   }
@@ -153,7 +178,10 @@ export function applyEditsToSource(source, edits) {
       edit.occurrence_count,
       !validatedGroups.has(group)
     );
-    if (replaced.ok) {
+    const unsafe = replaced.ok && unsafeTextReason(result, edit.src, replaced.position, edit.updated);
+    if (unsafe) {
+      outcomes[index] = { ok: false, message: unsafe };
+    } else if (replaced.ok) {
       result = replaced.source;
       outcomes[index] = { ok: true, message: "원본 위치를 확인했어요." };
       validatedGroups.add(group);

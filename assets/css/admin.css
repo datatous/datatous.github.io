@@ -87,6 +87,10 @@
 #admin-panel .ap-status.ok{color:#047857;}
 #admin-panel .ap-status.err{color:#b91c1c;}
 
+/* 관리 콘솔 안에서는 저장·목록·모드 전환을 콘솔이 맡는다 */
+.admin-embedded #admin-bar,.admin-embedded #admin-panel{display:none!important;}
+.admin-embedded.admin-on body{padding-top:0!important;}
+
 @media print{#admin-bar,#admin-panel{display:none!important;}}
 
 @media (max-width: 640px){
